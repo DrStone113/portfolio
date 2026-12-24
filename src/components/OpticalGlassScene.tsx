@@ -113,8 +113,9 @@ vec3 shadeGlass(
   vec2 refrG = refract(-V, N, invG).xy * 0.095;
   vec2 refrB = refract(-V, N, invB).xy * 0.095;
 
-  float aspect = uResolution.x / max(1.0, uResolution.y);
-  vec2 scaleUv = vec2(1.0 / aspect, 1.0);
+  // Note: reuse outer `aspect` without shadowing inside shadeGlass; avoid duplicate declaration
+  float scAspect = uResolution.x / max(1.0, uResolution.y);
+  vec2 scaleUv = vec2(1.0 / scAspect, 1.0);
 
   float r = sampleBackdrop(uv + refrR * scaleUv).r;
   float g = sampleBackdrop(uv + refrG * scaleUv).g;
@@ -141,6 +142,8 @@ vec3 shadeGlass(
   float spec2 = pow(max(dot(N, H2), 0.0), 34.0);
   float softRim = pow(1.0 - ndotv, 3.0);
 
+  float portraitAtten = mix(1.0, 0.46, smoothstep(1.05, 0.55, scAspect));
+
   // Grazing edge reflection tint
   vec3 envRefl = mix(
     vec3(0.86, 0.92, 1.0) * 0.72 + vec3(1.0, 0.96, 0.90) * 0.22,
@@ -148,13 +151,13 @@ vec3 shadeGlass(
     uTheme
   );
 
-  vec3 glassCol = mix(refracted, envRefl, clamp(fresnel * 1.15, 0.0, 0.78));
-  glassCol += mix(vec3(1.0, 0.98, 0.95), vec3(1.0), uTheme) * (spec1 * 0.92 + spec2 * 0.54);
-  glassCol += mix(vec3(0.84, 0.92, 1.0), vec3(1.0), uTheme) * softRim * mix(0.28, 0.42, uTheme);
+  vec3 glassCol = mix(refracted, envRefl, clamp(fresnel * 1.15 * portraitAtten, 0.0, 0.78));
+  glassCol += mix(vec3(1.0, 0.98, 0.95), vec3(1.0), uTheme) * (spec1 * 0.92 + spec2 * 0.54) * portraitAtten;
+  glassCol += mix(vec3(0.84, 0.92, 1.0), vec3(1.0), uTheme) * softRim * mix(0.28, 0.42, uTheme) * portraitAtten;
 
   // Crisp inner bevel contour line
   float edgeLine = smoothstep(0.012, 0.0, abs(sd));
-  glassCol += mix(vec3(1.0) * edgeLine * 0.26, vec3(1.0) * edgeLine * 0.44, uTheme);
+  glassCol += mix(vec3(1.0) * edgeLine * 0.26, vec3(1.0) * edgeLine * 0.44, uTheme) * portraitAtten;
 
   return mix(baseCol, glassCol, mask);
 }
@@ -171,15 +174,15 @@ void main() {
   vec2 ptr = (uPointer - 0.5) * 0.032;
 
   // Primary sculpted 3D borosilicate glass ring behind right Live Builds dock
-  // (on portrait mobile screens, shift gently lower so the headline sits on calm studio ground)
+  // (on portrait mobile screens, shift lower behind Live Builds so hero action links sit on calm ground)
   float portraitShift = smoothstep(1.05, 0.55, aspect);
   vec2 c1 = vec2(
-    mix(aspect * 0.20, 0.04, portraitShift) + driftX + ptr.x,
-    mix(0.0, -0.22, portraitShift) + driftY + ptr.y
+    mix(aspect * 0.20, 0.06, portraitShift) + driftX + ptr.x,
+    mix(0.0, -0.34, portraitShift) + driftY + ptr.y
   );
   vec2 p1 = p - c1;
-  float majorR = mix(0.30, 0.24, portraitShift);
-  float ringHalf = mix(0.072, 0.056, portraitShift);
+  float majorR = mix(0.30, 0.22, portraitShift);
+  float ringHalf = mix(0.072, 0.052, portraitShift);
   float d1 = sdRing(p1, majorR, ringHalf);
   float len1 = max(length(p1), 0.0001);
   vec2 g1 = (p1 / len1) * sign(len1 - majorR);
