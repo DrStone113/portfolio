@@ -8,8 +8,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export { gsap, ScrollTrigger, SplitText };
 
+export type ThemeMode = 'dark' | 'light';
+
 export interface MotionContextValue {
   lenis: Lenis | null;
+  theme: ThemeMode;
+  toggleTheme: () => void;
   reducedMotion: boolean;
   paused: boolean;
   togglePaused: () => void;
@@ -20,6 +24,8 @@ export interface MotionContextValue {
 
 const MotionContext = createContext<MotionContextValue>({
   lenis: null,
+  theme: 'dark',
+  toggleTheme: () => {},
   reducedMotion: false,
   paused: false,
   togglePaused: () => {},
@@ -33,7 +39,21 @@ export interface MotionProviderProps {
   isPreloaderDone?: boolean;
 }
 
+const THEME_KEY = 'tnk-theme';
+
+function readInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore restricted storage errors.
+  }
+  return 'dark';
+}
+
 export function MotionProvider({ children, isPreloaderDone = true }: MotionProviderProps) {
+  const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,6 +62,17 @@ export function MotionProvider({ children, isPreloaderDone = true }: MotionProvi
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const lockCountRef = useRef(0);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#060913' : '#EEF3F9');
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignore restricted storage errors.
+    }
+  }, [theme]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -98,6 +129,10 @@ export function MotionProvider({ children, isPreloaderDone = true }: MotionProvi
     };
   }, [reducedMotion, paused]);
 
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
   const togglePaused = useCallback(() => {
     setPaused((prev) => !prev);
   }, []);
@@ -142,6 +177,8 @@ export function MotionProvider({ children, isPreloaderDone = true }: MotionProvi
   const value = useMemo<MotionContextValue>(
     () => ({
       lenis: lenisInstance,
+      theme,
+      toggleTheme,
       reducedMotion,
       paused,
       togglePaused,
@@ -149,7 +186,7 @@ export function MotionProvider({ children, isPreloaderDone = true }: MotionProvi
       lockScroll,
       isPreloaderDone
     }),
-    [lenisInstance, reducedMotion, paused, togglePaused, scrollTo, lockScroll, isPreloaderDone]
+    [lenisInstance, theme, toggleTheme, reducedMotion, paused, togglePaused, scrollTo, lockScroll, isPreloaderDone]
   );
 
   return <MotionContext.Provider value={value}>{children}</MotionContext.Provider>;

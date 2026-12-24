@@ -38,7 +38,7 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
 }
 
 export function PixelMiniStage() {
-  const { reducedMotion, paused } = useMotion();
+  const { theme, reducedMotion, paused } = useMotion();
   const isStatic = reducedMotion || paused;
 
   const [selectedChar, setSelectedChar] = useState<CharacterName>('Virtual Guy');
@@ -49,6 +49,7 @@ export function PixelMiniStage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const inViewRef = useRef(true);
   const charRef = useRef<CharacterName>('Virtual Guy');
+  const themeRef = useRef(theme);
   const spritesRef = useRef<{
     chars: Partial<Record<CharacterName, CharacterSheets>>;
     terrain: HTMLImageElement | null;
@@ -70,41 +71,66 @@ export function PixelMiniStage() {
     charRef.current = selectedChar;
   }, [selectedChar]);
 
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
+
   const drawScene = useCallback((ctx: CanvasRenderingContext2D, ts: number) => {
+    const isLight = themeRef.current === 'light';
     ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = '#09090B';
+
+    // Soft Tahoe sky / midnight ocean backdrop gradient
+    const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+    if (isLight) {
+      sky.addColorStop(0, '#CBE2FA');
+      sky.addColorStop(0.65, '#E4F0FC');
+      sky.addColorStop(1, '#F2F7FD');
+    } else {
+      sky.addColorStop(0, '#091326');
+      sky.addColorStop(0.65, '#10213D');
+      sky.addColorStop(1, '#183254');
+    }
+    ctx.fillStyle = sky;
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
-    // Subtle editorial grid background
-    ctx.strokeStyle = 'rgba(255,255,255,0.035)';
-    ctx.lineWidth = 1;
-    for (let gx = 0; gx < CANVAS_W; gx += 32) {
-      ctx.beginPath();
-      ctx.moveTo(gx + 0.5, 0);
-      ctx.lineTo(gx + 0.5, GROUND_Y);
-      ctx.stroke();
+    // Soft distant ambient sun/moon orb
+    const orbGrad = ctx.createRadialGradient(455, 52, 6, 455, 52, 64);
+    if (isLight) {
+      orbGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+      orbGrad.addColorStop(0.5, 'rgba(100, 210, 255, 0.25)');
+      orbGrad.addColorStop(1, 'rgba(100, 210, 255, 0)');
+    } else {
+      orbGrad.addColorStop(0, 'rgba(100, 210, 255, 0.40)');
+      orbGrad.addColorStop(0.5, 'rgba(10, 132, 255, 0.14)');
+      orbGrad.addColorStop(1, 'rgba(10, 132, 255, 0)');
     }
-    for (let gy = 0; gy < GROUND_Y; gy += 32) {
-      ctx.beginPath();
-      ctx.moveTo(0, gy + 0.5);
-      ctx.lineTo(CANVAS_W, gy + 0.5);
-      ctx.stroke();
-    }
+    ctx.fillStyle = orbGrad;
+    ctx.fillRect(380, 0, 150, 124);
 
-    // Distant lime coordinate baseline
-    ctx.fillStyle = 'rgba(217, 255, 0, 0.25)';
+    // Subtle soft horizon silhouette hills
+    ctx.fillStyle = isLight ? 'rgba(148, 184, 224, 0.35)' : 'rgba(10, 26, 52, 0.55)';
+    ctx.beginPath();
+    ctx.moveTo(0, GROUND_Y);
+    ctx.quadraticCurveTo(110, 134, 230, GROUND_Y - 12);
+    ctx.quadraticCurveTo(380, 120, CANVAS_W, GROUND_Y - 8);
+    ctx.lineTo(CANVAS_W, GROUND_Y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Horizon line glow
+    ctx.fillStyle = isLight ? 'rgba(0, 113, 227, 0.22)' : 'rgba(100, 210, 255, 0.26)';
     ctx.fillRect(0, GROUND_Y - 1, CANVAS_W, 1);
 
+    // Terrain tiles
     const { terrain, fruits, chars } = spritesRef.current;
     const tileDraw = 32;
     if (terrain) {
       for (let tx = 0; tx < CANVAS_W; tx += tileDraw) {
-        // Row 0 col 6 (96,0) is grass-top surface tile in Terrain (16x16).png
         ctx.drawImage(terrain, 96, 0, 16, 16, tx, GROUND_Y, tileDraw, tileDraw);
         ctx.drawImage(terrain, 96, 16, 16, 16, tx, GROUND_Y + tileDraw, tileDraw, tileDraw);
       }
     } else {
-      ctx.fillStyle = '#16161A';
+      ctx.fillStyle = isLight ? '#94A3B8' : '#1E293B';
       ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
     }
 
@@ -119,8 +145,10 @@ export function PixelMiniStage() {
         const sx = (fruitFrame % frames) * 32;
         ctx.drawImage(img, sx, 0, 32, 32, fruit.x - 16, fruit.y - 16 + bob, 32, 32);
       } else {
-        ctx.fillStyle = '#D9FF00';
-        ctx.fillRect(fruit.x - 5, fruit.y - 5 + bob, 10, 10);
+        ctx.fillStyle = '#0A84FF';
+        ctx.beginPath();
+        ctx.arc(fruit.x, fruit.y + bob, 6, 0, Math.PI * 2);
+        ctx.fill();
       }
     });
 
@@ -211,7 +239,15 @@ export function PixelMiniStage() {
     return () => io.disconnect();
   }, []);
 
-  // Render loop
+  // Re-draw when theme switches in static mode
+  useEffect(() => {
+    if (isStatic && canvasRef.current) {
+      const ctx = canvasRef.current.getContext('2d');
+      if (ctx) drawScene(ctx, 0);
+    }
+  }, [theme, isStatic, drawScene]);
+
+  // Animation loop
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
@@ -251,7 +287,6 @@ export function PixelMiniStage() {
           s.onGround = true;
         }
 
-        // Fruit collection
         const hcx = s.x + HERO_SIZE / 2;
         const hcy = s.y + HERO_SIZE / 2;
         let changed = false;
@@ -308,27 +343,27 @@ export function PixelMiniStage() {
       tabIndex={0}
       onKeyDown={handleKeyDown}
       aria-label="Playable Pixel Adventure mini-stage. Press Space or click canvas to jump."
-      className="flex h-full flex-col justify-between gap-4"
+      className="flex h-full flex-col justify-between gap-4 outline-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#D9FF00]">
-            Playable Build · Flame 1.33 Assets
+          <span className="text-xs font-medium text-[var(--accent)]">
+            Interactive Demo · Flame 1.33 Assets
           </span>
-          <h3 className="mt-1 font-display text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
+          <h3 className="mt-0.5 font-display text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
             Pixel Adventure Mini-Stage
           </h3>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="font-mono-tech border border-white/[0.1] bg-[#09090B] px-2.5 py-1 text-xs text-[#F4F4F5]">
-            FRUITS <strong className="text-[#D9FF00]">{score}</strong> / {FRUITS.length}
+        <div className="flex items-center gap-2.5">
+          <span className="glass-chip tabular-nums rounded-full px-3 py-1 text-xs font-medium text-[var(--ink)]">
+            Fruits <strong className="text-[var(--accent)]">{score}</strong> / {FRUITS.length}
           </span>
           <a
             href="https://drstone113.github.io/PixelAdventure/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono-tech text-xs text-[#A1A1AA] transition-colors hover:text-[#D9FF00]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-[var(--secondary)] transition-colors hover:text-[var(--accent)]"
           >
             <span>Full Game</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -336,8 +371,8 @@ export function PixelMiniStage() {
         </div>
       </div>
 
-      {/* Canvas Stage */}
-      <div className="relative overflow-hidden border border-white/[0.08] bg-[#09090B]">
+      {/* Rounded Tahoe Console Well */}
+      <div className="inset-well relative overflow-hidden rounded-[20px]">
         <canvas
           ref={canvasRef}
           width={CANVAS_W}
@@ -345,13 +380,13 @@ export function PixelMiniStage() {
           onClick={triggerJump}
           className="pixel-art block h-auto w-full cursor-pointer select-none"
         />
-        <span className="pointer-events-none absolute top-2.5 left-3 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
-          {isStatic ? 'MOTION PAUSED · STATIC FRAME' : 'CLICK OR SPACE TO JUMP'}
+        <span className="pointer-events-none absolute top-3 left-3.5 rounded-full bg-slate-950/35 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
+          {isStatic ? 'Motion paused' : 'Click or Space to jump'}
         </span>
       </div>
 
-      {/* Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Frosted Pill Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select character sprite">
           {CHARACTERS.map((name) => {
             const active = selectedChar === name;
@@ -360,10 +395,10 @@ export function PixelMiniStage() {
                 key={name}
                 type="button"
                 onClick={() => setSelectedChar(name)}
-                className={`cursor-pointer border px-2.5 py-1 font-mono-tech text-[11px] transition-colors ${
+                className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                   active
-                    ? 'border-[#D9FF00] bg-[#D9FF00] font-semibold text-[#09090B]'
-                    : 'border-white/[0.1] bg-[#09090B] text-[#A1A1AA] hover:border-white/25 hover:text-[#F4F4F5]'
+                    ? 'liquid-cta'
+                    : 'glass-chip hover:border-[var(--accent)] hover:text-[var(--ink)]'
                 }`}
               >
                 {name}
@@ -377,17 +412,17 @@ export function PixelMiniStage() {
             <button
               type="button"
               onClick={resetFruits}
-              className="inline-flex cursor-pointer items-center gap-1.5 border border-[#D9FF00]/50 bg-[#D9FF00]/10 px-3 py-1 font-mono-tech text-[11px] font-medium text-[#D9FF00] hover:bg-[#D9FF00]/20"
+              className="liquid-glass inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--accent)]"
             >
-              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              <span>CLEAR · REPLAY</span>
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Replay</span>
             </button>
           )}
           <button
             type="button"
             onClick={triggerJump}
             disabled={isStatic}
-            className="cursor-pointer border border-white/[0.14] bg-[#16161A] px-3 py-1 font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[#F4F4F5] transition-colors hover:border-[#D9FF00] hover:text-[#D9FF00] disabled:cursor-not-allowed disabled:opacity-45"
+            className="liquid-glass cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-45"
           >
             Jump
           </button>

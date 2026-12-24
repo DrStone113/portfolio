@@ -27,7 +27,7 @@ export function StackBento() {
 
       gsap.fromTo(
         cards,
-        { y: 28, opacity: 0 },
+        { y: 26, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -50,85 +50,79 @@ export function StackBento() {
     <section
       id="stack"
       ref={sectionRef}
-      className="border-t border-white/[0.08] bg-[#09090B] px-5 py-24 md:px-10 lg:py-32"
+      className="px-5 py-24 md:px-10 lg:py-32"
     >
       <div className="mx-auto max-w-[1380px]">
         {/* Section Header */}
-        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div>
-            <p className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#D9FF00]">
-              03 / STACK &amp; FOCUS
+            <p className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+              Stack &amp; Focus
             </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] text-[#F4F4F5] md:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.036em] text-[var(--ink)] md:text-5xl">
               Systems, Interfaces &amp; Sandboxes
             </h2>
           </div>
-          <p className="max-w-[44ch] text-sm leading-relaxed text-[#A1A1AA]">
-            Production tools across ML security, full-stack web architecture, cross-platform Flutter apps, and native Windows diagnostics.
+          <p className="max-w-[44ch] text-sm leading-relaxed text-[var(--secondary)] md:text-base">
+            Production tooling across ML security, full-stack web architecture, cross-platform Flutter apps, and native Windows diagnostics.
           </p>
         </div>
 
-        {/* Asymmetric 12-Col Swiss Bento Grid */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          {portfolio.stackGroups.map((group, idx) => {
-            const spanClass =
-              idx === 0
-                ? 'lg:col-span-5'
-                : idx === 1
-                  ? 'lg:col-span-4'
-                  : 'lg:col-span-3';
-
-            return (
-              <article
-                key={group.id}
-                data-bento-card
-                onPointerMove={handleSpotlightMove}
-                className={`bento-spotlight group rounded-none border border-white/[0.08] bg-[#111113] p-6 transition-colors hover:bg-[#16161A] md:p-7 ${spanClass}`}
-              >
+        {/* Balanced 12-Col Bento Grid: Equal 4 + 4 + 4 top row, 7 + 5 interactive row */}
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {portfolio.stackGroups.map((group) => (
+            <article
+              key={group.id}
+              data-bento-card
+              onPointerMove={handleSpotlightMove}
+              className="glass-surface bento-spotlight flex flex-col justify-between rounded-[28px] p-6 md:p-7 lg:col-span-4"
+            >
+              <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono-tech text-xs text-[#D9FF00]">
+                  <span className="tabular-nums text-xs font-semibold text-[var(--accent)]">
                     {group.index}
                   </span>
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                  <span className="glass-chip tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-medium text-[var(--secondary)]">
                     {group.skills.length} tools
                   </span>
                 </div>
 
-                <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.025em] text-[#F4F4F5]">
+                <h3 className="mt-4 font-display text-[1.28rem] font-semibold tracking-[-0.025em] text-[var(--ink)] xl:text-[1.4rem]">
                   {group.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+                <p className="mt-2 text-sm leading-relaxed text-[var(--secondary)]">
                   {group.summary}
                 </p>
+              </div>
 
-                <ul className="mt-6 flex flex-wrap gap-1.5">
-                  {group.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className="border border-white/[0.08] bg-[#09090B] px-2.5 py-1 font-mono-tech text-[11px] text-[#D4D4D8]"
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+              <ul className="mt-6 flex flex-wrap gap-1.5">
+                {group.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="glass-chip rounded-full px-3 py-1 text-xs font-medium"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
 
           {/* Interactive Playable Pixel Adventure Tile */}
           <article
             data-bento-card
             onPointerMove={handleSpotlightMove}
-            className="bento-spotlight rounded-none border border-white/[0.08] bg-[#111113] p-6 md:p-7 lg:col-span-7"
+            className="glass-surface bento-spotlight rounded-[28px] p-6 md:p-7 lg:col-span-7"
           >
             <PixelMiniStage />
           </article>
 
-          {/* AI Portfolio Concierge Terminal Tile */}
+          {/* AI Portfolio Assistant Tile */}
           <article
             data-bento-card
             onPointerMove={handleSpotlightMove}
-            className="bento-spotlight rounded-none border border-white/[0.08] bg-[#111113] p-6 md:p-7 lg:col-span-5"
+            className="glass-surface bento-spotlight rounded-[28px] p-6 md:p-7 lg:col-span-5"
           >
             <AskKhangWidget />
           </article>

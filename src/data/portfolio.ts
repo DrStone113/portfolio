@@ -1,3 +1,5 @@
+export type BackdropTone = 'ocean' | 'teal' | 'emerald' | 'titanium' | 'indigo' | 'rose' | 'amber' | 'slate';
+
 export interface ProjectMetric {
   label: string;
   value: string;
@@ -7,6 +9,7 @@ export interface ProjectGalleryItem {
   src: string;
   alt: string;
   caption?: string;
+  windowLabel?: string;
   isPixelArt?: boolean;
 }
 
@@ -15,9 +18,11 @@ export interface Project {
   index: string;
   title: string;
   subtitle: string;
+  windowLabel: string;
+  backdropTone: BackdropTone;
   role: string;
   year: string;
-  category: 'ML Security' | 'Research' | 'GIS / Realtime' | 'Systems' | 'Game' | 'Full-Stack';
+  category: 'ML Security' | 'Research' | 'GIS & Realtime' | 'Systems' | 'Game' | 'Full-Stack';
   summary: string;
   problem: string;
   architecture: string;
@@ -101,11 +106,13 @@ const featuredProjects: Project[] = [
     index: '01',
     title: 'MalPDF DeepDetection',
     subtitle: 'PDF-TransGraph v4.2 — Graduation Thesis',
+    windowLabel: 'MalPDF Workbench',
+    backdropTone: 'ocean',
     role: 'Lead ML Security Engineer & Author',
     year: '2026',
     category: 'ML Security',
     summary:
-      '4-modality Graphormer PDF malware detector (3.60 MiB branchless ONNX, 1.662 ms CPU forward) paired with Mondrian Conformal calibration and fail-closed pikepdf binary CDR.',
+      'Four-modality Graphormer PDF malware detector (3.60 MiB branchless ONNX, 1.662 ms CPU forward) paired with Mondrian Conformal calibration and fail-closed pikepdf binary CDR.',
     problem:
       'Static PDF scanners frequently fail against obfuscated action chains, polyglot containers, and active JavaScript triggers, while deep neural classifiers often suffer high false positive rates on legitimate publisher documents and lack safe document reconstruction.',
     architecture:
@@ -132,16 +139,19 @@ const featuredProjects: Project[] = [
       {
         src: './assets/work/malpdf-real-ui.png',
         alt: 'MalPDF DeepDetection workbench interface',
+        windowLabel: 'MalPDF Workbench',
         caption: 'Live workbench UI served on Hugging Face Spaces'
       },
       {
         src: './assets/work/malpdf-scan-ui.png',
         alt: 'MalPDF structural scan verdict with Mondrian conformal calibration',
+        windowLabel: 'Conformal Verdict',
         caption: 'Conformal verdict view with risk score and structural flags'
       },
       {
         src: './assets/work/malpdf-cdr-ui.png',
         alt: 'MalPDF fail-closed pikepdf binary CDR sanitization view',
+        windowLabel: 'Binary CDR Inspector',
         caption: 'Fail-closed pikepdf binary CDR stripping active triggers at SSIM 1.00'
       }
     ],
@@ -155,11 +165,13 @@ const featuredProjects: Project[] = [
     index: '02',
     title: 'HealthApp',
     subtitle: 'University Scientific Research (NCKH 2026)',
+    windowLabel: 'HealthApp Flutter Web',
+    backdropTone: 'teal',
     role: 'Full-Stack & AI Architecture (5-Member Team)',
     year: '2026',
     category: 'Research',
     summary:
-      'Flutter and FastAPI health assistant keeping RMR/TDEE/MET math deterministic while isolating AI-proposed pgvector plans from confirmed Cloud Firestore daily logs.',
+      'Flutter and FastAPI health assistant keeping RMR, TDEE, and MET math deterministic while isolating AI-proposed pgvector plans from confirmed Cloud Firestore daily logs.',
     problem:
       'Consumer LLM fitness apps frequently hallucinate calorie targets, overwrite user records silently, or leak unconfirmed coaching drafts into historical health tracking logs.',
     architecture:
@@ -178,21 +190,23 @@ const featuredProjects: Project[] = [
     ],
     tags: ['Flutter', 'FastAPI', 'PostgreSQL', 'pgvector', 'BAAI/bge-m3', 'Cloud Firestore'],
     image: './assets/work/healthapp-real-ui.png',
-    imageAlt: 'HealthApp Flutter Web interface',
+    imageAlt: 'HealthApp Flutter Web dashboard interface',
     gallery: [
       {
         src: './assets/work/healthapp-real-ui.png',
         alt: 'HealthApp Flutter Web dashboard',
+        windowLabel: 'HealthApp Dashboard',
         caption: 'Cross-platform Flutter Web interface with deterministic daily logs'
       },
       {
         src: './assets/work/healthapp-arch.png',
         alt: 'HealthApp dual-storage architecture diagram',
+        windowLabel: 'Dual-Storage Architecture',
         caption: 'Isolation between pgvector Plan V2 drafts and Cloud Firestore daily records'
       }
     ],
     liveUrl: './demos/healthapp/',
-    liveLabel: 'Launch Flutter Web App',
+    liveLabel: 'Launch Flutter App',
     githubUrl: 'https://github.com/DrStone113/NCKH',
     embeddable: true
   },
@@ -201,9 +215,11 @@ const featuredProjects: Project[] = [
     index: '03',
     title: 'EcoCycle',
     subtitle: 'GIS Fleet Monitoring & Dispatch Monorepo',
+    windowLabel: 'EcoCycle GIS Dispatch',
+    backdropTone: 'emerald',
     role: 'Full-Stack & GIS Engineer',
     year: '2026',
-    category: 'GIS / Realtime',
+    category: 'GIS & Realtime',
     summary:
       'Real-time urban waste-collection fleet dispatch combining React, TypeScript, NestJS, TimescaleDB, Redis, Socket.IO telemetry, OpenLayers, and GraphHopper map matching.',
     problem:
@@ -227,6 +243,7 @@ const featuredProjects: Project[] = [
       {
         src: './assets/work/ecocycle-live-ui.png',
         alt: 'EcoCycle GIS dispatch map across Ninh Kieu',
+        windowLabel: 'EcoCycle Live Map',
         caption: 'Live simulated telemetry, route replay, and depot placement map'
       }
     ],
@@ -239,6 +256,8 @@ const featuredProjects: Project[] = [
     index: '04',
     title: 'PingGate',
     subtitle: 'Windows C# / WPF Route Optimizer',
+    windowLabel: 'PingGate Desktop',
+    backdropTone: 'amber',
     role: 'Systems & Desktop Engineer',
     year: '2026',
     category: 'Systems',
@@ -266,6 +285,7 @@ const featuredProjects: Project[] = [
       {
         src: './assets/work/pinggate-real-ui.png',
         alt: 'PingGate route optimizer main dashboard',
+        windowLabel: 'PingGate Desktop',
         caption: 'Active UDP endpoint detection, route status, and trial telemetry'
       }
     ],
@@ -276,6 +296,8 @@ const featuredProjects: Project[] = [
     index: '05',
     title: 'Pixel Adventure',
     subtitle: 'Flutter 3.9 & Flame 1.33 Platformer',
+    windowLabel: 'Pixel Adventure',
+    backdropTone: 'indigo',
     role: 'Game & Mobile Developer',
     year: '2025',
     category: 'Game',
@@ -303,24 +325,28 @@ const featuredProjects: Project[] = [
       {
         src: './assets/images/Main Characters/Virtual Guy/Idle (32x32).png',
         alt: 'Virtual Guy sprite sheet',
+        windowLabel: 'Virtual Guy',
         caption: 'Virtual Guy idle sheet (32x32 pixel frames)',
         isPixelArt: true
       },
       {
         src: './assets/images/Main Characters/Pink Man/Idle (32x32).png',
         alt: 'Pink Man sprite sheet',
+        windowLabel: 'Pink Man',
         caption: 'Pink Man idle sheet (32x32 pixel frames)',
         isPixelArt: true
       },
       {
         src: './assets/images/Main Characters/Ninja Frog/Idle (32x32).png',
         alt: 'Ninja Frog sprite sheet',
+        windowLabel: 'Ninja Frog',
         caption: 'Ninja Frog idle sheet (32x32 pixel frames)',
         isPixelArt: true
       },
       {
         src: './assets/images/Main Characters/Mask Dude/Idle (32x32).png',
         alt: 'Mask Dude sprite sheet',
+        windowLabel: 'Mask Dude',
         caption: 'Mask Dude idle sheet (32x32 pixel frames)',
         isPixelArt: true
       }
@@ -338,6 +364,8 @@ const archiveProjects: Project[] = [
     index: '06',
     title: 'Helm',
     subtitle: 'Multi-Workspace Project Operations SaaS',
+    windowLabel: 'Helm Workspace',
+    backdropTone: 'ocean',
     role: 'Full-Stack Developer',
     year: '2025',
     category: 'Full-Stack',
@@ -345,7 +373,7 @@ const archiveProjects: Project[] = [
     problem: 'Coordinating multi-team tasks, subtasks, priorities, and sprint metrics inside a single fast workspace without heavyweight enterprise clutter.',
     architecture: 'React 19 client managed with Redux Toolkit and Recharts visualizations talking to a Node.js/Express REST API backed by MongoDB workspace collections and role-scoped authorization.',
     highlights: [
-      'Workspace switcher, priority/status filtering, and live Recharts progress breakdowns.',
+      'Workspace switcher, priority and status filtering, and live Recharts progress breakdowns.',
       'Role-scoped team member assignments and task lifecycle workflows.'
     ],
     metrics: [
@@ -355,7 +383,7 @@ const archiveProjects: Project[] = [
     tags: ['React 19', 'Redux Toolkit', 'Node.js', 'MongoDB', 'Recharts'],
     image: './assets/work/helm-real-ui.png',
     imageAlt: 'Helm task management dashboard',
-    gallery: [{ src: './assets/work/helm-real-ui.png', alt: 'Helm dashboard overview' }],
+    gallery: [{ src: './assets/work/helm-real-ui.png', alt: 'Helm dashboard overview', windowLabel: 'Helm Workspace' }],
     liveUrl: 'https://drstone113.github.io/Helm/',
     liveLabel: 'Open Live Demo',
     githubUrl: 'https://github.com/DrStone113/Helm',
@@ -366,6 +394,8 @@ const archiveProjects: Project[] = [
     index: '07',
     title: 'Fashivo',
     subtitle: 'Vue 3 Fashion E-Commerce Platform',
+    windowLabel: 'Fashivo Storefront',
+    backdropTone: 'slate',
     role: 'Full-Stack Developer',
     year: '2025',
     category: 'Full-Stack',
@@ -373,7 +403,7 @@ const archiveProjects: Project[] = [
     problem: 'Building a responsive apparel catalog with instant client-side cache synchronization, clean REST contracts, and relational inventory data.',
     architecture: 'Vue 3 SPA using Pinia stores and TanStack Query caching connected to an Express API with OpenAPI specification and PostgreSQL normalized product tables.',
     highlights: [
-      'Instant category/facet filtering and persistent cart state management.',
+      'Instant category and facet filtering with persistent cart state management.',
       'Typed OpenAPI documentation covering catalog, cart, and order endpoints.'
     ],
     metrics: [
@@ -383,7 +413,7 @@ const archiveProjects: Project[] = [
     tags: ['Vue 3', 'Pinia', 'TanStack Query', 'Express', 'PostgreSQL'],
     image: './assets/work/fashivo-real-ui.png',
     imageAlt: 'Fashivo Vue 3 storefront interface',
-    gallery: [{ src: './assets/work/fashivo-real-ui.png', alt: 'Fashivo storefront catalog' }],
+    gallery: [{ src: './assets/work/fashivo-real-ui.png', alt: 'Fashivo storefront catalog', windowLabel: 'Fashivo Storefront' }],
     liveUrl: './demos/fashivo/',
     liveLabel: 'Launch Storefront',
     githubUrl: 'https://github.com/DrStone113/Fashivo',
@@ -394,6 +424,8 @@ const archiveProjects: Project[] = [
     index: '08',
     title: 'Here to Slay Online',
     subtitle: 'Realtime Multiplayer Card Table',
+    windowLabel: 'Here to Slay Table',
+    backdropTone: 'indigo',
     role: 'Frontend & Realtime Engineer',
     year: '2025',
     category: 'Game',
@@ -411,7 +443,7 @@ const archiveProjects: Project[] = [
     tags: ['React 18', 'Zustand', 'Tailwind CSS', 'Socket.IO'],
     image: './assets/work/heretoslay-real-ui.png',
     imageAlt: 'Here to Slay Online leader selection table',
-    gallery: [{ src: './assets/work/heretoslay-real-ui.png', alt: 'Here to Slay leader selection screen' }],
+    gallery: [{ src: './assets/work/heretoslay-real-ui.png', alt: 'Here to Slay leader selection screen', windowLabel: 'Here to Slay Table' }],
     liveUrl: './demos/heretoslay/',
     liveLabel: 'Play Demo',
     embeddable: true
@@ -421,6 +453,8 @@ const archiveProjects: Project[] = [
     index: '09',
     title: 'SnackShop',
     subtitle: 'ASP.NET Web Forms & SQL Server Storefront',
+    windowLabel: 'SnackShop Store',
+    backdropTone: 'rose',
     role: 'Backend & Full-Stack Developer',
     year: '2025',
     category: 'Full-Stack',
@@ -438,7 +472,7 @@ const archiveProjects: Project[] = [
     tags: ['ASP.NET Web Forms', 'C#', 'SQL Server'],
     image: './assets/work/snackshop-real-ui.png',
     imageAlt: 'SnackShop ASP.NET storefront interface',
-    gallery: [{ src: './assets/work/snackshop-real-ui.png', alt: 'SnackShop homepage' }],
+    gallery: [{ src: './assets/work/snackshop-real-ui.png', alt: 'SnackShop homepage', windowLabel: 'SnackShop Store' }],
     liveUrl: 'https://drstone113.github.io/SnackShop/demo/',
     liveLabel: 'Open Live Demo',
     githubUrl: 'https://github.com/DrStone113/SnackShop',
@@ -449,12 +483,14 @@ const archiveProjects: Project[] = [
     index: '10',
     title: 'Planex',
     subtitle: 'Personal Task Manager & Calendar Planner',
+    windowLabel: 'Planex Calendar',
+    backdropTone: 'titanium',
     role: 'Full-Stack Developer',
     year: '2025',
     category: 'Full-Stack',
     summary: 'PHP 8, MySQL, and Firebase FCM task planner with calendar views and an automated free-slot finder.',
     problem: 'Helping students schedule recurring coursework around existing deadlines and receive timely push reminders without missing open study windows.',
-    architecture: 'PHP 8 MVC-style backend with MySQL task/event tables, calendar scheduling endpoints, free-slot interval detection, and Firebase Cloud Messaging (FCM) notifications.',
+    architecture: 'PHP 8 MVC-style backend with MySQL task and event tables, calendar scheduling endpoints, free-slot interval detection, and Firebase Cloud Messaging (FCM) notifications.',
     highlights: [
       'Automated free-slot finder scanning daily calendar intervals.',
       'Push notification reminders delivered through Firebase Cloud Messaging.'
@@ -466,7 +502,7 @@ const archiveProjects: Project[] = [
     tags: ['PHP 8', 'MySQL', 'Firebase FCM'],
     image: './assets/planex/banner-img.svg',
     imageAlt: 'Planex task manager illustration',
-    gallery: [{ src: './assets/planex/banner-img.svg', alt: 'Planex banner illustration' }],
+    gallery: [{ src: './assets/planex/banner-img.svg', alt: 'Planex banner illustration', windowLabel: 'Planex Calendar' }],
     liveUrl: 'https://drstone113.github.io/personal-task-manager/',
     liveLabel: 'Open Project Page',
     githubUrl: 'https://github.com/DrStone113/personal-task-manager',
@@ -477,16 +513,16 @@ const archiveProjects: Project[] = [
 export const portfolio: PortfolioData = {
   profile: {
     name: 'Thach Nguyen Khang',
-    firstLine: 'THACH NGUYEN',
-    secondLine: 'KHANG',
-    role: 'AI/ML Security, Full-Stack & Flutter Software Engineer',
+    firstLine: 'Thach Nguyen',
+    secondLine: 'Khang',
+    role: 'AI/ML Security, Full-Stack & Flutter Engineer',
     degree: 'Final-Year Information Technology (High-Quality Program)',
     university: 'Can Tho University',
     program: 'High-Quality Program',
     gpa: '3.57 / 4.00',
     graduation: 'April 2027',
     location: 'Can Tho, Vietnam',
-    cityShort: 'CAN THO',
+    cityShort: 'Can Tho',
     timezone: 'Asia/Ho_Chi_Minh',
     tzLabel: 'GMT+7',
     email: 'khangstone294@gmail.com',
@@ -529,21 +565,21 @@ export const portfolio: PortfolioData = {
     {
       id: 'ml-security',
       index: '01',
-      title: 'ML & Security Systems',
+      title: 'ML Security & Hybrid RAG',
       summary: 'Production CPU inference, calibrated abstention, and structural PDF sanitization.',
       skills: ['PyTorch', 'ONNX Runtime', 'Graphormer', 'Conformal Prediction', 'pikepdf CDR', 'FastAPI', 'pgvector', 'BAAI/bge-m3']
     },
     {
       id: 'fullstack-realtime',
       index: '02',
-      title: 'Full-Stack & Real-Time',
+      title: 'Full-Stack & Realtime Web',
       summary: 'Modern TypeScript frontends paired with relational, document, and time-series backends.',
       skills: ['React 19', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'NestJS', 'Express', 'TimescaleDB', 'Redis', 'Socket.IO', 'OpenLayers', 'GraphHopper']
     },
     {
       id: 'mobile-desktop',
       index: '03',
-      title: 'Mobile, Desktop & Infra',
+      title: 'Mobile & Native Systems',
       summary: 'Cross-platform Flutter products, 2D game physics, and native Windows diagnostics.',
       skills: ['Flutter', 'Flame 1.33', 'Dart', 'C# / WPF', 'ETW UDP', 'OpenVPN /32', 'ASP.NET', 'SQL Server', 'PHP 8', 'MySQL', 'Docker', 'Firebase']
     }
@@ -551,7 +587,7 @@ export const portfolio: PortfolioData = {
   timeline: [
     {
       id: 'ctu',
-      period: '2022 — 2027',
+      period: '2022 – 2027',
       title: 'B.Sc. Information Technology (High-Quality Program)',
       organization: 'Can Tho University',
       type: 'Education',
@@ -564,7 +600,7 @@ export const portfolio: PortfolioData = {
       title: 'Full-Stack Web & Game Engineering Suite',
       organization: 'Independent & Coursework Builds',
       type: 'Full-Stack',
-      description: 'Shipped five deployed web and game applications across diverse stacks to master state management, transactions, and real-time sync.',
+      description: 'Shipped deployed web and game applications across diverse stacks covering state management, atomic transactions, and real-time sync.',
       highlights: ['Helm (React 19 + MongoDB), Fashivo (Vue 3 + PostgreSQL)', 'Here to Slay (Socket.IO), SnackShop (ASP.NET), Pixel Adventure (Flame), Planex (PHP 8)']
     },
     {
@@ -582,7 +618,7 @@ export const portfolio: PortfolioData = {
       title: 'EcoCycle GIS & PingGate Windows Optimizer',
       organization: 'Systems Engineering Builds',
       type: 'Systems',
-      description: 'Built real-time fleet dispatch monitoring with TimescaleDB/GraphHopper alongside a native C# WPF ETW UDP route optimizer.',
+      description: 'Built real-time fleet dispatch monitoring with TimescaleDB and GraphHopper alongside a native C# WPF ETW UDP route optimizer.',
       highlights: ['EcoCycle live Ninh Kieu interactive telemetry map', 'PingGate 60s /32 OpenVPN trial rollback (168/168 Release tests)']
     },
     {

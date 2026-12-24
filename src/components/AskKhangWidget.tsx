@@ -10,7 +10,7 @@ const QUICK_PROMPTS = [
   'What roles is Khang open to?'
 ] as const;
 
-type ResponseMode = 'IDLE' | 'LIVE AI' | 'OFFLINE SUMMARY';
+type ResponseMode = 'Ready' | 'Live AI' | 'Offline';
 
 function buildOfflineSummary(input: string): string {
   const q = input.toLowerCase();
@@ -67,7 +67,7 @@ export function AskKhangWidget() {
   const [answer, setAnswer] = useState(
     'Ask about MalPDF ONNX metrics, HealthApp safety isolation, EcoCycle telemetry, PingGate, or hiring availability.'
   );
-  const [mode, setMode] = useState<ResponseMode>('IDLE');
+  const [mode, setMode] = useState<ResponseMode>('Ready');
   const [loading, setLoading] = useState(false);
 
   async function askQuestion(rawText: string) {
@@ -94,10 +94,10 @@ export function AskKhangWidget() {
       const reply = extractReply(json);
       if (!reply) throw new Error('Empty response');
       setAnswer(reply);
-      setMode('LIVE AI');
+      setMode('Live AI');
     } catch {
       setAnswer(buildOfflineSummary(trimmed));
-      setMode('OFFLINE SUMMARY');
+      setMode('Offline');
     } finally {
       window.clearTimeout(timer);
       setLoading(false);
@@ -110,37 +110,46 @@ export function AskKhangWidget() {
   };
 
   return (
-    <div className="flex h-full flex-col justify-between gap-4 font-mono-tech">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2 text-xs text-[#F4F4F5]">
-          <Terminal className="h-3.5 w-3.5 text-[#D9FF00]" aria-hidden="true" />
-          <span className="font-semibold tracking-[0.06em]">ASK_KHANG.SH</span>
+    <div className="flex h-full flex-col justify-between gap-4">
+      {/* Apple-style Window Header Bar */}
+      <div className="flex items-center justify-between gap-2 pb-1">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)]/14 text-[var(--accent)]">
+            <Terminal className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
+              Ask Khang
+            </h3>
+            <p className="text-xs text-[var(--muted)]">Portfolio assistant</p>
+          </div>
         </div>
 
-        <span
-          className={`border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] ${
-            mode === 'LIVE AI'
-              ? 'border-[#D9FF00]/50 bg-[#D9FF00]/10 text-[#D9FF00]'
-              : mode === 'OFFLINE SUMMARY'
-                ? 'border-white/[0.16] bg-white/[0.05] text-[#A1A1AA]'
-                : 'border-white/[0.1] text-[#71717A]'
-          }`}
-        >
-          {loading ? 'QUERYING...' : mode}
+        <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-[var(--secondary)]">
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              loading
+                ? 'bg-[var(--accent-soft)]'
+                : mode === 'Live AI'
+                  ? 'bg-[#30D158]'
+                  : 'bg-[var(--accent)]'
+            }`}
+            aria-hidden="true"
+          />
+          <span>{loading ? 'Thinking...' : mode}</span>
         </span>
       </div>
 
-      {/* Terminal Output */}
+      {/* Inset Monospace Terminal Output Well */}
       <div
-        className="flex-1 overflow-y-auto border border-white/[0.08] bg-[#09090B] p-4 text-xs leading-relaxed text-[#D4D4D8]"
+        className="inset-well font-mono-tech flex-1 overflow-y-auto rounded-[18px] p-4 text-[12.5px] leading-relaxed text-[var(--secondary)]"
         aria-live="polite"
       >
-        <span className="text-[#D9FF00]">&gt; </span>
+        <span className="text-[var(--accent)]">&gt; </span>
         {answer}
       </div>
 
-      {/* Quick Prompt Pills */}
+      {/* Rounded Quick Prompt Pills */}
       <div className="flex flex-wrap gap-1.5">
         {QUICK_PROMPTS.map((prompt) => (
           <button
@@ -151,15 +160,15 @@ export function AskKhangWidget() {
               void askQuestion(prompt);
             }}
             disabled={loading}
-            className="cursor-pointer border border-white/[0.1] bg-[#09090B] px-2.5 py-1 text-left text-[11px] text-[#A1A1AA] transition-colors hover:border-[#D9FF00] hover:text-[#D9FF00] disabled:opacity-50"
+            className="glass-chip cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)] disabled:opacity-50"
           >
             {prompt}
           </button>
         ))}
       </div>
 
-      {/* Prompt Input Form */}
-      <form onSubmit={handleSubmit} className="flex items-stretch gap-2">
+      {/* Rounded Pill Prompt Input */}
+      <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <label htmlFor="ask-khang-input" className="sr-only">
           Ask about Thach Nguyen Khang&apos;s projects or experience
         </label>
@@ -168,17 +177,17 @@ export function AskKhangWidget() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Ask about projects, metrics, stack..."
-          className="min-w-0 flex-1 border border-white/[0.12] bg-[#09090B] px-3 py-2 text-xs text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#D9FF00] focus:outline-none"
+          placeholder="Ask about metrics, stack, roles..."
+          className="inset-well font-mono-tech min-w-0 flex-1 rounded-full px-4 py-2.5 text-xs text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
         />
         <button
           type="submit"
           disabled={loading || !query.trim()}
           aria-label="Send question"
-          className="inline-flex cursor-pointer items-center justify-center gap-1.5 bg-[#D9FF00] px-3.5 py-2 text-xs font-semibold text-[#09090B] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="liquid-cta inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-45"
         >
           <Send className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="hidden sm:inline">ASK</span>
+          <span className="hidden sm:inline">Ask</span>
         </button>
       </form>
     </div>

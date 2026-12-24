@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { portfolio, type Project } from '../data/portfolio';
 import { gsap, useMotion } from '../lib/motion';
+import { MacWindowFrame } from './MacWindowFrame';
 
 export interface SelectedWorkProps {
   onSelectProject: (project: Project) => void;
@@ -14,55 +15,76 @@ const PIXEL_HEROES = [
   { name: 'Mask Dude', src: './assets/images/Main Characters/Mask Dude/Idle (32x32).png' }
 ];
 
-function ProjectMedia({ project, isDesktopPinned }: { project: Project; isDesktopPinned: boolean }) {
-  if (project.isPixelArt) {
-    return (
-      <div className="relative w-full h-full bg-[#0C0C10] flex flex-col items-center justify-center overflow-hidden p-6">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative z-10 flex items-end justify-center gap-4 sm:gap-6">
-          {PIXEL_HEROES.map((hero) => (
-            <div key={hero.name} className="flex flex-col items-center gap-2">
-              <div
-                className="w-16 h-16 sm:w-20 sm:h-20 pixel-art"
-                role="img"
-                aria-label={`${hero.name} pixel art sprite`}
-                style={{
-                  backgroundImage: `url("${hero.src}")`,
-                  backgroundSize: '1100% 100%',
-                  backgroundPosition: '0% 0%',
-                  backgroundRepeat: 'no-repeat'
-                }}
-              />
-              <span className="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-[#71717A]">
-                {hero.name.split(' ')[0]}
-              </span>
-            </div>
-          ))}
-        </div>
-        <div className="relative z-10 mt-6 h-px w-full max-w-[320px] bg-[#D9FF00]/45" aria-hidden="true" />
-      </div>
-    );
-  }
+function updateSpotlight(e: ReactPointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+  el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+}
 
+function PixelShowcaseFrame({ isPinnedMode }: { isPinnedMode: boolean }) {
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#0D0D10]">
-      <img
-        src={project.image}
-        alt={project.imageAlt}
-        loading="eager"
-        data-parallax-img={isDesktopPinned ? 'true' : undefined}
-        className={`h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
-          isDesktopPinned ? 'w-[116%] max-w-none -ml-[8%]' : 'w-full'
-        }`}
+    <div
+      className="relative flex w-full items-center justify-center overflow-hidden rounded-[20px] border border-white/[0.12] p-3.5 sm:p-5"
+      style={{
+        background:
+          'radial-gradient(90% 85% at 50% 10%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 58, 138, 0.28) 50%, rgba(10, 14, 28, 0.78) 100%)'
+      }}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
       />
+      <div
+        data-parallax-window={isPinnedMode ? 'true' : undefined}
+        className="flex w-full flex-col overflow-hidden rounded-[14px] border border-white/[0.2] bg-[#0B1224] shadow-[0_18px_44px_-10px_rgba(0,0,0,0.46)] will-change-transform"
+      >
+        <div className="relative flex h-7 shrink-0 items-center bg-[#152038]/90 px-3 backdrop-blur-md border-b border-white/[0.08]">
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
+          </div>
+          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 truncate max-w-[60%] text-[11px] font-medium text-slate-300">
+            Pixel Adventure
+          </span>
+        </div>
+
+        <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center px-6 py-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(14, 165, 233, 0) 0%, rgba(14, 165, 233, 0.16) 100%)'
+            }}
+          />
+          <div className="relative z-10 flex items-end justify-center gap-4 sm:gap-6">
+            {PIXEL_HEROES.map((hero) => (
+              <div key={hero.name} className="flex flex-col items-center gap-2">
+                <div
+                  className="w-14 h-14 sm:w-20 sm:h-20 pixel-art drop-shadow-[0_10px_16px_rgba(0,0,0,0.45)]"
+                  role="img"
+                  aria-label={`${hero.name} pixel art sprite`}
+                  style={{
+                    backgroundImage: `url("${hero.src}")`,
+                    backgroundSize: '1100% 100%',
+                    backgroundPosition: '0% 0%',
+                    backgroundRepeat: 'no-repeat'
+                  }}
+                />
+                <span className="text-[11px] font-medium text-slate-300/90">
+                  {hero.name.split(' ')[0]}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div
+            className="relative z-10 mt-5 h-1.5 w-4/5 max-w-[340px] rounded-full bg-gradient-to-r from-[#0A84FF]/30 via-[#64D2FF]/65 to-[#0A84FF]/30"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -91,7 +113,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Fine-pointer 60fps floating "VIEW CASE ↗" cursor pill
+  // Fine-pointer 60fps floating Liquid Glass cursor pill ("View case ↗")
   useEffect(() => {
     const cursor = cursorRef.current;
     if (!cursor || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -115,8 +137,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
     const trackEl = trackRef.current;
     if (!section || !pinEl || !trackEl) return;
 
-    const disableMotion = reducedMotion || paused;
-    if (disableMotion) {
+    if (reducedMotion || paused) {
       setActiveIndex(0);
       return;
     }
@@ -151,16 +172,16 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
         }
       });
 
-      const parallaxImgs = trackEl.querySelectorAll<HTMLImageElement>('[data-parallax-img="true"]');
-      parallaxImgs.forEach((img) => {
+      const parallaxWindows = trackEl.querySelectorAll<HTMLElement>('[data-parallax-window="true"]');
+      parallaxWindows.forEach((win) => {
         gsap.fromTo(
-          img,
-          { xPercent: -8 },
+          win,
+          { xPercent: -1.8 },
           {
-            xPercent: 8,
+            xPercent: 1.8,
             ease: 'none',
             scrollTrigger: {
-              trigger: img.closest('[data-work-card]') || img,
+              trigger: win.closest('[data-work-card]') || win,
               containerAnimation: scrollTween,
               start: 'left right',
               end: 'right left',
@@ -180,15 +201,15 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
       cards.forEach((card) => {
         gsap.fromTo(
           card,
-          { clipPath: 'inset(12% 0% 0% 0%)', opacity: 0.2 },
+          { clipPath: 'inset(10% 0% 0% 0% round 28px)', opacity: 0.25 },
           {
-            clipPath: 'inset(0% 0% 0% 0%)',
+            clipPath: 'inset(0% 0% 0% 0% round 28px)',
             opacity: 1,
             duration: 0.78,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: card,
-              start: 'top 86%',
+              start: 'top 88%',
               once: true
             }
           }
@@ -210,55 +231,59 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-[#09090B] border-t border-white/[0.08]"
+      className="relative"
       aria-labelledby="work-heading"
     >
-      {/* Floating custom hover cursor pill (fine-pointer desktop only) */}
+      {/* Floating Liquid Glass hover cursor pill */}
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className={`hidden lg:flex fixed top-0 left-0 z-50 pointer-events-none items-center gap-1.5 rounded-full bg-[#D9FF00] text-[#09090B] font-mono-tech text-[11px] font-semibold tracking-[0.14em] uppercase px-3.5 py-2 transition-opacity duration-150 ${
+        className={`hidden lg:flex fixed top-0 left-0 z-50 pointer-events-none items-center gap-1.5 rounded-full liquid-glass px-4 py-2 text-xs font-semibold text-[var(--ink)] transition-opacity duration-150 ${
           cursorActive ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
         }`}
       >
-        <span>VIEW CASE</span>
-        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.4} />
+        <span>View case</span>
+        <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={2.2} />
       </div>
 
       {/* Pinned Horizontal Featured Showcase (Desktop) / Vertical Stack (Mobile & Tablet) */}
       <div
         ref={pinRef}
         className={`relative ${
-          isPinnedMode ? 'h-svh flex flex-col justify-center overflow-hidden pt-20 pb-8' : 'py-20 md:py-28'
+          isPinnedMode ? 'h-svh flex flex-col justify-center overflow-hidden pt-20 pb-6' : 'py-20 md:py-28'
         }`}
       >
-        <div className="max-w-[1440px] w-full mx-auto px-6 md:px-10 lg:px-12 mb-8 lg:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 mb-6 lg:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-3 mb-3">
-              <span className="inline-block w-2 h-2 bg-[#D9FF00]" aria-hidden="true" />
-              <p className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#A1A1AA]">
-                02 / SELECTED WORK
-              </p>
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-chip text-xs font-medium mb-3">
+              <span
+                className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]"
+                aria-hidden="true"
+              />
+              <span className="text-[var(--secondary)]">Selected Work</span>
             </div>
             <h2
               id="work-heading"
-              className="font-display text-[clamp(2rem,4vw,3.5rem)] font-semibold tracking-[-0.03em] leading-[1.02] text-[#F4F4F5]"
+              className="font-display text-[clamp(2rem,3.9vw,3.35rem)] font-semibold tracking-[-0.036em] leading-[1.04] text-[var(--ink)]"
             >
               Flagship Systems
             </h2>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="font-mono-tech text-xs tracking-[0.16em] text-[#A1A1AA]">
-              <span className="text-[#D9FF00]">{isPinnedMode ? displayActive : '01'}</span>
-              {' — '}
+          <div className="flex items-center gap-3.5">
+            <span className="text-xs font-medium text-[var(--muted)] tabular-nums">
+              <span className="text-[var(--ink)] font-semibold">{isPinnedMode ? displayActive : '01'}</span>
+              {' / '}
               {displayTotal}
             </span>
             {isPinnedMode && (
-              <div className="w-28 h-px bg-white/[0.12] overflow-hidden" aria-hidden="true">
+              <div
+                className="w-28 h-1.5 rounded-full overflow-hidden bg-[var(--hairline)]"
+                aria-hidden="true"
+              >
                 <div
                   ref={progressRef}
-                  className="h-full w-full bg-[#D9FF00] origin-left"
+                  className="h-full w-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-soft)] origin-left"
                   style={{ transform: 'scaleX(0)' }}
                 />
               </div>
@@ -270,8 +295,8 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
           ref={trackRef}
           className={
             isPinnedMode
-              ? 'flex flex-nowrap items-stretch gap-8 lg:gap-10 px-6 md:px-10 lg:px-12 w-max'
-              : 'max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8'
+              ? 'flex flex-nowrap items-stretch gap-7 lg:gap-8 px-5 sm:px-8 lg:px-12 w-max'
+              : 'max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7'
           }
         >
           {featured.map((project) => (
@@ -287,73 +312,80 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                   onSelectProject(project);
                 }
               }}
+              onPointerMove={updateSpotlight}
               onPointerEnter={() => setCursorActive(true)}
               onPointerLeave={() => setCursorActive(false)}
-              className={`group relative bg-[#111113] border border-white/[0.08] hover:border-[#D9FF00]/50 transition-colors duration-300 flex flex-col overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D9FF00] ${
+              className={`group glass-surface bento-spotlight rounded-[28px] p-4 sm:p-5 flex flex-col gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                 isPinnedMode
-                  ? 'w-[clamp(480px,50vw,740px)] h-[min(64svh,540px)] shrink-0'
-                  : 'min-h-[420px]'
+                  ? 'w-[clamp(480px,48vw,680px)] max-h-[calc(100svh-196px)] shrink-0'
+                  : ''
               }`}
               aria-label={`Open case study for ${project.title}`}
             >
-              {/* Card Meta Bar (keeps real screenshots 100% unobstructed) */}
-              <div className="px-4 py-2.5 bg-[#0C0C10] border-b border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
+              {/* Clean airy header row above media */}
+              <div className="flex items-center justify-between gap-3 px-1">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="font-mono-tech text-[11px] font-medium tracking-[0.14em] text-[#D9FF00] shrink-0">
+                  <span className="text-xs font-semibold tabular-nums text-[var(--accent)] shrink-0">
                     {project.index}
                   </span>
-                  <span className="h-3 w-px bg-white/[0.14] shrink-0" aria-hidden="true" />
-                  <span className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#A1A1AA] truncate">
-                    {project.category}
+                  <span className="text-xs font-medium text-[var(--muted)] truncate">
+                    {project.category} · {project.year}
                   </span>
                 </div>
                 {project.liveUrl && (
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-[#D9FF00] text-[#09090B] font-semibold shrink-0">
-                    <span className="w-1.5 h-1.5 bg-[#09090B]" aria-hidden="true" />
-                    LIVE
+                  <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-[var(--ink)] shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#30D158] shadow-[0_0_8px_rgba(48,209,88,0.8)]" aria-hidden="true" />
+                    Live
                   </span>
                 )}
               </div>
 
-              {/* Media Frame */}
-              <div className={`relative w-full overflow-hidden border-b border-white/[0.08] ${isPinnedMode ? 'h-[53%]' : 'aspect-[16/10]'}`}>
-                <ProjectMedia project={project} isDesktopPinned={isPinnedMode} />
+              {/* Tone-matched MacWindowFrame (object-contain, 100% unclipped) or Pixel Console */}
+              <div className="shrink-0 px-1 sm:px-2">
+                {project.isPixelArt ? (
+                  <PixelShowcaseFrame isPinnedMode={isPinnedMode} />
+                ) : (
+                  <MacWindowFrame
+                    src={project.image}
+                    alt={project.imageAlt}
+                    title={project.windowLabel}
+                    tone={project.backdropTone}
+                    eager
+                    isParallax={isPinnedMode}
+                    imgClassName={isPinnedMode ? 'max-h-[250px] xl:max-h-[295px]' : 'max-h-[340px]'}
+                  />
+                )}
               </div>
 
-              {/* Card Body */}
-              <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4">
+              {/* Card details */}
+              <div className="flex-1 flex flex-col justify-between gap-3 px-1 min-h-0">
                 <div>
-                  <div className="flex items-baseline justify-between gap-3 mb-2">
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#F4F4F5] group-hover:text-[#D9FF00] transition-colors">
+                  <div className="flex items-baseline justify-between gap-3 mb-1">
+                    <h3 className="font-display text-xl sm:text-[1.4rem] font-semibold tracking-[-0.028em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                       {project.title}
                     </h3>
-                    <span className="font-mono-tech text-xs text-[#71717A] shrink-0">
-                      {project.year}
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--secondary)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                      <span>Inspect</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                  <p className="font-mono-tech text-[11px] tracking-[0.06em] text-[#71717A] mb-3">
+                  <p className="text-xs font-medium text-[var(--muted)] mb-2">
                     {project.role}
                   </p>
-                  <p className="text-sm leading-relaxed text-[#A1A1AA] line-clamp-2">
+                  <p className="text-sm leading-relaxed text-[var(--secondary)] line-clamp-2">
                     {project.summary}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5 min-w-0">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono-tech text-[10px] tracking-[0.06em] px-2 py-0.5 border border-white/[0.08] text-[#A1A1AA] whitespace-nowrap"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#F4F4F5] group-hover:text-[#D9FF00] shrink-0 transition-colors">
-                    <span>Case</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {project.tags.slice(0, 4).map((tag) => (
+                    <span
+                      key={tag}
+                      className="glass-chip rounded-full px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </article>
@@ -361,23 +393,23 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
         </div>
       </div>
 
-      {/* Archive Table (06 — 10) */}
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12 pb-24 lg:pb-32 pt-12 lg:pt-20 border-t border-white/[0.08]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+      {/* Archive Table (06 – 10) inside sleek Liquid Glass surface */}
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pb-20 lg:pb-28 pt-8 lg:pt-14">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
-            <p className="font-mono-tech text-xs tracking-[0.18em] uppercase text-[#71717A] mb-2">
-              ARCHIVE INDEX · 06 — 10
+            <p className="text-xs font-medium text-[var(--muted)] mb-1.5 tabular-nums">
+              Archive · 06 – 10
             </p>
-            <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-[-0.025em] text-[#F4F4F5]">
+            <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
               More Shipped Builds
             </h3>
           </div>
-          <p className="font-mono-tech text-xs text-[#71717A]">
-            Select any row to inspect architecture & live links
+          <p className="text-sm text-[var(--muted)]">
+            Select any project to inspect architecture and live demos
           </p>
         </div>
 
-        <div className="border-t border-white/[0.08]">
+        <div className="glass-surface rounded-[28px] overflow-hidden divide-y divide-[var(--hairline)]">
           {archive.map((project) => (
             <div
               key={project.id}
@@ -390,28 +422,38 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                   onSelectProject(project);
                 }
               }}
-              className="group border-b border-white/[0.08] py-5 px-2 -mx-2 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center cursor-pointer transition-colors hover:bg-[#111113]"
+              className="group px-5 sm:px-7 py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-center cursor-pointer transition-colors hover:bg-[var(--chip-bg)]"
               aria-label={`Inspect ${project.title} case study`}
             >
-              <div className="md:col-span-4 flex items-baseline gap-4 min-w-0">
-                <span className="font-mono-tech text-xs text-[#71717A] group-hover:text-[#D9FF00] transition-colors shrink-0">
-                  {project.index}
-                </span>
-                <span className="font-display text-lg md:text-xl font-medium text-[#F4F4F5] group-hover:translate-x-1 transition-transform truncate">
-                  {project.title}
-                </span>
+              <div className="md:col-span-4 flex items-center gap-4 min-w-0">
+                <div className="hidden sm:block w-16 aspect-[16/10] rounded-[12px] overflow-hidden shrink-0 border border-[var(--hairline)] bg-white">
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    className={`w-full h-full ${project.id === 'planex' ? 'object-contain p-1' : 'object-cover object-top'}`}
+                  />
+                </div>
+                <div className="flex items-baseline gap-3 min-w-0">
+                  <span className="text-xs font-semibold tabular-nums text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                    {project.index}
+                  </span>
+                  <span className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--ink)] group-hover:translate-x-0.5 transition-transform truncate">
+                    {project.title}
+                  </span>
+                </div>
               </div>
 
-              <div className="md:col-span-5 text-sm text-[#A1A1AA] line-clamp-1">
+              <div className="md:col-span-4 text-sm text-[var(--secondary)] line-clamp-1">
                 {project.tags.slice(0, 4).join(' · ')}
               </div>
 
-              <div className="md:col-span-1 font-mono-tech text-xs text-[#71717A]">
+              <div className="md:col-span-1 text-xs font-medium text-[var(--muted)] tabular-nums">
                 {project.year}
               </div>
 
               <div
-                className="md:col-span-2 flex items-center md:justify-end gap-3"
+                className="md:col-span-3 flex items-center md:justify-end gap-2"
                 onClick={(e) => e.stopPropagation()}
               >
                 {project.liveUrl && (
@@ -419,7 +461,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                     href={project.liveUrl}
                     target={/^https?:/.test(project.liveUrl) ? '_blank' : undefined}
                     rel={/^https?:/.test(project.liveUrl) ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-1 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#D9FF00] hover:underline"
+                    className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] hover:text-[var(--accent)]"
                     aria-label={`Open live demo for ${project.title}`}
                   >
                     <span>Live</span>
@@ -431,11 +473,11 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#A1A1AA] hover:text-[#F4F4F5]"
+                    className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium hover:text-[var(--ink)] transition-colors"
                     aria-label={`Open GitHub repository for ${project.title}`}
                   >
                     <Github className="w-3.5 h-3.5" />
-                    <span className="sr-only">GitHub</span>
+                    <span className="sr-only sm:not-sr-only">Code</span>
                   </a>
                 )}
               </div>
@@ -446,3 +488,5 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
     </section>
   );
 }
+
+export default SelectedWork;

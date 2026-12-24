@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Github, Play, Square, X } from 'lucide-react';
 import type { Project } from '../data/portfolio';
 import { gsap, useMotion } from '../lib/motion';
+import { MacWindowFrame } from './MacWindowFrame';
 
 export interface CaseStudyDrawerProps {
   project: Project | null;
@@ -74,22 +75,23 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
       <div
         ref={backdropRef}
         onClick={onClose}
-        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-slate-950/50 backdrop-blur-md"
         aria-hidden="true"
       />
 
       <aside
         ref={panelRef}
-        className="relative z-10 flex h-[100svh] w-full max-w-[780px] flex-col border-l border-white/[0.08] bg-[#09090B] text-[#F4F4F5]"
+        style={{ background: 'var(--drawer-bg)' }}
+        className="relative z-10 flex h-[100svh] w-full max-w-[800px] flex-col overflow-hidden rounded-l-[32px] border-l border-[var(--surface-border)] text-[var(--ink)] shadow-[-28px_0_90px_rgba(0,0,0,0.42)] backdrop-blur-2xl"
       >
-        {/* Sticky Drawer Header */}
-        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] bg-[#09090B]/95 px-6 py-4 backdrop-blur-md md:px-8">
+        {/* Top Frosted Sheet Header */}
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--hairline)] px-6 py-4 md:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="font-mono-tech shrink-0 border border-[#D9FF00]/40 bg-[#D9FF00]/10 px-2 py-0.5 text-[11px] font-medium text-[#D9FF00]">
+            <span className="glass-chip tabular-nums shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]">
               {project.index}
             </span>
-            <span className="font-mono-tech truncate text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">
-              {project.category} · {project.year}
+            <span className="truncate text-xs font-medium text-[var(--secondary)]">
+              {project.category} · <span className="tabular-nums">{project.year}</span>
             </span>
           </div>
 
@@ -98,45 +100,45 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
             type="button"
             onClick={onClose}
             aria-label="Close case study drawer"
-            className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 border border-white/[0.12] bg-[#111113] px-3 font-mono-tech text-xs text-[#F4F4F5] transition-colors hover:border-[#D9FF00] hover:text-[#D9FF00]"
+            className="liquid-glass inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium text-[var(--ink)]"
           >
-            <span>ESC</span>
+            <span>Close</span>
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </header>
 
-        {/* Scrollable Content */}
+        {/* Scrollable Sheet Body */}
         <div
           className="flex-1 overflow-y-auto px-6 py-8 md:px-8 md:py-10"
           style={{ overscrollBehavior: 'contain' }}
         >
-          <div className="border-b border-white/[0.08] pb-8">
+          <div className="border-b border-[var(--hairline)] pb-8">
             <h2
               id="case-drawer-title"
-              className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F4F4F5] md:text-5xl"
+              className="font-display text-3xl font-semibold tracking-[-0.036em] text-[var(--ink)] md:text-5xl"
             >
               {project.title}
             </h2>
-            <p className="mt-2 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#A1A1AA]">
+            <p className="mt-2 text-sm font-medium text-[var(--secondary)]">
               {project.subtitle}
             </p>
-            <p className="mt-1 text-sm text-[#71717A]">{project.role}</p>
+            <p className="mt-1 text-sm text-[var(--muted)]">{project.role}</p>
 
-            <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-[#E4E4E7]">
+            <p className="mt-6 max-w-[64ch] text-base leading-relaxed text-[var(--secondary)]">
               {project.summary}
             </p>
 
-            {/* Primary Actions */}
+            {/* Pill Actions */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#D9FF00] px-4 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.08em] text-[#09090B] transition-transform hover:-translate-y-0.5"
+                  className="liquid-cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium"
                 >
-                  <span>{project.liveLabel ?? 'Live Demo'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{project.liveLabel ?? 'Open Live Demo'}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
 
@@ -144,17 +146,17 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                 <button
                   type="button"
                   onClick={() => setInlineDemoOpen((prev) => !prev)}
-                  className="inline-flex cursor-pointer items-center gap-2 border border-white/[0.16] bg-[#111113] px-4 py-2.5 font-mono-tech text-xs font-medium uppercase tracking-[0.08em] text-[#F4F4F5] transition-colors hover:border-[#D9FF00] hover:text-[#D9FF00]"
+                  className="liquid-glass inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[var(--ink)]"
                 >
                   {inlineDemoOpen ? (
                     <>
-                      <Square className="h-3 w-3" aria-hidden="true" />
+                      <Square className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Close Inline Demo</span>
                     </>
                   ) : (
                     <>
-                      <Play className="h-3 w-3" aria-hidden="true" />
-                      <span>Run Inline Demo</span>
+                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Try Inline</span>
                     </>
                   )}
                 </button>
@@ -165,33 +167,34 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/[0.12] bg-transparent px-4 py-2.5 font-mono-tech text-xs font-medium uppercase tracking-[0.08em] text-[#A1A1AA] transition-colors hover:border-white/30 hover:text-[#F4F4F5]"
+                  className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-[var(--ink)]"
                 >
-                  <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Source Code</span>
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <span>GitHub</span>
                 </a>
               )}
             </div>
           </div>
 
-          {/* Optional Inline Iframe Demo (mounted ONLY on user click) */}
+          {/* Optional Lazy Inline Iframe Sandbox */}
           {inlineDemoOpen && project.embeddable && project.liveUrl && (
-            <section className="mt-8 border border-[#D9FF00]/35 bg-[#111113]">
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5">
-                <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#D9FF00]">
+            <section className="mt-8 overflow-hidden rounded-[24px] border border-[var(--surface-border)] bg-[var(--well-bg)]">
+              <div className="flex items-center justify-between border-b border-[var(--hairline)] px-4 py-2.5">
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
+                  <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
                   Interactive Sandbox · {project.title}
                 </span>
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#A1A1AA] hover:text-[#F4F4F5]"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
                 >
-                  <span>Pop out</span>
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  <span>Open tab</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-              <div className="relative aspect-[16/10] w-full bg-[#09090B]">
+              <div className="relative aspect-[16/10] w-full bg-white">
                 <iframe
                   src={project.liveUrl}
                   title={`${project.title} live interactive demo`}
@@ -203,25 +206,25 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
             </section>
           )}
 
-          {/* Verified Metrics Grid */}
+          {/* Balanced Metrics Grid */}
           {project.metrics.length > 0 && (
             <section className="mt-8">
-              <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#71717A]">
+              <h3 className="text-xs font-semibold tracking-[-0.01em] text-[var(--muted)]">
                 Verified Metrics
               </h3>
               <dl
-                className={`mt-3 grid grid-cols-2 gap-px border border-white/[0.08] bg-white/[0.08] ${
+                className={`mt-3 grid grid-cols-2 gap-3 ${
                   project.metrics.length === 4 || project.metrics.length === 2
                     ? 'sm:grid-cols-2'
                     : 'sm:grid-cols-3'
                 }`}
               >
                 {project.metrics.map((metric) => (
-                  <div key={metric.label} className="bg-[#111113] p-4">
-                    <dt className="font-mono-tech text-[11px] text-[#71717A]">
+                  <div key={metric.label} className="inset-well rounded-[20px] p-4">
+                    <dt className="text-xs font-medium text-[var(--muted)]">
                       {metric.label}
                     </dt>
-                    <dd className="mt-1.5 font-display text-xl font-semibold tracking-[-0.02em] text-[#F4F4F5]">
+                    <dd className="mt-1.5 font-display tabular-nums text-2xl font-semibold tracking-[-0.03em] text-[var(--ink)]">
                       {metric.value}
                     </dd>
                   </div>
@@ -231,21 +234,21 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
           )}
 
           {/* Problem & Architecture */}
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
-            <section className="border-t border-white/[0.08] pt-5">
-              <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#D9FF00]">
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <section className="inset-well rounded-[20px] p-5">
+              <h3 className="text-xs font-semibold text-[var(--accent)]">
                 Problem Statement
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#D4D4D8]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--secondary)]">
                 {project.problem}
               </p>
             </section>
 
-            <section className="border-t border-white/[0.08] pt-5">
-              <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#D9FF00]">
+            <section className="inset-well rounded-[20px] p-5">
+              <h3 className="text-xs font-semibold text-[var(--accent)]">
                 Architecture &amp; Approach
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#D4D4D8]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--secondary)]">
                 {project.architecture}
               </p>
             </section>
@@ -253,18 +256,18 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
 
           {/* Engineering Highlights */}
           {project.highlights.length > 0 && (
-            <section className="mt-10 border-t border-white/[0.08] pt-6">
-              <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#71717A]">
-                Key Engineering Outcomes
+            <section className="mt-8 border-t border-[var(--hairline)] pt-6">
+              <h3 className="text-xs font-semibold text-[var(--muted)]">
+                Key Outcomes
               </h3>
               <ul className="mt-4 space-y-2.5">
                 {project.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-[#E4E4E7]"
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[var(--secondary)]"
                   >
                     <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#D9FF00]"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -274,38 +277,34 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
             </section>
           )}
 
-          {/* Gallery Screenshots */}
+          {/* Real Captures & Artifacts */}
           {project.gallery.length > 0 && (
-            <section className="mt-10 border-t border-white/[0.08] pt-6">
-              <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#71717A]">
+            <section className="mt-8 border-t border-[var(--hairline)] pt-6">
+              <h3 className="text-xs font-semibold text-[var(--muted)]">
                 Real Captures &amp; Artifacts
               </h3>
-              <div className="mt-4 grid gap-4">
+              <div className="mt-4 grid gap-5">
                 {project.gallery.map((item) => (
-                  <figure
-                    key={item.src}
-                    className="overflow-hidden border border-white/[0.08] bg-[#111113]"
-                  >
-                    <div
-                      className={
-                        item.isPixelArt
-                          ? 'flex items-center justify-center overflow-x-auto bg-[#09090B] p-6'
-                          : 'bg-[#09090B]'
-                      }
-                    >
-                      <img
+                  <figure key={item.src} className="space-y-2">
+                    {item.isPixelArt ? (
+                      <div className="inset-well flex items-center justify-center overflow-x-auto rounded-[20px] p-6">
+                        <img
+                          src={item.src}
+                          alt={item.alt}
+                          loading="lazy"
+                          className="pixel-art h-16 w-auto max-w-none"
+                        />
+                      </div>
+                    ) : (
+                      <MacWindowFrame
                         src={item.src}
                         alt={item.alt}
-                        loading="lazy"
-                        className={
-                          item.isPixelArt
-                            ? 'pixel-art h-16 w-auto max-w-none'
-                            : 'h-auto w-full object-cover'
-                        }
+                        title={item.windowLabel ?? project.windowLabel}
+                        tone={project.backdropTone}
                       />
-                    </div>
+                    )}
                     {item.caption && (
-                      <figcaption className="border-t border-white/[0.08] px-4 py-2.5 font-mono-tech text-[11px] text-[#A1A1AA]">
+                      <figcaption className="px-1 text-xs text-[var(--muted)]">
                         {item.caption}
                       </figcaption>
                     )}
@@ -315,16 +314,16 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
             </section>
           )}
 
-          {/* Stack Tags */}
-          <section className="mt-10 border-t border-white/[0.08] pt-6">
-            <h3 className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#71717A]">
+          {/* Technology Pills */}
+          <section className="mt-8 border-t border-[var(--hairline)] pt-6">
+            <h3 className="text-xs font-semibold text-[var(--muted)]">
               Technologies
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="border border-white/[0.1] bg-[#111113] px-3 py-1 font-mono-tech text-xs text-[#D4D4D8]"
+                  className="glass-chip rounded-full px-3.5 py-1 text-xs font-medium"
                 >
                   {tag}
                 </li>

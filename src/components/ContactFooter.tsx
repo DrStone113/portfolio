@@ -31,47 +31,51 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className={`border-t border-white/[0.08] bg-[#111113] px-5 pt-20 pb-10 text-[#F4F4F5] md:px-10 lg:pt-28 lg:pb-12 ${
+      style={{ background: 'var(--footer-bg)' }}
+      className={`px-5 pt-24 pb-12 text-[var(--ink)] md:px-10 lg:pt-32 lg:pb-14 ${
         isStatic ? 'relative z-10' : 'lg:sticky lg:bottom-0 lg:z-0'
       }`}
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-6 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">
-          <span className="text-[#D9FF00]">05 / CONTACT</span>
-          <span>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--hairline)] pb-6 text-sm text-[var(--secondary)]">
+          <span className="inline-flex items-center gap-2 font-medium text-[var(--accent)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+            Contact
+          </span>
+          <span className="tabular-nums">
             {portfolio.profile.university} · GPA {portfolio.profile.gpa} · Graduating{' '}
             {portfolio.profile.graduation}
           </span>
         </div>
 
-        {/* Oversized Editorial CTA Headline */}
+        {/* Oversized Apple Title Case Closing Statement */}
         <div className="py-12 lg:py-16">
-          <h2 className="font-display text-[clamp(2.5rem,7.2vw,6.4rem)] leading-[0.94] font-bold tracking-[-0.04em] text-[#F4F4F5]">
-            LET&apos;S BUILD
+          <h2 className="font-display text-[clamp(2.4rem,6.4vw,5.6rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-[var(--ink)]">
+            Let&apos;s build
             <br />
-            <span className="text-[#D9FF00]">SOMETHING</span>
+            <span className="hero-metallic">something remarkable.</span>
           </h2>
 
-          <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-[#A1A1AA]">
+          <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-[var(--secondary)] md:text-lg">
             {portfolio.profile.availability}.
           </p>
 
-          {/* One-Click Email Copy + Primary Links */}
+          {/* Rounded Liquid Glass Pill Actions */}
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="group relative inline-flex cursor-pointer items-center gap-3 border border-white/[0.16] bg-[#09090B] px-5 py-3.5 font-mono-tech text-sm text-[#F4F4F5] transition-colors hover:border-[#D9FF00] hover:text-[#D9FF00] md:text-base"
+              className="liquid-glass group inline-flex cursor-pointer items-center gap-3 rounded-full px-5 py-3 text-sm font-medium text-[var(--ink)] md:text-[15px]"
             >
               <span>{portfolio.profile.email}</span>
               {copied ? (
-                <span className="inline-flex items-center gap-1 bg-[#D9FF00] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#09090B]">
+                <span className="liquid-cta inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold">
                   <Check className="h-3 w-3" aria-hidden="true" />
-                  COPIED
+                  Copied
                 </span>
               ) : (
                 <Copy
-                  className="h-4 w-4 text-[#71717A] transition-colors group-hover:text-[#D9FF00]"
+                  className="h-4 w-4 text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]"
                   aria-hidden="true"
                 />
               )}
@@ -81,39 +85,39 @@ export function ContactFooter() {
               href={portfolio.profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/[0.12] bg-[#09090B] px-4 py-3.5 font-mono-tech text-xs uppercase tracking-[0.08em] text-[#F4F4F5] transition-colors hover:border-[#D9FF00] hover:text-[#D9FF00]"
+              className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-[var(--ink)]"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
               <span>GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
             </a>
 
             <a
               href={portfolio.profile.hfUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/[0.12] bg-[#09090B] px-4 py-3.5 font-mono-tech text-xs uppercase tracking-[0.08em] text-[#F4F4F5] transition-colors hover:border-[#D9FF00] hover:text-[#D9FF00]"
+              className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-[var(--ink)]"
             >
               <span>Hugging Face</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
             </a>
 
             <a
               href={portfolio.profile.phoneHref}
-              className="inline-flex items-center gap-2 border border-white/[0.12] bg-[#09090B] px-4 py-3.5 font-mono-tech text-xs tracking-[0.04em] text-[#A1A1AA] transition-colors hover:border-white/30 hover:text-[#F4F4F5]"
+              className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-3 tabular-nums text-sm font-medium text-[var(--secondary)] hover:text-[var(--ink)]"
             >
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              <Phone className="h-4 w-4" aria-hidden="true" />
               <span>{portfolio.profile.phone}</span>
             </a>
           </div>
         </div>
 
         {/* Bottom Metadata Row */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 font-mono-tech text-xs text-[#71717A]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--hairline)] pt-6 text-xs text-[var(--muted)]">
           <span>
             © 2026 {portfolio.profile.name} · {portfolio.profile.degree}
           </span>
-          <span className="text-[#A1A1AA]">
+          <span className="tabular-nums text-[var(--secondary)]">
             {portfolio.profile.location} · {timeStr} {portfolio.profile.tzLabel}
           </span>
         </div>

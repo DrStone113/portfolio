@@ -1,9 +1,19 @@
 import { useEffect, useRef } from 'react';
 import { useMotion } from '../lib/motion';
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  alpha: number;
+  tint: 'ice' | 'pearl';
+}
+
 export function HeroCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { reducedMotion, paused } = useMotion();
+  const { reducedMotion, paused, theme } = useMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -17,8 +27,20 @@ export function HeroCanvas() {
     let raf = 0;
     let visible = true;
     const pointer = { x: -9999, y: -9999, active: false };
-    const SPACING = 36;
-    const RADIUS = 190;
+    let particles: Particle[] = [];
+
+    const seedParticles = () => {
+      const count = Math.max(26, Math.min(54, Math.floor((width * height) / 26000)));
+      particles = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.24,
+        vy: -0.06 - Math.random() * 0.16,
+        r: i % 5 === 0 ? 3.2 + Math.random() * 2.2 : 1.1 + Math.random() * 1.4,
+        alpha: i % 5 === 0 ? 0.16 + Math.random() * 0.14 : 0.18 + Math.random() * 0.26,
+        tint: i % 2 === 0 ? 'ice' : 'pearl'
+      }));
+    };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -28,80 +50,86 @@ export function HeroCanvas() {
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawStaticOrFrame(0);
+      seedParticles();
+      drawFrame();
     };
 
-    const drawStaticOrFrame = (timeSec: number) => {
+    const drawFrame = () => {
       ctx.clearRect(0, 0, width, height);
+      const isLight = theme === 'light';
       const isStatic = reducedMotion || paused;
 
-      // Subtle atmospheric pointer glow
+      // Soft optical halo around cursor
       if (!isStatic && pointer.active) {
-        const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, RADIUS * 1.15);
-        glow.addColorStop(0, 'rgba(217, 255, 0, 0.09)');
-        glow.addColorStop(0.5, 'rgba(217, 255, 0, 0.025)');
-        glow.addColorStop(1, 'rgba(217, 255, 0, 0)');
-        ctx.fillStyle = glow;
+        const halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 240);
+        if (isLight) {
+          halo.addColorStop(0, 'rgba(0, 113, 227, 0.12)');
+          halo.addColorStop(0.5, 'rgba(100, 210, 255, 0.06)');
+          halo.addColorStop(1, 'rgba(0, 113, 227, 0)');
+        } else {
+          halo.addColorStop(0, 'rgba(100, 210, 255, 0.14)');
+          halo.addColorStop(0.5, 'rgba(10, 132, 255, 0.06)');
+          halo.addColorStop(1, 'rgba(10, 132, 255, 0)');
+        }
+        ctx.fillStyle = halo;
         ctx.fillRect(0, 0, width, height);
       }
 
-      const cols = Math.ceil(width / SPACING) + 1;
-      const rows = Math.ceil(height / SPACING) + 1;
-      const offsetX = (width - (cols - 1) * SPACING) / 2;
-      const offsetY = (height - (rows - 1) * SPACING) / 2;
+      for (const p of particles) {
+        if (!isStatic) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
 
-      for (let r = 0; r < rows; r += 1) {
-        for (let c = 0; c < cols; c += 1) {
-          const baseX = offsetX + c * SPACING;
-          const baseY = offsetY + r * SPACING;
-
-          let drawX = baseX;
-          let drawY = baseY;
-          let size = 1.25;
-          let alpha = 0.14;
-          let limeMix = 0;
-
-          if (!isStatic) {
-            const wave = Math.sin(timeSec * 0.9 + c * 0.25 + r * 0.22) * 0.5 + 0.5;
-            alpha = 0.10 + wave * 0.06;
-
-            if (pointer.active) {
-              const dx = baseX - pointer.x;
-              const dy = baseY - pointer.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < RADIUS) {
-                const t = 1 - dist / RADIUS;
-                const eased = t * t;
-                const push = eased * 7;
-                if (dist > 0.01) {
-                  drawX += (dx / dist) * push;
-                  drawY += (dy / dist) * push;
-                }
-                size = 1.25 + eased * 1.9;
-                alpha = Math.min(0.95, 0.16 + eased * 0.78);
-                limeMix = eased;
-              }
+          if (pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 160 && dist > 1) {
+              const force = (1 - dist / 160) * 0.45;
+              p.x += (dx / dist) * force;
+              p.y += (dy / dist) * force;
             }
           }
+        }
 
-          if (limeMix > 0.08) {
-            ctx.fillStyle = `rgba(217, 255, 0, ${alpha.toFixed(3)})`;
-          } else {
-            ctx.fillStyle = `rgba(244, 244, 245, ${alpha.toFixed(3)})`;
-          }
+        const rgb = isLight
+          ? p.tint === 'ice'
+            ? '0, 113, 227'
+            : '100, 116, 139'
+          : p.tint === 'ice'
+            ? '100, 210, 255'
+            : '245, 247, 250';
+
+        const alpha = isLight ? p.alpha * 0.65 : p.alpha;
+        if (p.r > 2.6) {
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
+          g.addColorStop(0, `rgba(${rgb}, ${alpha.toFixed(3)})`);
+          g.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = g;
           ctx.beginPath();
-          ctx.arc(drawX, drawY, size, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
         }
       }
     };
 
-    const loop = (ts: number) => {
+    const loop = () => {
       if (!visible || reducedMotion || paused) {
         raf = 0;
         return;
       }
-      drawStaticOrFrame(ts * 0.001);
+      drawFrame();
       raf = window.requestAnimationFrame(loop);
     };
 
@@ -143,7 +171,7 @@ export function HeroCanvas() {
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('mouseleave', onPointerLeave);
     };
-  }, [reducedMotion, paused]);
+  }, [reducedMotion, paused, theme]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />;
 }

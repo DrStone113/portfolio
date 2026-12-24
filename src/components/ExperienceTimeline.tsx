@@ -1,6 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import { portfolio } from '../data/portfolio';
 import { gsap, useMotion } from '../lib/motion';
+
+function updateSpotlight(e: PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+  el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+}
 
 export function ExperienceTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -35,7 +42,7 @@ export function ExperienceTimeline() {
           transformOrigin: 'top center',
           scrollTrigger: {
             trigger: trackWrap,
-            start: 'top 72%',
+            start: 'top 74%',
             end: 'bottom 60%',
             scrub: 0.8
           }
@@ -47,15 +54,15 @@ export function ExperienceTimeline() {
         const dot = item.querySelector<HTMLElement>('[data-timeline-dot]');
         gsap.fromTo(
           item,
-          { opacity: 0.36, x: 14 },
+          { opacity: 0.42, x: 14 },
           {
             opacity: 1,
             x: 0,
-            duration: 0.55,
+            duration: 0.58,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: item,
-              start: 'top 76%',
+              start: 'top 78%',
               end: 'top 42%',
               toggleActions: 'play none none reverse',
               onEnter: () => {
@@ -79,91 +86,101 @@ export function ExperienceTimeline() {
     <section
       id="timeline"
       ref={sectionRef}
-      className="relative bg-[#09090B] py-24 md:py-32 lg:py-40 border-t border-white/[0.08]"
+      className="relative pt-24 md:pt-32 lg:pt-36 pb-32 md:pb-44 lg:pb-48"
       aria-labelledby="timeline-heading"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Header column */}
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Sticky left header */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="inline-block w-2 h-2 bg-[#D9FF00]" aria-hidden="true" />
-              <p className="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#A1A1AA]">
-                04 / EXPERIENCE & RESEARCH
-              </p>
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-chip text-xs font-medium mb-5">
+              <span
+                className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]"
+                aria-hidden="true"
+              />
+              <span className="text-[var(--secondary)]">Experience & Research</span>
             </div>
             <h2
               id="timeline-heading"
-              className="font-display text-[clamp(2rem,3.6vw,3.15rem)] font-semibold tracking-[-0.03em] leading-[1.04] text-[#F4F4F5] mb-5"
+              className="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-semibold tracking-[-0.036em] leading-[1.06] text-[var(--ink)] mb-4"
             >
               Track Record
             </h2>
-            <p className="text-sm leading-relaxed text-[#A1A1AA] max-w-[36ch]">
+            <p className="text-sm leading-relaxed text-[var(--secondary)] max-w-[36ch]">
               Progression across undergraduate computer science, multi-stack web shipping, scientific research, native Windows tooling, and graduation thesis defense.
             </p>
           </div>
 
-          {/* Scroll-Drawn Vertical Timeline */}
-          <div ref={trackWrapRef} className="lg:col-span-8 relative pl-8 sm:pl-12">
-            {/* Background hairline track */}
+          {/* Scroll-Drawn Blue -> Cyan Vertical Timeline */}
+          <div ref={trackWrapRef} className="lg:col-span-8 relative pl-9 sm:pl-12">
+            {/* Soft background rail */}
             <div
-              className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-white/[0.10]"
+              className="absolute left-[9px] sm:left-[11px] top-3 bottom-3 w-[2px] rounded-full bg-[var(--hairline)]"
               aria-hidden="true"
             />
-            {/* Animated Acid Lime fill line */}
+            {/* Animated Apple Blue -> Ice Cyan beam */}
             <div
               ref={lineFillRef}
-              className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-[2px] -ml-[0.5px] bg-[#D9FF00] origin-top"
-              style={{ transform: reducedMotion || paused ? 'scaleY(1)' : 'scaleY(0)' }}
+              className="absolute left-[9px] sm:left-[11px] top-3 bottom-3 w-[2px] rounded-full origin-top shadow-[0_0_12px_rgba(10,132,255,0.45)]"
+              style={{
+                background: 'linear-gradient(180deg, var(--accent) 0%, var(--accent-soft) 100%)',
+                transform: reducedMotion || paused ? 'scaleY(1)' : 'scaleY(0)'
+              }}
               aria-hidden="true"
             />
 
-            <ol className="flex flex-col gap-12 sm:gap-14">
+            <ol className="flex flex-col gap-6 sm:gap-8">
               {timeline.map((entry) => (
                 <li
                   key={entry.id}
                   data-timeline-item
                   className="relative"
                 >
-                  {/* Milestone node sitting on rail */}
+                  {/* Circular frosted glass node on rail */}
                   <span
                     data-timeline-dot
                     data-active={reducedMotion || paused ? 'true' : 'false'}
                     aria-hidden="true"
-                    className="absolute -left-8 sm:-left-12 top-1.5 w-[15px] h-[15px] sm:w-[23px] sm:h-[23px] flex items-center justify-center bg-[#09090B] border border-white/25 transition-colors duration-300 data-[active=true]:border-[#D9FF00]"
+                    className="liquid-glass absolute -left-9 sm:-left-12 top-7 w-[20px] h-[20px] sm:w-[24px] sm:h-[24px] rounded-full flex items-center justify-center transition-all duration-300 data-[active=true]:border-[var(--accent)] data-[active=true]:shadow-[0_0_16px_rgba(10,132,255,0.55)]"
                   >
-                    <span className="w-[5px] h-[5px] sm:w-[7px] sm:h-[7px] bg-white/30 transition-colors duration-300 [[data-active=true]_&]:bg-[#D9FF00]" />
+                    <span className="w-[7px] h-[7px] sm:w-[8px] sm:h-[8px] rounded-full bg-[var(--muted)]/50 transition-colors duration-300 [[data-active=true]_&]:bg-[var(--accent)]" />
                   </span>
 
-                  <div className="bg-[#111113] border border-white/[0.08] p-6 sm:p-8">
+                  <div
+                    onPointerMove={updateSpotlight}
+                    className="glass-surface bento-spotlight rounded-[28px] p-6 sm:p-8"
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="font-mono-tech text-xs tracking-[0.14em] text-[#D9FF00]">
+                      <span className="text-xs font-semibold tabular-nums text-[var(--accent)]">
                         {entry.period}
                       </span>
-                      <span className="font-mono-tech text-[10px] tracking-[0.16em] uppercase px-2.5 py-1 border border-white/[0.10] text-[#A1A1AA]">
+                      <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-medium">
                         {entry.type}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#F4F4F5] mb-1">
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.026em] text-[var(--ink)] mb-1">
                       {entry.title}
                     </h3>
 
-                    <p className="font-mono-tech text-xs text-[#71717A] mb-4">
+                    <p className="text-xs font-medium text-[var(--muted)] mb-4">
                       {entry.organization}
                     </p>
 
-                    <p className="text-sm leading-relaxed text-[#A1A1AA] mb-5 max-w-[65ch]">
+                    <p className="text-sm leading-relaxed text-[var(--secondary)] mb-5 max-w-[65ch]">
                       {entry.description}
                     </p>
 
-                    <ul className="pt-4 border-t border-white/[0.08] flex flex-col gap-2">
+                    <ul className="pt-4 border-t border-[var(--hairline)] flex flex-col gap-2">
                       {entry.highlights.map((item) => (
                         <li
                           key={item}
-                          className="font-mono-tech text-xs text-[#F4F4F5]/90 flex items-start gap-2.5"
+                          className="text-xs sm:text-[13px] font-medium text-[var(--ink)]/90 flex items-start gap-2.5"
                         >
-                          <span className="mt-1.5 w-1.5 h-1.5 bg-[#D9FF00] shrink-0" aria-hidden="true" />
+                          <span
+                            className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                            aria-hidden="true"
+                          />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -178,3 +195,5 @@ export function ExperienceTimeline() {
     </section>
   );
 }
+
+export default ExperienceTimeline;
