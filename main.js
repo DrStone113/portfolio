@@ -1,5 +1,6 @@
 // ── SPRITE ENGINE ──────────────────────────────────────────────
 const BASE = 'assets/images/';
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function enc(s) {
   return s.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29');
 }
@@ -32,10 +33,16 @@ function animateSprite(canvas, img, frames, frameW, frameH, fps) {
   canvas.height = frameH;
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
+  if (prefersReducedMotion.matches) {
+    ctx.clearRect(0, 0, frameW, frameH);
+    ctx.drawImage(img, 0, 0, frameW, frameH, 0, 0, frameW, frameH);
+    return;
+  }
   let frame = 0;
   const ms = 1000 / fps;
   let last = 0;
   function tick(ts) {
+    if (prefersReducedMotion.matches) return;
     if (ts - last >= ms) {
       ctx.clearRect(0, 0, frameW, frameH);
       ctx.drawImage(img, frame * frameW, 0, frameW, frameH, 0, 0, frameW, frameH);
@@ -76,7 +83,7 @@ if (footerCanvas) {
 // Fruit sheet: 544×32, 17 frames of 32×32
 const fruitNames = ['Apple','Bananas','Cherries','Kiwi','Melon','Orange','Pineapple','Strawberry'];
 const floatContainer = document.getElementById('floatingFruits');
-if (floatContainer) {
+if (floatContainer && !prefersReducedMotion.matches) {
   fruitNames.forEach(name => {
     loadImage(BASE + 'Items/Fruits/' + name + '.png').then(img => {
       if (!img) return;
@@ -235,7 +242,7 @@ if (gameWorldBg) {
   let lastGwTs = 0;
   function drawGw(ts) {
     if (!gwImg) { requestAnimationFrame(drawGw); return; }
-    const dt = lastGwTs ? (ts - lastGwTs) / 1000 : 0;
+    const dt = lastGwTs && !prefersReducedMotion.matches ? (ts - lastGwTs) / 1000 : 0;
     lastGwTs = ts;
     gwOffset += GW_SPEED * dt;
     if (gwOffset >= GW_TILE) gwOffset -= GW_TILE;
@@ -247,7 +254,7 @@ if (gameWorldBg) {
       for (let c = -1; c < cols; c++)
         gwCtx.drawImage(gwImg, 0, 0, gwImg.width, gwImg.height,
           Math.floor(c * GW_TILE), Math.floor(r * GW_TILE + gwOffset), GW_TILE + 1, GW_TILE + 1);
-    requestAnimationFrame(drawGw);
+    if (!prefersReducedMotion.matches) requestAnimationFrame(drawGw);
   }
   requestAnimationFrame(drawGw);
 }
@@ -277,7 +284,7 @@ if (pixelBgCanvas) {
 
   function drawBg(ts) {
     if (!bgImg) { requestAnimationFrame(drawBg); return; }
-    const dt = lastBgTs ? (ts - lastBgTs) / 1000 : 0;
+    const dt = lastBgTs && !prefersReducedMotion.matches ? (ts - lastBgTs) / 1000 : 0;
     lastBgTs = ts;
 
     bgOffset += SCROLL_SPEED * dt;
@@ -296,12 +303,12 @@ if (pixelBgCanvas) {
           Math.floor(col * TILE), Math.floor(row * TILE + bgOffset), TILE + 1, TILE + 1);
       }
     }
-    requestAnimationFrame(drawBg);
+    if (!prefersReducedMotion.matches) requestAnimationFrame(drawBg);
   }
   requestAnimationFrame(drawBg);
 }
 const helmParticles = document.getElementById('helmParticles');
-if (helmParticles) {
+if (helmParticles && !prefersReducedMotion.matches) {
   const s = document.createElement('style');
   s.textContent = '@keyframes pf{from{transform:translateY(0) scale(1);opacity:.3}to{transform:translateY(-30px) scale(1.5);opacity:.8}}';
   document.head.appendChild(s);
@@ -313,12 +320,17 @@ if (helmParticles) {
 }
 
 // ── SCROLL REVEAL ────────────────────────────────────────────────
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((e, i) => {
-    if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('visible'), i * 80);
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !prefersReducedMotion.matches) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    const visible = entries.filter(e => e.isIntersecting);
+    visible.forEach((e, i) => {
+      e.target.style.setProperty('--stagger', Math.min(i, 5));
+      e.target.classList.add('visible');
       revealObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('visible'));
+}

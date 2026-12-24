@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="pixeladventure.css" />
+    <link rel="stylesheet" href="pixeladventure.css?v=2" />
 </head>
 
 <body class="pixel-body">
@@ -62,9 +62,9 @@
             <p>2D pixel platformer mobile game. Choose your character, collect fruits, dodge traps, defeat enemies —
                 chase the 3-star run. Built with Flutter & Flame Engine.</p>
             <div class="tech-stack-list">
-                <span class="tech-tag" style="color:#02569B;border-color:rgba(2,86,155,0.3)">Flutter 3.9</span>
-                <span class="tech-tag" style="color:#ff6b35;border-color:rgba(255,107,53,0.3)">Flame 1.33</span>
-                <span class="tech-tag" style="color:#00b4d8;border-color:rgba(0,180,216,0.3)">PocketBase</span>
+                <span class="tech-tag" style="color:#93c5fd;border-color:rgba(147,197,253,0.4)">Flutter 3.9</span>
+                <span class="tech-tag" style="color:#fdba74;border-color:rgba(253,186,116,0.4)">Flame 1.33</span>
+                <span class="tech-tag" style="color:#7dd3fc;border-color:rgba(125,211,252,0.4)">PocketBase</span>
                 <span class="tech-tag">SQLite · GoRouter</span>
             </div>
             <div style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
@@ -241,7 +241,7 @@
         // Animate liquid glass — morph border-radius for liquid feel
         // (SVG filter on backdrop-filter element causes opacity accumulation bug)
         const liquidBtn = document.querySelector('.btn-liquid-glass');
-        if (liquidBtn) {
+        if (liquidBtn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             let t = 0;
             (function animateLiquid() {
                 t += 0.018;

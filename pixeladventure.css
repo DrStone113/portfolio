@@ -6,7 +6,7 @@
 }
 .pixel-bg-layer {
   position: absolute; inset: 0; pointer-events: none;
-  background: rgba(0,0,0,0.55);
+  background: rgba(10,8,20,0.72);
   z-index: 1;
 }
 /* canvas tiled background — set by JS */
@@ -19,12 +19,13 @@
 .pixel-bg-img { display: none; } /* không dùng nữa */
 
 /* tất cả content phải trên overlay */
-.pixel-hero > * { position: relative; z-index: 2; }
+.pixel-hero > .demo-hero-content,
+.pixel-hero > .pixel-sprites-row { position: relative; z-index: 2; }
 
 /* Text nổi trên tiled background */
 .pixel-hero .demo-hero-content h1 { color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.8); }
-.pixel-hero .demo-hero-content p  { color: #e0e0f0; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
-.pixel-hero .tech-tag             { background: rgba(0,0,0,0.4); color: #fff; border-color: rgba(255,255,255,0.3); }
+.pixel-hero .demo-hero-content p  { color: #e8ecf5; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
+.pixel-hero .tech-tag             { background: rgba(10,8,20,0.78); color: #f8fafc; border-color: rgba(255,255,255,0.28); }
 
 /* Canvas-based sprites — no background-image in CSS */
 .px-sprite { width: 64px; height: 64px; image-rendering: pixelated; display: block; }
@@ -119,11 +120,11 @@
   font-weight: 700;
   font-size: 16px;
   text-decoration: none;
-  color: #1a1a2e;
+  color: #f8fafc;
   cursor: pointer;
 
-  /* match the blue tile color at low opacity — blends naturally */
-  background: rgba(180, 195, 220, 0.28);
+  /* dark translucent glass for crisp contrast over darkened tile background */
+  background: rgba(196, 181, 253, 0.16);
 
   /* glass border: bright top, subtle bottom */
   border: 1px solid transparent;
