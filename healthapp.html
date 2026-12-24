@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HealthApp — Case Study</title>
+  <title>HealthApp | Case Study</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="case-study.css?v=2" />
+  <link rel="stylesheet" href="case-study.css?v=7" />
 </head>
 <body>
+  <div class="cs-progress" aria-hidden="true"></div>
   <header class="cs-nav">
     <div class="cs-nav__inner">
-      <a class="cs-back" href="index.html#work">← Back to portfolio</a>
+      <a class="cs-back" href="index.html#systems">← Back to portfolio</a>
       <span class="cs-nav__title">HealthApp</span>
       <a class="cs-nav__link" href="https://github.com/DrStone113/NCKH" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
@@ -20,15 +21,15 @@
   <main>
     <section class="cs-hero">
       <div class="cs-container">
-        <p class="cs-kicker">University Scientific Research · Can Tho University · 2026</p>
         <h1 class="cs-title">HealthApp</h1>
+        <p class="cs-meta-line">University Scientific Research · Can Tho University · 2026</p>
         <p class="cs-lead">
           Safety-guarded health and nutrition assistant built in Flutter and FastAPI, separating AI-proposed plans in PostgreSQL/pgvector from completed daily logs in Cloud Firestore.
         </p>
 
         <div class="cs-actions">
           <a class="cs-btn cs-btn--primary" href="demos/healthapp/">Open live web app</a>
-          <a class="cs-btn" href="https://github.com/DrStone113/NCKH" target="_blank" rel="noopener noreferrer">View Repository ↗</a>
+          <a class="cs-btn" href="https://github.com/DrStone113/NCKH" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </div>
 
         <ul class="cs-tags">
@@ -47,17 +48,22 @@
           <div><dt>Regression suite</dt><dd>140/140 (100%)</dd></div>
           <div><dt>Total tests</dt><dd>2,085 passed</dd></div>
         </dl>
+
+        <figure class="cs-hero-plate">
+          <img class="cs-vt-picture" style="view-transition-name: plate-healthapp;" src="assets/work/healthapp-real-ui.png" width="1440" height="900" alt="HealthApp live Flutter web application interface" />
+          <figcaption>HealthApp live web build running Flutter UI connected to the FastAPI orchestration backend.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="cs-section cs-section--alt">
+    <section class="cs-section cs-section--dark">
       <div class="cs-container">
         <h2>Overall System Architecture</h2>
         <p>Dual storage enforces a strict trust boundary: AI-generated meal and workout proposals live as <strong>Plan V2</strong> records in PostgreSQL/pgvector, while actual completed daily records are stored in Cloud Firestore protected by Firebase Security Rules.</p>
 
         <figure class="cs-figure">
-          <img class="cs-img-light" src="assets/work/healthapp-arch.png" alt="HealthApp dual-storage system architecture diagram" />
-          <figcaption>HealthApp architecture — Flutter client, FastAPI REST/WebSocket orchestration, pgvector Plan V2, and Cloud Firestore logs.</figcaption>
+          <img class="cs-img-light" src="assets/work/healthapp-arch.png" width="3248" height="1780" alt="HealthApp dual-storage system architecture diagram" />
+          <figcaption>HealthApp architecture: Flutter client, FastAPI REST/WebSocket orchestration, pgvector Plan V2, and Cloud Firestore logs.</figcaption>
         </figure>
       </div>
     </section>
@@ -67,19 +73,19 @@
         <h2>Safety &amp; Grounding Design</h2>
         <div class="cs-cards">
           <article class="cs-card">
-            <span class="cs-card__num">01 / Deterministic Math</span>
             <h3>Zero LLM Arithmetic</h3>
-            <p>Mifflin–St Jeor RMR, TDEE, and MET energy expenditure are calculated exclusively in tested Python services before responses are formatted.</p>
+            <p>Mifflin-St Jeor RMR, TDEE, and MET energy expenditure are calculated exclusively in tested Python services before responses are formatted.</p>
+            <p class="cs-card__meta">Deterministic math</p>
           </article>
           <article class="cs-card">
-            <span class="cs-card__num">02 / Multi-Stage Guards</span>
             <h3>Negation &amp; Pending State</h3>
             <p>Scope Guard, negation handling, emergency symptom detection, Pending State confirmation, and idempotency keys stop accidental writes.</p>
+            <p class="cs-card__meta">Multi-stage guards</p>
           </article>
           <article class="cs-card">
-            <span class="cs-card__num">03 / Hybrid RAG</span>
             <h3>4,954 Reference Chunks</h3>
             <p>Dense <code>BAAI/bge-m3</code> (1,024-dim) combined with PostgreSQL FTS sparse retrieval via Reciprocal Rank Fusion (1.0 : 0.7, cosine ≥ 0.60).</p>
+            <p class="cs-card__meta">Hybrid RAG</p>
           </article>
         </div>
       </div>
@@ -87,7 +93,7 @@
 
     <section class="cs-section cs-section--alt">
       <div class="cs-container">
-        <h2>Verified Benchmarks &amp; Test Coverage</h2>
+        <h2>Verified Benchmarks &amp; Tests</h2>
         <div class="cs-table-wrap">
           <table class="cs-table">
             <thead>
@@ -99,39 +105,39 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Hybrid RAG Hit@1</strong></td>
-                <td>55 reference queries / 4,954 chunks</td>
-                <td class="num">54 / 55 (98.18%)</td>
+                <td data-label="Evaluation"><strong>Hybrid RAG Hit@1</strong></td>
+                <td data-label="Scope">55 reference queries / 4,954 chunks</td>
+                <td data-label="Result" class="num">54 / 55 (98.18%)</td>
               </tr>
               <tr>
-                <td><strong>Hybrid RAG Hit@5</strong></td>
-                <td>55 reference queries</td>
-                <td class="num">55 / 55 (100%)</td>
+                <td data-label="Evaluation"><strong>Hybrid RAG Hit@5</strong></td>
+                <td data-label="Scope">55 reference queries</td>
+                <td data-label="Result" class="num">55 / 55 (100%)</td>
               </tr>
               <tr>
-                <td><strong>Hybrid RAG MRR@10</strong></td>
-                <td>55 reference queries</td>
-                <td class="num">0.9909</td>
+                <td data-label="Evaluation"><strong>Hybrid RAG MRR@10</strong></td>
+                <td data-label="Scope">55 reference queries</td>
+                <td data-label="Result" class="num">0.9909</td>
               </tr>
               <tr>
-                <td><strong>Intent / write / negation regression</strong></td>
-                <td>End-to-end safety cases</td>
-                <td class="num">140 / 140 (100%)</td>
+                <td data-label="Evaluation"><strong>Intent / write / negation regression</strong></td>
+                <td data-label="Scope">End-to-end safety cases</td>
+                <td data-label="Result" class="num">140 / 140 (100%)</td>
               </tr>
               <tr>
-                <td><strong>Safety suite (60 cases)</strong></td>
-                <td>Negation · Emergency · Pending mutation</td>
-                <td class="num">20/20 · 6/6 · 0/20 mutations</td>
+                <td data-label="Evaluation"><strong>Safety suite (60 cases)</strong></td>
+                <td data-label="Scope">Negation · Emergency · Pending mutation</td>
+                <td data-label="Result" class="num">20/20 · 6/6 · 0/20 mutations</td>
               </tr>
               <tr>
-                <td><strong>Tool selection accuracy</strong></td>
-                <td>Function-calling benchmark</td>
-                <td class="num">118 / 120 (98.33%)</td>
+                <td data-label="Evaluation"><strong>Tool selection accuracy</strong></td>
+                <td data-label="Scope">Function-calling benchmark</td>
+                <td data-label="Result" class="num">118 / 120 (98.33%)</td>
               </tr>
               <tr>
-                <td><strong>Automated unit &amp; rule tests</strong></td>
-                <td>FastAPI · Flutter · Firebase Rules</td>
-                <td class="num">1,707 · 368 · 10/10 passed</td>
+                <td data-label="Evaluation"><strong>Automated unit &amp; rule tests</strong></td>
+                <td data-label="Scope">FastAPI · Flutter · Firebase Rules</td>
+                <td data-label="Result" class="num">1,707 · 368 · 10/10 passed</td>
               </tr>
             </tbody>
           </table>
@@ -147,7 +153,7 @@
   <footer class="cs-footer">
     <div class="cs-container cs-footer__inner">
       <span>HealthApp · Can Tho University · 2026</span>
-      <a href="index.html#work">← Back to portfolio</a>
+      <a href="index.html#systems">← Back to portfolio</a>
     </div>
   </footer>
 </body>

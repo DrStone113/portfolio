@@ -1,238 +1,91 @@
 <!DOCTYPE html>
-<html lang="vi">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SnackShop – Demo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="snackshop.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnackShop | ASP.NET E-Commerce</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="case-study.css?v=7" />
 </head>
+<body>
+  <div class="cs-progress" aria-hidden="true"></div>
+  <header class="cs-nav">
+    <div class="cs-nav__inner">
+      <a class="cs-back" href="index.html#applications">← Back to portfolio</a>
+      <span class="cs-nav__title">SnackShop</span>
+      <a class="cs-nav__link" href="https://drstone113.github.io/SnackShop/demo/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+    </div>
+  </header>
 
-<body class="snack-body">
+  <main>
+    <section class="cs-hero">
+      <div class="cs-container">
+        <h1 class="cs-title">SnackShop</h1>
+        <p class="cs-meta-line">E-Commerce Storefront · ASP.NET Web Forms &amp; C# · 2025</p>
+        <p class="cs-lead">
+          Full-featured snack food storefront built with ASP.NET Web Forms, C#, and SQL Server, covering cart management, atomic order checkout, order history tracking, and role-based administration.
+        </p>
 
-    <nav class="demo-nav">
-        <a href="index.html">← Back</a>
-        <span class="nav-title">🍿 SnackShop</span>
-        <a href="https://drstone113.github.io/SnackShop/demo/" target="_blank"
-            style="background:#E4002B;color:#fff;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;">
-            ▶ Live Demo
-        </a>
-    </nav>
-
-    <!-- HERO -->
-    <section class="demo-hero snack-hero">
-        <div class="snack-bg"></div>
-        <div class="demo-hero-content reveal">
-            <h1><span style="color:#E4002B">Snack</span><span style="color:#FFC72C">Shop</span></h1>
-            <p>Full-featured snack food e-commerce. Cart, checkout, order history, admin panel — built with ASP.NET Web
-                Forms and C#.</p>
-            <div class="tech-stack-list">
-                <span class="tech-tag" style="color:#512BD4;border-color:rgba(81,43,212,0.3)">ASP.NET Web Forms</span>
-                <span class="tech-tag" style="color:#239120;border-color:rgba(35,145,32,0.3)">C#</span>
-                <span class="tech-tag" style="color:#CC2927;border-color:rgba(204,41,39,0.3)">SQL Server</span>
-                <span class="tech-tag" style="color:#7952B3;border-color:rgba(121,82,179,0.3)">Bootstrap 5</span>
-            </div>
-            <div style="margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-                <a href="https://drstone113.github.io/SnackShop/demo/" target="_blank"
-                    style="display:inline-flex;align-items:center;background:linear-gradient(135deg,#E4002B,#C20024);color:#fff;padding:12px 32px;border-radius:30px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(228,0,43,0.4);">
-                    ▶ Try Live Demo
-                </a>
-                <a href="https://github.com/DrStone113/SnackShop" target="_blank"
-                    style="display:inline-flex;align-items:center;gap:8px;padding:12px 32px;background:rgba(228,0,43,0.1);border:1px solid rgba(228,0,43,0.35);border-radius:30px;color:#f87171;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s"
-                    onmouseover="this.style.background='rgba(228,0,43,0.2)'"
-                    onmouseout="this.style.background='rgba(228,0,43,0.1)'">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z" />
-                    </svg>
-                    View on GitHub
-                </a>
-            </div>
+        <div class="cs-actions">
+          <a class="cs-btn cs-btn--primary" href="https://drstone113.github.io/SnackShop/demo/" target="_blank" rel="noopener noreferrer">Open live demo ↗</a>
+          <a class="cs-btn" href="https://github.com/DrStone113/SnackShop" target="_blank" rel="noopener noreferrer">View repository ↗</a>
         </div>
-        <div class="snack-floating-items" id="snackItems"></div>
+
+        <ul class="cs-tags">
+          <li>ASP.NET Web Forms</li>
+          <li>C#</li>
+          <li>SQL Server</li>
+          <li>Bootstrap 5</li>
+          <li>SHA-256 Hashing</li>
+          <li>HTTP Gzip</li>
+        </ul>
+
+        <figure class="cs-hero-plate">
+          <img class="cs-vt-picture" style="view-transition-name: plate-snackshop;" src="assets/work/snackshop-real-ui.png" width="1440" height="900" alt="SnackShop live storefront demo interface" />
+          <figcaption>Published SnackShop demo showing catalog browsing and storefront navigation.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- PRODUCT GRID MOCKUP -->
-    <div class="demo-section reveal">
-        <h2>Product Catalog</h2>
-        <div class="snack-product-grid">
-            <div class="snack-card">
-                <div class="snack-img">🍿</div>
-                <div class="snack-info">
-                    <div class="snack-name">Classic Popcorn</div>
-                    <div class="snack-price">25,000 ₫</div>
-                    <div class="snack-desc">Buttery, crunchy, perfect for movie night.</div>
-                    <button class="snack-btn">Add to Cart 🛒</button>
-                </div>
-            </div>
-            <div class="snack-card">
-                <div class="snack-img">🍫</div>
-                <div class="snack-info">
-                    <div class="snack-name">Chocolate Bar</div>
-                    <div class="snack-price">35,000 ₫</div>
-                    <div class="snack-desc">Rich dark chocolate with hazelnut filling.</div>
-                    <button class="snack-btn">Add to Cart 🛒</button>
-                </div>
-            </div>
-            <div class="snack-card">
-                <div class="snack-img">🥨</div>
-                <div class="snack-info">
-                    <div class="snack-name">Salted Pretzel</div>
-                    <div class="snack-price">20,000 ₫</div>
-                    <div class="snack-desc">Crispy twisted pretzel with sea salt.</div>
-                    <button class="snack-btn">Add to Cart 🛒</button>
-                </div>
-            </div>
-            <div class="snack-card">
-                <div class="snack-img">🍬</div>
-                <div class="snack-info">
-                    <div class="snack-name">Gummy Bears</div>
-                    <div class="snack-price">18,000 ₫</div>
-                    <div class="snack-desc">Fruity, chewy, colorful gummy bears.</div>
-                    <button class="snack-btn">Add to Cart 🛒</button>
-                </div>
-            </div>
+    <section class="cs-section cs-section--dark">
+      <div class="cs-container">
+        <h2>Core Storefront Features</h2>
+        <div class="cs-cards">
+          <article class="cs-card">
+            <h3>Shopping Cart</h3>
+            <p>Add snacks, adjust item quantities, remove entries, and recalculate cart totals immediately.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Atomic Checkout</h3>
+            <p>Payment method selection and order confirmation executed inside atomic SQL Server transactions.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Order History</h3>
+            <p>Customers review past purchases alongside fulfillment status updates issued by staff or administrators.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Auth &amp; Roles</h3>
+            <p>SHA-256 password hashing paired with role-based access for Customer, Staff, and Admin accounts.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Admin Panel</h3>
+            <p>Manage product inventory, incoming orders, promotional offers, and customer accounts from one console.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Server Performance</h3>
+            <p>HTTP gzip compression, 7-day static asset caching headers, and SQL Server connection pooling.</p>
+          </article>
         </div>
-    </div>
+      </div>
+    </section>
+  </main>
 
-    <!-- CART MOCKUP -->
-    <div class="demo-section reveal">
-        <h2>Shopping Cart</h2>
-        <div class="screen-mockup">
-            <div class="screen-bar">
-                <div class="screen-dot red"></div>
-                <div class="screen-dot yellow"></div>
-                <div class="screen-dot green"></div>
-                <span style="margin-left:12px;font-size:12px;color:#666">Cart.aspx</span>
-            </div>
-            <div class="screen-body snack-cart-mock">
-                <table class="snack-table">
-                    <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Price</th>
-                            <th>Qty</th>
-                            <th>Total</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>🍿 Classic Popcorn</td>
-                            <td>25,000 ₫</td>
-                            <td><span class="qty-ctrl">− 2 +</span></td>
-                            <td>50,000 ₫</td>
-                        </tr>
-                        <tr>
-                            <td>🍫 Chocolate Bar</td>
-                            <td>35,000 ₫</td>
-                            <td><span class="qty-ctrl">− 1 +</span></td>
-                            <td>35,000 ₫</td>
-                        </tr>
-                        <tr>
-                            <td>🥨 Salted Pretzel</td>
-                            <td>20,000 ₫</td>
-                            <td><span class="qty-ctrl">− 3 +</span></td>
-                            <td>60,000 ₫</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="snack-cart-total">
-                    <span>Total:</span><span class="total-price">145,000 ₫</span>
-                    <button class="snack-checkout-btn">Checkout →</button>
-                </div>
-            </div>
-        </div>
+  <footer class="cs-footer">
+    <div class="cs-container cs-footer__inner">
+      <span>SnackShop · Thach Nguyen Khang · 2025</span>
+      <a href="index.html#applications">← Back to portfolio</a>
     </div>
-
-    <!-- ADMIN MOCKUP -->
-    <div class="demo-section reveal">
-        <h2>Admin Dashboard</h2>
-        <div class="screen-mockup">
-            <div class="screen-bar">
-                <div class="screen-dot red"></div>
-                <div class="screen-dot yellow"></div>
-                <div class="screen-dot green"></div>
-                <span style="margin-left:12px;font-size:12px;color:#666">Admin/Dashboard.aspx</span>
-            </div>
-            <div class="screen-body snack-admin-mock">
-                <div class="admin-stats">
-                    <div class="admin-stat"><span class="as-num" style="color:#E4002B">48</span><span
-                            class="as-label">Orders Today</span></div>
-                    <div class="admin-stat"><span class="as-num" style="color:#FFC72C">1,240,000 ₫</span><span
-                            class="as-label">Revenue</span></div>
-                    <div class="admin-stat"><span class="as-num" style="color:#28a745">32</span><span
-                            class="as-label">Products</span></div>
-                    <div class="admin-stat"><span class="as-num" style="color:#00afef">156</span><span
-                            class="as-label">Customers</span></div>
-                </div>
-                <div class="admin-orders">
-                    <div class="admin-order-row header"><span>Order
-                            ID</span><span>Customer</span><span>Amount</span><span>Status</span></div>
-                    <div class="admin-order-row"><span>#1042</span><span>Nguyễn Văn A</span><span>145,000 ₫</span><span
-                            class="status pending">Pending</span></div>
-                    <div class="admin-order-row"><span>#1041</span><span>Trần Thị B</span><span>80,000 ₫</span><span
-                            class="status shipped">Shipped</span></div>
-                    <div class="admin-order-row"><span>#1040</span><span>Lê Văn C</span><span>210,000 ₫</span><span
-                            class="status delivered">Delivered</span></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- FEATURES -->
-    <div class="demo-section reveal">
-        <h2>Features</h2>
-        <div class="feature-grid">
-            <div class="feature-item" style="border-color:rgba(228,0,43,0.2)">
-                <div class="fi-icon">🛒</div>
-                <h4>Shopping Cart</h4>
-                <p>Add, update quantities, remove items. Real-time cart total calculation.</p>
-            </div>
-            <div class="feature-item" style="border-color:rgba(228,0,43,0.2)">
-                <div class="fi-icon">💳</div>
-                <h4>Checkout</h4>
-                <p>Payment method selection, order confirmation, atomic SQL transaction.</p>
-            </div>
-            <div class="feature-item" style="border-color:rgba(228,0,43,0.2)">
-                <div class="fi-icon">📦</div>
-                <h4>Order History</h4>
-                <p>Track all past orders with status updates from admin.</p>
-            </div>
-            <div class="feature-item" style="border-color:rgba(228,0,43,0.2)">
-                <div class="fi-icon">🔐</div>
-                <h4>Auth & Roles</h4>
-                <p>SHA256 password hashing. Customer, Staff, Admin role-based access.</p>
-            </div>
-            <div class="feature-item" style="border-color:rgba(228,0,43,0.2)">
-                <div class="fi-icon">🏪</div>
-                <h4>Admin Panel</h4>
-                <p>Manage products, orders, promotions, customers from a dedicated panel.</p>
-            </div>
-            <div class="feature-item" style="border-color:rgba(228,0,43,0.2)">
-                <div class="fi-icon">⚡</div>
-                <h4>Performance</h4>
-                <p>HTTP gzip compression, static asset caching (7-day max-age), connection pooling.</p>
-            </div>
-        </div>
-    </div>
-
-    <footer class="footer">
-        <p>Made with ☕ somewhere in Can Tho · 2025</p>
-    </footer>
-    <script src="main.js"></script>
-    <script>
-        // Animate add to cart buttons
-        document.querySelectorAll('.snack-btn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                this.textContent = '✅ Added!';
-                this.style.background = '#28a745';
-                setTimeout(() => { this.textContent = 'Add to Cart 🛒'; this.style.background = ''; }, 1500);
-            });
-        });
-    </script>
+  </footer>
 </body>
-
 </html>

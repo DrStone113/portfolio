@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PingGate — Case Study</title>
+  <title>PingGate | Case Study</title>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="case-study.css?v=2" />
+  <link rel="stylesheet" href="case-study.css?v=7" />
 </head>
 <body>
+  <div class="cs-progress" aria-hidden="true"></div>
   <header class="cs-nav">
     <div class="cs-nav__inner">
-      <a class="cs-back" href="index.html#work">← Back to portfolio</a>
+      <a class="cs-back" href="index.html#systems">← Back to portfolio</a>
       <span class="cs-nav__title">PingGate · .NET WPF / OpenVPN</span>
-      <a class="cs-nav__link" href="index.html#work">Featured</a>
+      <a class="cs-nav__link" href="index.html#systems">Systems</a>
     </div>
   </header>
 
   <main>
     <section class="cs-hero">
       <div class="cs-container">
-        <p class="cs-kicker">Windows Networking Utility · Oct 2026</p>
         <h1 class="cs-title">PingGate</h1>
+        <p class="cs-meta-line">Windows Networking Utility · C# / .NET WPF · Oct 2026</p>
         <p class="cs-lead">
           One-switch C# / WPF desktop optimizer for game network routing. Detects active game servers via ETW UDP inspection, injects scoped OpenVPN <code>/32</code> host routes, validates improvements with 60-second trials, and rolls back automatically on failure.
         </p>
 
         <div class="cs-actions">
-          <a class="cs-btn cs-btn--primary" href="#architecture">View Windows WPF architecture</a>
-          <a class="cs-btn" href="index.html#work">Back to Featured</a>
+          <a class="cs-btn cs-btn--primary" href="#architecture">View routing pipeline</a>
+          <a class="cs-btn" href="index.html#systems">Back to systems</a>
         </div>
 
         <ul class="cs-tags">
@@ -43,40 +44,36 @@
         <dl class="cs-meta-grid">
           <div><dt>Release tests</dt><dd>168 / 168 passed</dd></div>
           <div><dt>Trial threshold</dt><dd>≥ 10% gain (60s)</dd></div>
-          <div><dt>Scan cadence</dt><dd>1 – 4s</dd></div>
+          <div><dt>Scan cadence</dt><dd>1 to 4s</dd></div>
           <div><dt>Live VPN test</dt><dd>96 VPNs / 40 ICMP</dd></div>
         </dl>
-      </div>
-    </section>
 
-    <section class="cs-section cs-section--alt">
-      <div class="cs-container">
-        <h2>Live Desktop UI</h2>
-        <figure class="cs-figure">
-          <img src="assets/work/pinggate-real-ui.png" alt="PingGate real Windows WPF desktop UI screenshot" />
+        <figure class="cs-hero-plate">
+          <img class="cs-vt-picture" style="view-transition-name: plate-pinggate;" src="assets/work/pinggate-real-ui.png" width="1124" height="761" alt="PingGate real Windows WPF desktop UI screenshot" />
           <figcaption>PingGate manual OpenVPN test UI displaying candidate route state and live latency diagnostics.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="cs-section">
+    <section class="cs-section cs-section--dark" id="architecture">
       <div class="cs-container">
         <h2>How Route Optimization Works</h2>
+        <p>Every route injection is scoped to a single game endpoint (<code>/32</code>) and backed by a local state journal, keeping non-game traffic untouched while reverting degraded tunnels automatically.</p>
         <div class="cs-cards">
           <article class="cs-card">
-            <span class="cs-card__num">01 / Foreground Detection</span>
             <h3>Process &amp; ETW UDP Scan</h3>
-            <p>Scans running processes and ETW UDP traffic every 1–4 seconds for foreground games including League of Legends, TFT, Valorant, and Steam SDR.</p>
+            <p>Scans running processes and ETW UDP traffic every 1 to 4 seconds for foreground games including League of Legends, TFT, Valorant, and Steam SDR.</p>
+            <p class="cs-card__meta">Foreground detection</p>
           </article>
           <article class="cs-card">
-            <span class="cs-card__num">02 / Scored Trials</span>
             <h3>5-Probe ICMP Windows</h3>
             <p>Scores RTT and jitter over 5-probe ICMP windows, then runs single-candidate 60-second trials that require at least a 10% quality gain to keep.</p>
+            <p class="cs-card__meta">Scored trials</p>
           </article>
           <article class="cs-card">
-            <span class="cs-card__num">03 / Safe Recovery</span>
             <h3>Journal &amp; Watchdog Rollback</h3>
             <p>Writes route changes to a local journal and monitors health via a watchdog so crashed or degraded OpenVPN sessions revert cleanly.</p>
+            <p class="cs-card__meta">Safe recovery</p>
           </article>
         </div>
       </div>
@@ -86,7 +83,7 @@
   <footer class="cs-footer">
     <div class="cs-container cs-footer__inner">
       <span>PingGate · Thach Nguyen Khang · 2026</span>
-      <a href="index.html#work">← Back to portfolio</a>
+      <a href="index.html#systems">← Back to portfolio</a>
     </div>
   </footer>
 </body>

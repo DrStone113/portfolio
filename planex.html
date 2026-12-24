@@ -1,181 +1,89 @@
 <!DOCTYPE html>
-<html lang="vi">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Planex – Demo</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=K2D:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="planex.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planex | Personal Task Manager</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="case-study.css?v=7" />
 </head>
+<body>
+  <div class="cs-progress" aria-hidden="true"></div>
+  <header class="cs-nav">
+    <div class="cs-nav__inner">
+      <a class="cs-back" href="index.html#directory">← Back to portfolio</a>
+      <span class="cs-nav__title">Planex</span>
+      <a class="cs-nav__link" href="https://drstone113.github.io/personal-task-manager/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+    </div>
+  </header>
 
-<body class="planex-body">
+  <main>
+    <section class="cs-hero">
+      <div class="cs-container">
+        <h1 class="cs-title">Planex</h1>
+        <p class="cs-meta-line">Personal Task Manager · PHP 8 &amp; MySQL · 2025</p>
+        <p class="cs-lead">
+          Personal scheduling web application with an automatic free-slot finder, monthly urgency calendar, custom categories, and Firebase Cloud Messaging push reminders built in PHP 8 and MySQL.
+        </p>
 
-    <nav class="demo-nav">
-        <a href="index.html">← Back</a>
-        <span class="nav-title">📅 Planex</span>
-        <a href="https://drstone113.github.io/personal-task-manager/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
-    </nav>
-
-    <!-- HERO -->
-    <section class="demo-hero planex-hero">
-        <div class="planex-bg-blob"></div>
-        <div class="demo-hero-content reveal">
-            <div class="planex-logo-row">
-                <img src="assets/planex/logo.png" alt="Planex logo" class="planex-logo" />
-                <h1>Planex</h1>
-            </div>
-            <p>A personal task manager with a brain. Smart free-slot finder, Firebase push notifications, and a clean
-                calendar view — all in PHP.</p>
-            <div class="tech-stack-list">
-                <span class="tech-tag" style="color:var(--blue);border-color:rgba(0,175,239,0.3)">PHP 8</span>
-                <span class="tech-tag" style="color:#4479A1;border-color:rgba(68,121,161,0.3)">MySQL</span>
-                <span class="tech-tag" style="color:#FFCA28;border-color:rgba(255,202,40,0.3)">Firebase FCM</span>
-                <span class="tech-tag">HTML · CSS · JS</span>
-            </div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:24px">
-                <a href="https://drstone113.github.io/personal-task-manager/" target="_blank" rel="noopener noreferrer" class="hero-cta"
-                    style="display:inline-flex;align-items:center;margin-top:0">Project Page ↗</a>
-                <a href="https://github.com/DrStone113/personal-task-manager" target="_blank"
-                    style="display:inline-flex;align-items:center;gap:8px;padding:12px 32px;background:rgba(0,175,239,0.1);border:1px solid rgba(0,175,239,0.3);border-radius:30px;color:#00afef;font-weight:700;font-size:16px;text-decoration:none;transition:background .2s"
-                    onmouseover="this.style.background='rgba(0,175,239,0.2)'"
-                    onmouseout="this.style.background='rgba(0,175,239,0.1)'">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z" />
-                    </svg>
-                    View on GitHub
-                </a>
-            </div>
+        <div class="cs-actions">
+          <a class="cs-btn cs-btn--primary" href="https://github.com/DrStone113/personal-task-manager" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          <a class="cs-btn" href="https://drstone113.github.io/personal-task-manager/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
         </div>
-        <div class="planex-banner-img reveal">
-            <img src="assets/planex/banner-img.svg" alt="Planex banner" />
-        </div>
+
+        <ul class="cs-tags">
+          <li>PHP 8</li>
+          <li>MySQL</li>
+          <li>Firebase FCM</li>
+          <li>HTML / CSS / JS</li>
+        </ul>
+
+        <figure class="cs-hero-plate cs-hero-plate--light cs-hero-plate--svg">
+          <img class="cs-vt-picture" style="view-transition-name: plate-planex;" src="assets/planex/banner-img.svg" width="453" height="491" alt="Planex project banner illustration" />
+          <figcaption>Planex project artwork from the repository documentation.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- FEATURES -->
-    <div class="demo-section reveal">
-        <h2>Features</h2>
-        <div class="feature-grid">
-            <div class="feature-item planex-fi">
-                <div class="fi-icon">✅</div>
-                <h4>Task Management</h4>
-                <p>Create, edit, delete tasks with priority levels (High/Medium/Low) and status tracking.</p>
-            </div>
-            <div class="feature-item planex-fi">
-                <div class="fi-icon">🔍</div>
-                <h4>Smart Time-Slot Finder</h4>
-                <p>Automatically finds free windows in your schedule based on existing tasks.</p>
-            </div>
-            <div class="feature-item planex-fi">
-                <div class="fi-icon">📆</div>
-                <h4>Calendar View</h4>
-                <p>Monthly calendar with task indicators and visual urgency highlighting for tasks due within 48h.</p>
-            </div>
-            <div class="feature-item planex-fi">
-                <div class="fi-icon">🔔</div>
-                <h4>Push Notifications</h4>
-                <p>Browser-based push via Firebase FCM. Reminders 30 minutes before task start/end.</p>
-            </div>
-            <div class="feature-item planex-fi">
-                <div class="fi-icon">🎨</div>
-                <h4>Custom Categories</h4>
-                <p>Color-coded categories auto-created on registration. Fully customizable.</p>
-            </div>
-            <div class="feature-item planex-fi">
-                <div class="fi-icon">🛡️</div>
-                <h4>Admin Console</h4>
-                <p>View all tasks, manage users — add, lock/unlock, delete. Role-based access.</p>
-            </div>
+    <section class="cs-section cs-section--dark">
+      <div class="cs-container">
+        <h2>Core Capabilities</h2>
+        <div class="cs-cards">
+          <article class="cs-card">
+            <h3>Task Management</h3>
+            <p>Create, edit, and delete tasks with High, Medium, and Low priority levels and completion status tracking.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Time-Slot Finder</h3>
+            <p>Scans scheduled entries within a target date window to surface available free intervals automatically.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Calendar View</h3>
+            <p>Monthly calendar with task indicators and visual urgency flags for deadlines due within 48 hours.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Push Notifications</h3>
+            <p>Browser reminders delivered via Firebase FCM 30 minutes before scheduled task start and end times.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Custom Categories</h3>
+            <p>Color-coded categories initialized automatically on registration and editable per user preference.</p>
+          </article>
+          <article class="cs-card">
+            <h3>Admin Console</h3>
+            <p>Role-based administration for reviewing tasks and adding, locking, unlocking, or deleting accounts.</p>
+          </article>
         </div>
-    </div>
+      </div>
+    </section>
+  </main>
 
-    <!-- MOCKUP: Dashboard -->
-    <div class="demo-section reveal">
-        <h2>Dashboard Preview</h2>
-        <div class="screen-mockup">
-            <div class="screen-bar">
-                <div class="screen-dot red"></div>
-                <div class="screen-dot yellow"></div>
-                <div class="screen-dot green"></div>
-                <span style="margin-left:12px;font-size:12px;color:#666">dashboard.php</span>
-            </div>
-            <div class="screen-body planex-dashboard-mock">
-                <div class="mock-sidebar">
-                    <div class="mock-logo">📅 Planex</div>
-                    <div class="mock-nav-item active">Dashboard</div>
-                    <div class="mock-nav-item">Add Task</div>
-                    <div class="mock-nav-item">Find Slot</div>
-                    <div class="mock-nav-item">Categories</div>
-                    <div class="mock-nav-item">Notifications</div>
-                </div>
-                <div class="mock-main">
-                    <div class="mock-stats-row">
-                        <div class="mock-stat blue"><span class="stat-num">12</span><span
-                                class="stat-label">Total</span></div>
-                        <div class="mock-stat green"><span class="stat-num">5</span><span class="stat-label">Done</span>
-                        </div>
-                        <div class="mock-stat orange"><span class="stat-num">4</span><span class="stat-label">In
-                                Progress</span></div>
-                        <div class="mock-stat red"><span class="stat-num">3</span><span
-                                class="stat-label">Overdue</span></div>
-                    </div>
-                    <div class="mock-tasks">
-                        <div class="mock-task high"><span class="priority-dot"></span>Submit project report <span
-                                class="task-badge high-badge">High</span></div>
-                        <div class="mock-task med"><span class="priority-dot"></span>Review pull requests <span
-                                class="task-badge med-badge">Medium</span></div>
-                        <div class="mock-task low"><span class="priority-dot"></span>Update documentation <span
-                                class="task-badge low-badge">Low</span></div>
-                        <div class="mock-task done"><span class="priority-dot done-dot"></span><s>Setup Firebase FCM</s>
-                            <span class="task-badge done-badge">Done</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <footer class="cs-footer">
+    <div class="cs-container cs-footer__inner">
+      <span>Planex · Thach Nguyen Khang · 2025</span>
+      <a href="index.html#directory">← Back to portfolio</a>
     </div>
-
-    <!-- MOCKUP: Find Time Slot -->
-    <div class="demo-section reveal">
-        <h2>Smart Time-Slot Finder</h2>
-        <div class="screen-mockup">
-            <div class="screen-bar">
-                <div class="screen-dot red"></div>
-                <div class="screen-dot yellow"></div>
-                <div class="screen-dot green"></div>
-                <span style="margin-left:12px;font-size:12px;color:#666">find_time_slot.php</span>
-            </div>
-            <div class="screen-body planex-slot-mock">
-                <div class="slot-form">
-                    <div class="slot-field"><label>Duration (minutes)</label>
-                        <div class="slot-input">90</div>
-                    </div>
-                    <div class="slot-field"><label>Search from</label>
-                        <div class="slot-input">2025-04-14 08:00</div>
-                    </div>
-                    <div class="slot-field"><label>Search until</label>
-                        <div class="slot-input">2025-04-14 22:00</div>
-                    </div>
-                    <div class="slot-btn">🔍 Find Free Slots</div>
-                </div>
-                <div class="slot-results">
-                    <div class="slot-result available">✅ 09:30 – 11:00 <span>Free</span></div>
-                    <div class="slot-result available">✅ 13:00 – 14:30 <span>Free</span></div>
-                    <div class="slot-result busy">🔴 15:00 – 16:30 <span>Busy</span></div>
-                    <div class="slot-result available">✅ 17:00 – 18:30 <span>Free</span></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer class="footer">
-        <p>Made with ☕ somewhere in Can Tho · 2025</p>
-    </footer>
-    <script src="main.js"></script>
+  </footer>
 </body>
-
 </html>

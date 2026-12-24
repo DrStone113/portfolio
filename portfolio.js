@@ -7,12 +7,12 @@
   const isMotionReduced = () => reducedMotionQuery.matches || document.documentElement.dataset.motionPaused === 'true';
 
   // ------------------------------------------------------------------
-  // 1. Scroll progress fallback (native scroll-timeline preferred)
+  // 1. Scroll progress fallback (native scroll(root) preferred)
   // ------------------------------------------------------------------
   const navProgress = document.getElementById('navProgress');
-  const supportsScrollTimeline = CSS.supports && CSS.supports('animation-timeline', 'scroll(root)');
+  const supportsScrollTimeline = CSS.supports && CSS.supports('animation-timeline', 'scroll(root)') && CSS.supports('animation-range', '0% 100%');
   function syncScrollProgress() {
-    if (!navProgress || supportsScrollTimeline) return;
+    if (!navProgress || (supportsScrollTimeline && !reducedMotionQuery.matches)) return;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     navProgress.style.transform = `scaleX(${Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4)})`;
   }
@@ -20,116 +20,7 @@
   syncScrollProgress();
 
   // ------------------------------------------------------------------
-  // 2. Staggered reveal observer
-  // ------------------------------------------------------------------
-  const revealEls = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window) || reducedMotionQuery.matches) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const revealObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.01, rootMargin: '0px 0px 2600px 0px' });
-    revealEls.forEach((el) => revealObs.observe(el));
-  }
-
-  // ------------------------------------------------------------------
-  // 3. Stage mode switcher (manual click + gentle desktop scroll sync)
-  // ------------------------------------------------------------------
-  const stageModeBtns = Array.from(document.querySelectorAll('[data-stage-mode]'));
-  const stagePanels = Array.from(document.querySelectorAll('[data-stage-panel]'));
-  let manualModeLock = false;
-
-  function unmountPanelIframe(panel) {
-    if (!panel) return;
-    const preview = panel.querySelector('.stage-preview');
-    const iframe = preview?.querySelector('iframe.stage-iframe');
-    const img = preview?.querySelector('img');
-    const btn = panel.querySelector('[data-inline-launch]');
-    if (iframe) iframe.remove();
-    if (preview) preview.classList.remove('is-live-iframe');
-    if (img) img.hidden = false;
-    if (btn) {
-      btn.textContent = 'Run inline';
-      btn.classList.remove('is-open');
-    }
-  }
-
-  function setStageMode(mode, { isManual = false } = {}) {
-    if (isManual) manualModeLock = true;
-    stageModeBtns.forEach((btn) => {
-      const active = btn.getAttribute('data-stage-mode') === mode;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-    stagePanels.forEach((panel) => {
-      const active = panel.getAttribute('data-stage-panel') === mode;
-      if (!active) unmountPanelIframe(panel);
-      panel.hidden = !active;
-      panel.classList.toggle('is-active', active);
-    });
-  }
-
-  document.querySelectorAll('[data-inline-launch]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const panel = btn.closest('.stage-panel');
-      const preview = panel?.querySelector('.stage-preview');
-      if (!panel || !preview) return;
-      const existing = preview.querySelector('iframe.stage-iframe');
-      if (existing) {
-        unmountPanelIframe(panel);
-        return;
-      }
-      const src = btn.getAttribute('data-inline-launch');
-      const title = btn.getAttribute('data-inline-title') || 'Interactive app preview';
-      const img = preview.querySelector('img');
-      if (img) img.hidden = true;
-      const iframe = document.createElement('iframe');
-      iframe.className = 'stage-iframe';
-      iframe.src = src;
-      iframe.title = title;
-      iframe.loading = 'lazy';
-      iframe.allow = 'clipboard-write';
-      preview.classList.add('is-live-iframe');
-      preview.appendChild(iframe);
-      btn.textContent = 'Close inline';
-      btn.classList.add('is-open');
-    });
-  });
-
-  stageModeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setStageMode(btn.getAttribute('data-stage-mode'), { isManual: true });
-    });
-  });
-
-  if ('IntersectionObserver' in window && window.innerWidth > 960) {
-    const syncEls = document.querySelectorAll('article[data-sync-stage]');
-    const syncObs = new IntersectionObserver((entries) => {
-      if (manualModeLock) return;
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setStageMode(entry.target.getAttribute('data-sync-stage'));
-        }
-      });
-    }, { threshold: 0.45 });
-    syncEls.forEach((el) => syncObs.observe(el));
-
-    const heroEl = document.getElementById('hero');
-    if (heroEl) {
-      new IntersectionObserver((entries) => {
-        if (manualModeLock) return;
-        if (entries[0]?.isIntersecting) setStageMode('pixel');
-      }, { threshold: 0.4 }).observe(heroEl);
-    }
-  }
-
-  // ------------------------------------------------------------------
-  // 4. Shared Pixel character selection
+  // 2. Shared Pixel character selection
   // ------------------------------------------------------------------
   const charTabs = Array.from(document.querySelectorAll('[data-char-select]'));
   function syncCharUI(name) {
@@ -139,7 +30,7 @@
       btn.setAttribute('aria-selected', String(selected));
     });
     const campLabel = document.getElementById('campfireLabel');
-    if (campLabel) campLabel.textContent = `${name} — Pixel Adventure (Flutter & Flame)`;
+    if (campLabel) campLabel.textContent = `${name}, Pixel Adventure (Flutter & Flame)`;
   }
   charTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -153,7 +44,7 @@
   }
 
   // ------------------------------------------------------------------
-  // 5. Project Q&A
+  // 3. Project Q&A
   // ------------------------------------------------------------------
   const askForm = document.getElementById('portfolioAskForm');
   const askInput = document.getElementById('portfolioAskInput');
@@ -165,7 +56,7 @@
   async function runPortfolioAsk(question) {
     if (!question || !llmApi || !askAnswer) return;
     askAnswer.hidden = false;
-    askText.textContent = 'Thinking…';
+    askText.textContent = 'Thinking...';
     askMeta.textContent = '';
     if (askBtn) askBtn.disabled = true;
 
@@ -175,10 +66,10 @@
       context: {
         owner: 'Thach Nguyen Khang (Can Tho University, GPA 3.57/4.00)',
         projects: [
-          'MalPDF DeepDetection (Graduation thesis: PDF-TransGraph v4.2, 3.60 MiB ONNX, 1.66 ms CPU forward, 99.93% F1-macro, 0.22% external FPR, fail-closed pikepdf CDR)',
-          'HealthApp (University research: Flutter + FastAPI, deterministic RMR/TDEE/MET math, pgvector pending plans isolated from Firestore daily logs, 54/55 RAG Hit@1, 2,085 tests passed)',
+          'MalPDF DeepDetection (Graduation thesis: PDF-TransGraph v4.2, 3.60 MiB ONNX, 1.66 ms CPU forward, 99.93% F1-macro, 0.22% external FPR, 93/93 active recall, fail-closed pikepdf CDR SSIM 1.00)',
+          'HealthApp (University research: Flutter + FastAPI, deterministic RMR/TDEE/MET math, pgvector pending plans isolated from Firestore daily logs, 54/55 RAG Hit@1, 140/140 safety suite, 2,085 tests passed)',
           'EcoCycle (React, TypeScript, NestJS, TimescaleDB, Redis, Socket.IO, OpenLayers, GraphHopper)',
-          'PingGate (Windows C# / WPF OpenVPN /32 host-route optimizer, 168/168 Release tests)',
+          'PingGate (Windows C# / WPF ETW UDP endpoint detection and 60s /32 OpenVPN trial rollback, 168/168 Release tests)',
           'Helm (React 19, Redux Toolkit, Node.js, MongoDB)',
           'Fashivo (Vue 3, Pinia, Express, PostgreSQL)',
           'SnackShop (ASP.NET Web Forms, C#, SQL Server)',
@@ -189,13 +80,13 @@
       },
       lang: 'en',
       fallbackFn: (q) => {
-        if (/malpdf/i.test(q)) return 'MalPDF DeepDetection (PDF-TransGraph v4.2) combines a 4-modality Graphormer detector (3.60 MiB branchless ONNX, 1.66 ms CPU forward, 99.93% F1-macro, 0.22% external FPR) with Mondrian Conformal calibration and fail-closed pikepdf binary CDR.';
+        if (/malpdf/i.test(q)) return 'MalPDF DeepDetection (PDF-TransGraph v4.2) combines a 4-modality Graphormer detector (3.60 MiB branchless ONNX, 1.66 ms CPU forward, 99.93% F1-macro, 0.22% external FPR, 93/93 active recall) with Mondrian Conformal calibration and fail-closed pikepdf binary CDR (SSIM 1.00).';
         if (/health/i.test(q)) return 'HealthApp keeps RMR, TDEE, and MET calculations deterministic and separates AI-proposed plans in PostgreSQL/pgvector from confirmed daily logs in Cloud Firestore (54/55 RAG Hit@1, 140/140 safety suite, 2,085 automated tests passed).';
         return 'Full-stack web projects include EcoCycle (React + NestJS + TimescaleDB), Helm (React 19 + Node.js + MongoDB), Fashivo (Vue 3 + Express + PostgreSQL), SnackShop (ASP.NET Web Forms + SQL Server), and Planex (PHP 8 + MySQL).';
       }
     });
     askText.textContent = res.answer;
-    askMeta.textContent = res.live ? 'AI summary' : 'Offline summary';
+    askMeta.textContent = res.live ? 'Live summary' : 'Offline summary';
     if (askBtn) askBtn.disabled = false;
   }
 
@@ -221,14 +112,14 @@
     try {
       await navigator.clipboard.writeText(email);
       copyBtn.textContent = 'Copied';
-      window.setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1600);
+      window.setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 1600);
     } catch {
       copyBtn.textContent = email;
     }
   });
 
   // ------------------------------------------------------------------
-  // 7. Interactive Hero Pixel Adventure Stage Canvas
+  // 4. Interactive Hero Pixel Adventure Stage Canvas (with scroll parallax)
   // ------------------------------------------------------------------
   function initHeroDiorama() {
     const canvas = document.getElementById('heroDioramaCanvas');
@@ -249,7 +140,7 @@
       { x: 376, y: 274, w: 160, h: 16 }
     ];
 
-    let fruits = [
+    const fruits = [
       { name: 'Apple', x: 172, y: 290, collected: false },
       { name: 'Cherries', x: 456, y: 232, collected: false },
       { name: 'Strawberry', x: 318, y: 396, collected: false }
@@ -268,6 +159,11 @@
     let visible = true;
     let raf = 0;
     let lastTs = performance.now();
+    let heroScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      heroScrollY = window.scrollY;
+    }, { passive: true });
 
     function spawnBurst(x, y, color) {
       for (let i = 0; i < 10; i += 1) {
@@ -296,23 +192,30 @@
 
     function drawScene(targetCtx, width, height, nowSec, includePlayer = true) {
       targetCtx.imageSmoothingEnabled = false;
-      targetCtx.fillStyle = '#111622';
+      targetCtx.fillStyle = '#0d1118';
       targetCtx.fillRect(0, 0, width, height);
+
+      const scrollFactor = (includePlayer && !isMotionReduced()) ? Math.min(720, Math.max(0, heroScrollY)) / 720 : 0;
+      const starShift = Math.round(scrollFactor * 22);
+      const cloudShift = Math.round(scrollFactor * 36);
+      const ridgeBackShift = Math.round(scrollFactor * 16);
+      const ridgeFrontShift = Math.round(scrollFactor * 28);
 
       // Stars
       stars.forEach((st) => {
         const a = 0.3 + 0.45 * (0.5 + 0.5 * Math.sin(nowSec * 1.4 + st.phase));
         targetCtx.fillStyle = `rgba(235,242,255,${a.toFixed(2)})`;
-        targetCtx.fillRect(Math.round((st.x / W) * width), Math.round((st.y / H) * height), st.s, st.s);
+        const sy = Math.round((st.y / H) * height) + starShift;
+        targetCtx.fillRect(Math.round((st.x / W) * width), sy, st.s, st.s);
       });
 
       // Horizon bands (flat layered silhouettes, zero CSS gradient)
       const gy = Math.round((GROUND_Y / H) * height);
-      targetCtx.fillStyle = '#161e2e';
-      targetCtx.fillRect(0, Math.round(gy - 110 * (height / H)), width, Math.round(110 * (height / H)));
-      targetCtx.fillStyle = '#1b2638';
-      targetCtx.fillRect(0, Math.round(gy - 64 * (height / H)), Math.round(width * 0.36), Math.round(64 * (height / H)));
-      targetCtx.fillRect(Math.round(width * 0.52), Math.round(gy - 84 * (height / H)), Math.round(width * 0.48), Math.round(84 * (height / H)));
+      targetCtx.fillStyle = '#151c27';
+      targetCtx.fillRect(0, Math.round(gy - 110 * (height / H)) + ridgeBackShift, width, Math.round(130 * (height / H)));
+      targetCtx.fillStyle = '#1b2433';
+      targetCtx.fillRect(0, Math.round(gy - 64 * (height / H)) + ridgeFrontShift, Math.round(width * 0.36), Math.round(92 * (height / H)));
+      targetCtx.fillRect(Math.round(width * 0.52), Math.round(gy - 84 * (height / H)) + ridgeFrontShift, Math.round(width * 0.48), Math.round(112 * (height / H)));
 
       // Ground
       if (terrainImg) {
@@ -323,7 +226,7 @@
             targetCtx.drawImage(terrainImg, 7 * 16, 16, 16, 16, tx, ty, tile, tile);
           }
         }
-        targetCtx.fillStyle = 'rgba(14, 20, 32, 0.25)';
+        targetCtx.fillStyle = 'rgba(11, 13, 17, 0.25)';
         targetCtx.fillRect(0, gy, width, height - gy);
       }
 
@@ -332,8 +235,10 @@
       // Clouds
       targetCtx.fillStyle = 'rgba(180, 198, 224, 0.14)';
       clouds.forEach((c) => {
-        targetCtx.fillRect(Math.round(c.x), c.y, c.w, 10);
-        targetCtx.fillRect(Math.round(c.x + 14), c.y - 8, c.w - 28, 8);
+        const cx = Math.round(c.x - cloudShift);
+        const cy = Math.round(c.y + starShift * 0.4);
+        targetCtx.fillRect(cx, cy, c.w, 10);
+        targetCtx.fillRect(cx + 14, cy - 8, c.w - 28, 8);
       });
 
       // Platforms
@@ -351,9 +256,9 @@
       fruits.forEach((f) => {
         if (f.collected) return;
         const img = fruitImgs[f.name];
-        const bobY = f.y + Math.sin(nowSec * 3.2 + f.x * 0.04) * 5;
+        const bobY = f.y + (isMotionReduced() ? 0 : Math.sin(nowSec * 3.2 + f.x * 0.04) * 5);
         if (img) {
-          const frame = Math.floor(nowSec * 14) % 17;
+          const frame = isMotionReduced() ? 0 : Math.floor(nowSec * 14) % 17;
           targetCtx.drawImage(img, frame * 32, 0, 32, 32, Math.round(f.x - 24), Math.round(bobY - 24), 48, 48);
         }
       });
@@ -386,7 +291,7 @@
       targetCtx.textAlign = 'center';
       popups.forEach((pp) => {
         targetCtx.globalAlpha = Math.max(0, pp.life / 0.75);
-        targetCtx.fillStyle = '#8ee0a0';
+        targetCtx.fillStyle = '#5cc2db';
         targetCtx.fillText(pp.text, Math.round(pp.x), Math.round(pp.y));
       });
       targetCtx.globalAlpha = 1;
@@ -399,6 +304,14 @@
       drawScene(tCtx, thumb.width, thumb.height, 1.5, false);
       tCtx.drawImage(sheets.idle, 0, 0, 32, 32, 180, 148, 96, 96);
       if (fruitImgs.Apple) tCtx.drawImage(fruitImgs.Apple, 0, 0, 32, 32, 310, 165, 56, 56);
+      const pixelRow = document.getElementById('pixelDirectoryRow');
+      if (pixelRow) {
+        try {
+          pixelRow.setAttribute('data-preview', thumb.toDataURL('image/png'));
+        } catch {
+          // Leave static fallback image if canvas export is unavailable.
+        }
+      }
     }
 
     function step(dt, nowSec) {
@@ -440,7 +353,7 @@
           f.collected = true;
           score += 1;
           if (scoreEl) scoreEl.textContent = `${score} / ${fruits.length}`;
-          spawnBurst(f.x, bobY, '#8ee0a0');
+          spawnBurst(f.x, bobY, '#5cc2db');
           popups.push({ x: f.x, y: bobY - 14, text: '+1', life: 0.75 });
           if (score >= fruits.length) {
             window.setTimeout(() => {
@@ -495,6 +408,10 @@
       });
     });
 
+    window.addEventListener('portfolio:motionpause', () => {
+      drawScene(ctx, W, H, performance.now() / 1000, true);
+    });
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {
         visible = entries[0]?.isIntersecting ?? true;
@@ -504,7 +421,7 @@
   }
 
   // ------------------------------------------------------------------
-  // 8. Evening Pixel Campfire Canvas
+  // 5. Evening Pixel Campfire Canvas
   // ------------------------------------------------------------------
   function initCampfire() {
     const canvas = document.getElementById('contactCampfireCanvas');
@@ -521,7 +438,7 @@
     function draw(ts) {
       const t = ts / 1000;
       ctx.imageSmoothingEnabled = false;
-      ctx.fillStyle = '#0e1320';
+      ctx.fillStyle = '#0b0d11';
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = 'rgba(235,242,255,0.5)';
       for (let i = 0; i < 20; i += 1) {
@@ -571,6 +488,10 @@
 
     window.addEventListener('portfolio:characterchange', (e) => {
       charApi.loadCharacterSheets(e.detail.character).then((loaded) => { sheets = loaded; draw(performance.now()); });
+    });
+
+    window.addEventListener('portfolio:motionpause', () => {
+      draw(performance.now());
     });
 
     if ('IntersectionObserver' in window) {

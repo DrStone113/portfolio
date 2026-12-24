@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Thach Nguyen Khang — Software engineering, full-stack web, Flutter mobile, and ML security projects." />
-  <meta name="theme-color" content="#dedad3" />
-  <title>Thach Nguyen Khang — Software Engineer</title>
+  <meta name="description" content="Engineering portfolio of Thach Nguyen Khang: verifiable ML security, cross-platform Flutter apps, and real-time web systems." />
+  <meta name="theme-color" content="#e4e2dd" />
+  <title>Thach Nguyen Khang: Software Engineer</title>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="adventure.css?v=6" />
-  <link rel="stylesheet" href="portfolio-guide.css?v=6" />
+  <link rel="stylesheet" href="adventure.css?v=7" />
+  <link rel="stylesheet" href="portfolio-guide.css?v=7" />
+  <link rel="stylesheet" href="scenes/stage.css?v=7" />
+  <link rel="stylesheet" href="scenes/apple-scenes.css?v=7" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <div class="scroll-progress" id="navProgress" aria-hidden="true"></div>
 
-  <header class="site-header" id="gameNav">
+  <header class="site-header" id="gameNav" data-nav-theme="light">
+    <div class="scroll-progress" id="navProgress" aria-hidden="true"></div>
     <div class="site-header__inner">
+      <a class="nav-brand" href="#hero">Thach Nguyen Khang</a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#work">Featured</a>
+        <a href="#flagship">Flagship</a>
+        <a href="#systems">Systems</a>
         <a href="#applications">Applications</a>
+        <a href="#directory">Directory</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-right">
@@ -30,394 +35,471 @@
     </div>
   </header>
 
-  <!-- ==================== UPPER SPLIT STAGE ==================== -->
-  <div class="split-frame" id="top">
-    <!-- LEFT: STICKY INTERACTIVE STAGE -->
-    <aside class="sticky-stage" aria-label="Interactive project stage">
-      <div class="stage-shell" id="liveStage" data-ui>
-        <div class="stage-bar">
-          <div class="stage-modes" role="tablist" aria-label="Switch preview">
-            <button type="button" class="stage-mode is-active" role="tab" aria-selected="true" data-stage-mode="pixel">Pixel</button>
-            <button type="button" class="stage-mode" role="tab" aria-selected="false" data-stage-mode="malpdf">MalPDF</button>
-            <button type="button" class="stage-mode" role="tab" aria-selected="false" data-stage-mode="healthapp">HealthApp</button>
-            <button type="button" class="stage-mode" role="tab" aria-selected="false" data-stage-mode="ecocycle">EcoCycle</button>
-            <button type="button" class="stage-mode" role="tab" aria-selected="false" data-stage-mode="helm">Helm</button>
-            <button type="button" class="stage-mode" role="tab" aria-selected="false" data-stage-mode="fashivo">Fashivo</button>
-          </div>
-        </div>
-
-        <!-- Mode: Pixel Adventure -->
-        <div class="stage-panel is-active" data-stage-panel="pixel">
-          <div class="pixel-toolbar">
-            <div class="char-tabs" role="tablist" aria-label="Choose Pixel Adventure sprite">
-              <button type="button" class="char-tab is-active" role="tab" aria-selected="true" data-char-select="Virtual Guy" title="Virtual Guy">
-                <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Virtual Guy/Idle (32x32).png')" aria-hidden="true"></span>
-                <span>Virtual Guy</span>
-              </button>
-              <button type="button" class="char-tab" role="tab" aria-selected="false" data-char-select="Pink Man" title="Pink Man">
-                <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Pink Man/Idle (32x32).png')" aria-hidden="true"></span>
-                <span>Pink Man</span>
-              </button>
-              <button type="button" class="char-tab" role="tab" aria-selected="false" data-char-select="Ninja Frog" title="Ninja Frog">
-                <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Ninja Frog/Idle (32x32).png')" aria-hidden="true"></span>
-                <span>Ninja Frog</span>
-              </button>
-              <button type="button" class="char-tab" role="tab" aria-selected="false" data-char-select="Mask Dude" title="Mask Dude">
-                <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Mask Dude/Idle (32x32).png')" aria-hidden="true"></span>
-                <span>Mask Dude</span>
-              </button>
-            </div>
-            <span class="diorama-score" id="dioramaScore" aria-live="polite">0 / 3</span>
-          </div>
-
-          <div class="stage-canvas-wrap" tabindex="0" role="application" aria-label="Pixel Adventure interactive stage. Click or press Space to jump and collect fruit.">
-            <canvas id="heroDioramaCanvas" width="640" height="520"></canvas>
-          </div>
-
-          <div class="stage-foot">
-            <span class="stage-hint">Tap stage or press Space to jump</span>
-            <div class="stage-foot-actions">
-              <button type="button" class="stage-btn" id="dioramaJump">Jump</button>
-              <a class="stage-btn stage-btn--accent" href="https://drstone113.github.io/PixelAdventure/" target="_blank" rel="noopener noreferrer">Play full game</a>
+  <div class="page-curtain">
+    <main id="main">
+      <!-- ==================== CHAPTER 1: HERO ==================== -->
+      <section class="hero-chapter" id="hero" data-chapter="light" aria-label="Introduction">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="heroWordmark">
+              <span class="hero-line"><span>Thach Nguyen</span></span>
+              <span class="hero-line"><span>Khang</span></span>
+            </h1>
+            <p class="hero-lead">
+              Final-year Information Technology student at Can Tho University (High-Quality Program, GPA 3.57/4.0), building verifiable ML security, cross-platform Flutter apps, and real-time web systems.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#flagship">Explore flagship builds</a>
+              <a class="plain-link" href="#applications">Browse live apps</a>
             </div>
           </div>
-        </div>
 
-        <!-- Mode: MalPDF -->
-        <div class="stage-panel" data-stage-panel="malpdf" hidden>
-          <div class="stage-preview">
-            <img src="assets/work/malpdf-real-ui.png" width="1440" height="900" loading="lazy" alt="MalPDF DeepDetection workbench interface" />
-          </div>
-          <div class="stage-preview-info">
-            <p class="stage-preview-title">MalPDF DeepDetection</p>
-            <p class="stage-preview-copy">FastAPI and ONNX Runtime PDF threat scanner with object-graph inspection and fail-closed pikepdf CDR sanitization.</p>
-          </div>
-          <div class="stage-foot">
-            <span class="stage-hint">Hugging Face Spaces</span>
-            <div class="stage-foot-actions">
-              <button type="button" class="stage-btn" data-inline-launch="https://drstone113-malpdfdetection.hf.space/ui" data-inline-title="MalPDF DeepDetection Workbench">Run inline</button>
-              <a class="stage-btn stage-btn--accent" href="https://drstone113-malpdfdetection.hf.space/ui" target="_blank" rel="noopener noreferrer">Open live app</a>
+          <div class="hero-stage-col">
+            <div class="stage-shell" id="liveStage" data-ui>
+              <div class="pixel-toolbar">
+                <div class="char-tabs" role="tablist" aria-label="Choose Pixel Adventure character">
+                  <button type="button" class="char-tab is-active" role="tab" aria-selected="true" data-char-select="Virtual Guy" title="Virtual Guy">
+                    <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Virtual Guy/Idle (32x32).png')" aria-hidden="true"></span>
+                    <span>Virtual Guy</span>
+                  </button>
+                  <button type="button" class="char-tab" role="tab" aria-selected="false" data-char-select="Pink Man" title="Pink Man">
+                    <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Pink Man/Idle (32x32).png')" aria-hidden="true"></span>
+                    <span>Pink Man</span>
+                  </button>
+                  <button type="button" class="char-tab" role="tab" aria-selected="false" data-char-select="Ninja Frog" title="Ninja Frog">
+                    <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Ninja Frog/Idle (32x32).png')" aria-hidden="true"></span>
+                    <span>Ninja Frog</span>
+                  </button>
+                  <button type="button" class="char-tab" role="tab" aria-selected="false" data-char-select="Mask Dude" title="Mask Dude">
+                    <span class="char-swatch" style="--char-img: url('assets/images/Main Characters/Mask Dude/Idle (32x32).png')" aria-hidden="true"></span>
+                    <span>Mask Dude</span>
+                  </button>
+                </div>
+                <span class="diorama-score" id="dioramaScore" aria-live="polite">0 / 3</span>
+              </div>
+
+              <div class="stage-canvas-wrap" tabindex="0" role="application" aria-label="Pixel Adventure interactive stage. Click or press Space to jump and collect fruit.">
+                <canvas id="heroDioramaCanvas" width="640" height="520"></canvas>
+              </div>
+
+              <div class="stage-foot">
+                <span class="stage-hint">Tap stage or press Space to jump</span>
+                <div class="stage-foot-actions">
+                  <button type="button" class="stage-btn" id="dioramaJump">Jump</button>
+                  <a class="stage-btn stage-btn--accent" href="https://drstone113.github.io/PixelAdventure/" target="_blank" rel="noopener noreferrer">Play full game</a>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- Mode: HealthApp -->
-        <div class="stage-panel" data-stage-panel="healthapp" hidden>
-          <div class="stage-preview">
-            <img src="assets/work/healthapp-real-ui.png" width="1440" height="900" loading="lazy" alt="HealthApp Flutter Web interface" />
-          </div>
-          <div class="stage-preview-info">
-            <p class="stage-preview-title">HealthApp</p>
-            <p class="stage-preview-copy">Flutter web build backed by Vietnamese nutrition data, deterministic calorie math, and guided AI chat.</p>
-          </div>
-          <div class="stage-foot">
-            <span class="stage-hint">Flutter Web</span>
-            <div class="stage-foot-actions">
-              <button type="button" class="stage-btn" data-inline-launch="demos/healthapp/" data-inline-title="HealthApp Flutter Web">Run inline</button>
-              <a class="stage-btn stage-btn--accent" href="demos/healthapp/">Open live app</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mode: EcoCycle -->
-        <div class="stage-panel" data-stage-panel="ecocycle" hidden>
-          <div class="stage-preview">
-            <img src="assets/work/ecocycle-live-ui.png" width="1440" height="900" loading="lazy" alt="EcoCycle GIS fleet dispatch map" />
-          </div>
-          <div class="stage-preview-info">
-            <p class="stage-preview-title">EcoCycle</p>
-            <p class="stage-preview-copy">Leaflet fleet map across Ninh Kieu with live simulated telemetry, route replay, CSV reports, and depot placement.</p>
-          </div>
-          <div class="stage-foot">
-            <span class="stage-hint">Interactive map</span>
-            <div class="stage-foot-actions">
-              <button type="button" class="stage-btn" data-inline-launch="ecocycle-live.html" data-inline-title="EcoCycle GIS Dispatch">Run inline</button>
-              <a class="stage-btn stage-btn--accent" href="ecocycle-live.html">Open live app</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mode: Helm -->
-        <div class="stage-panel" data-stage-panel="helm" hidden>
-          <div class="stage-preview">
-            <img src="assets/work/helm-real-ui.png" width="1440" height="900" loading="lazy" alt="Helm project management dashboard" />
-          </div>
-          <div class="stage-preview-info">
-            <p class="stage-preview-title">Helm</p>
-            <p class="stage-preview-copy">React 19, Redux Toolkit, and Recharts task operations workspace for teams and roles.</p>
-          </div>
-          <div class="stage-foot">
-            <span class="stage-hint">React 19 · GitHub Pages</span>
-            <div class="stage-foot-actions">
-              <button type="button" class="stage-btn" data-inline-launch="https://drstone113.github.io/Helm/" data-inline-title="Helm Task Manager">Run inline</button>
-              <a class="stage-btn stage-btn--accent" href="https://drstone113.github.io/Helm/" target="_blank" rel="noopener noreferrer">Open live app</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mode: Fashivo -->
-        <div class="stage-panel" data-stage-panel="fashivo" hidden>
-          <div class="stage-preview">
-            <img src="assets/work/fashivo-real-ui.png" width="1440" height="900" loading="lazy" alt="Fashivo Vue 3 storefront interface" />
-          </div>
-          <div class="stage-preview-info">
-            <p class="stage-preview-title">Fashivo</p>
-            <p class="stage-preview-copy">Vue 3, Pinia, and TanStack Query fashion storefront with category filtering and cart state.</p>
-          </div>
-          <div class="stage-foot">
-            <span class="stage-hint">Vue 3 SPA</span>
-            <div class="stage-foot-actions">
-              <button type="button" class="stage-btn" data-inline-launch="demos/fashivo/" data-inline-title="Fashivo Storefront">Run inline</button>
-              <a class="stage-btn stage-btn--accent" href="demos/fashivo/">Open live app</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- RIGHT: EDITORIAL READING COLUMN -->
-    <main class="reading-col" id="main">
-      <!-- HERO -->
-      <section class="hero-block" id="hero">
-        <h1 class="hero-wordmark" id="heroWordmark">Thach Nguyen<br />Khang</h1>
-        <p class="hero-lead">
-          Final-year Information Technology student at Can Tho University (High-Quality Program). I build full-stack web applications, cross-platform Flutter products, and verifiable ML security tools.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">Selected work</a>
-          <a class="plain-link" href="#contact">Contact</a>
         </div>
       </section>
 
-      <!-- SELECTED WORK -->
-      <section class="col-section" id="work" data-sync-stage="malpdf">
-        <h2 class="col-heading" data-reveal>Selected work</h2>
-        <p class="col-intro" data-reveal style="--stagger: 1">
-          Graduation thesis, university scientific research, and systems engineering builds.
-        </p>
+      <!-- ==================== CHAPTER 2: FLAGSHIP SCENE 1 ==================== -->
+      <section class="scene scene--xray" id="flagship" data-scene="malpdf-xray" data-options='{"hold":2.2}' data-chapter="dark" aria-label="MalPDF DeepDetection flagship showcase">
+        <div class="scene-stage">
+          <div class="xray-shell">
+            <div class="xray-head">
+              <h2 class="xray-title">MalPDF DeepDetection</h2>
+              <p class="xray-step" data-xray-step>1 of 3</p>
+            </div>
 
-        <article class="project-entry" data-reveal style="--stagger: 2" data-sync-stage="malpdf">
-          <div class="plate-pair">
-            <img src="assets/work/malpdf-real-ui.png" width="1440" height="900" loading="lazy" alt="MalPDF DeepDetection workbench interface" />
-            <img src="assets/work/malpdf-cdr-ui.png" width="1066" height="685" loading="lazy" alt="MalPDF DeepDetection fail-closed CDR view" />
-          </div>
-          <div class="entry-body">
-            <h3>MalPDF DeepDetection</h3>
-            <p>
-              Graduation thesis (2026). Unified 4-modality Graphormer PDF malware detector (PDF-TransGraph v4.2, 3.60 MiB branchless ONNX, 1.66 ms CPU forward) paired with Mondrian Conformal calibration and fail-closed pikepdf binary CDR.
-            </p>
-            <div class="entry-facts">
-              <span><strong>99.93%</strong> F1-macro</span>
-              <span><strong>0.22%</strong> external FPR</span>
-              <span><strong>93/93</strong> active recall</span>
+            <div class="xray-stage">
+              <figure class="xray-layer xray-layer--main" data-move>
+                <img src="assets/work/malpdf-real-ui.png" width="1440" height="900" alt="MalPDF DeepDetection workbench interface" style="view-transition-name: plate-malpdf; view-transition-class: picture" />
+              </figure>
+              <figure class="xray-layer xray-layer--scan" data-move>
+                <img src="assets/work/malpdf-scan-ui.png" width="732" height="685" loading="lazy" alt="MalPDF structural scan verdict with conformal calibration" />
+              </figure>
+              <figure class="xray-layer xray-layer--cdr" data-move>
+                <img src="assets/work/malpdf-cdr-ui.png" width="1066" height="685" loading="lazy" alt="MalPDF fail-closed pikepdf binary CDR view" />
+              </figure>
             </div>
-            <div class="entry-actions">
-              <a class="btn btn-primary" href="https://drstone113-malpdfdetection.hf.space/ui" target="_blank" rel="noopener noreferrer">Live workbench</a>
-              <a class="plain-link" href="malpdf.html">Case study</a>
-              <a class="plain-link" href="https://github.com/DrStone113/MalPDFDeepDetection" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-        </article>
 
-        <article class="project-entry" data-reveal style="--stagger: 1" data-sync-stage="healthapp">
-          <div class="plate-single plate-light">
-            <img src="assets/work/healthapp-real-ui.png" width="1440" height="900" loading="lazy" alt="HealthApp Flutter Web interface" />
-          </div>
-          <div class="entry-body">
-            <h3>HealthApp</h3>
-            <p>
-              University scientific research project (2026, 5-member team). Flutter and FastAPI health assistant that keeps RMR, TDEE, and MET calculations deterministic and isolates proposed pgvector plans from Cloud Firestore daily logs.
-            </p>
-            <div class="entry-facts">
-              <span><strong>54/55</strong> RAG Hit@1</span>
-              <span><strong>140/140</strong> safety suite</span>
-              <span><strong>2,085</strong> tests passed</span>
+            <div class="xray-foot">
+              <div class="xray-beats">
+                <div class="xray-beat" data-xray-beat="0" data-move>
+                  <h3>Four-modality graph inspection</h3>
+                  <p>PDF-TransGraph v4.2 packages a 3.60 MiB branchless ONNX Graphormer running in 1.66 ms on CPU across raw bytes, tokens, object graphs, and structural metadata.</p>
+                </div>
+                <div class="xray-beat" data-xray-beat="1" data-move>
+                  <h3>Conformal calibration at low FPR</h3>
+                  <p>Achieves 99.93% F1-macro, 0.22% external false positive rate, and 93/93 active malware recall with Mondrian Conformal Prediction thresholds.</p>
+                </div>
+                <div class="xray-beat" data-xray-beat="2" data-move>
+                  <h3>Fail-closed binary sanitization</h3>
+                  <p>pikepdf Content Disarm and Reconstruction neutralizes active JavaScript and URI triggers while keeping SSIM 1.00 visual fidelity, refusing ambiguous files.</p>
+                </div>
+              </div>
+              <div class="xray-actions">
+                <a class="btn btn-stage-accent" href="https://drstone113-malpdfdetection.hf.space/ui" target="_blank" rel="noopener noreferrer">Live workbench</a>
+                <a class="stage-link" href="malpdf.html">Case study</a>
+                <a class="stage-link" href="https://github.com/DrStone113/MalPDFDeepDetection" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
             </div>
-            <div class="entry-actions">
-              <a class="btn btn-primary" href="demos/healthapp/">Live web app</a>
-              <a class="plain-link" href="healthapp.html">Case study</a>
-              <a class="plain-link" href="https://github.com/DrStone113/NCKH" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
           </div>
-        </article>
+        </div>
+      </section>
 
-        <article class="project-entry" data-reveal style="--stagger: 1" data-sync-stage="ecocycle">
-          <div class="plate-single">
-            <img src="assets/work/ecocycle-live-ui.png" width="1440" height="900" loading="lazy" alt="EcoCycle GIS fleet tracking interface" />
-          </div>
-          <div class="entry-body">
-            <h3>EcoCycle</h3>
-            <p>
-              GIS fleet monitoring and dispatch monorepo combining React, TypeScript, NestJS, TimescaleDB, Redis, Socket.IO telemetry, OpenLayers, and GraphHopper map matching across Ninh Kieu collection routes.
-            </p>
-            <div class="entry-actions">
-              <a class="btn btn-primary" href="ecocycle-live.html">Live map</a>
-              <a class="plain-link" href="ecocycle.html">Case study</a>
+      <!-- ==================== CHAPTER 3: SYSTEMS ==================== -->
+      <section class="systems-chapter" id="systems" data-chapter="light" aria-label="Verified engineering systems">
+        <div class="band band--bg">
+          <div class="chapter-inner">
+            <div class="systems-head">
+              <h2 class="chapter-heading">Systems built with deterministic proof</h2>
+              <p class="ink-statement" data-fill>
+                Every pipeline separates probabilistic inference from exact computation, backed by repeatable evaluation suites and fail-closed verification.
+              </p>
             </div>
-          </div>
-        </article>
 
-        <article class="project-entry" data-reveal style="--stagger: 1">
-          <div class="plate-single">
-            <img src="assets/work/pinggate-real-ui.png" width="1020" height="700" loading="lazy" alt="PingGate Windows WPF desktop application" />
+            <!-- HealthApp: 7:5 asymmetric split + full-width architecture diagram -->
+            <article class="system-block-health">
+              <div class="system-split system-split--health">
+                <div class="system-media">
+                  <figure class="shutter-plate plate-light">
+                    <img src="assets/work/healthapp-real-ui.png" width="1440" height="900" loading="lazy" alt="HealthApp Flutter Web interface" style="view-transition-name: plate-healthapp; view-transition-class: picture" />
+                  </figure>
+                </div>
+
+                <div class="system-copy">
+                  <h3>HealthApp</h3>
+                  <p>
+                    University scientific research project (2026, 5-member team). Flutter and FastAPI health assistant that keeps RMR, TDEE, and MET calculations deterministic and isolates AI-proposed pgvector plans from confirmed Cloud Firestore daily logs.
+                  </p>
+                  <dl class="fact-list">
+                    <div class="fact-item">
+                      <dt>Automated tests</dt>
+                      <dd><span data-roll>2,085</span> passed</dd>
+                    </div>
+                    <div class="fact-item">
+                      <dt>RAG Hit@1</dt>
+                      <dd><span data-roll>54/55</span> queries</dd>
+                    </div>
+                    <div class="fact-item">
+                      <dt>Safety suite</dt>
+                      <dd><span data-roll>140/140</span> verified</dd>
+                    </div>
+                  </dl>
+                  <div class="system-actions">
+                    <a class="btn btn-primary" href="demos/healthapp/">Live web app</a>
+                    <a class="plain-link" href="healthapp.html">Case study</a>
+                    <a class="plain-link" href="https://github.com/DrStone113/NCKH" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+
+              <figure class="system-arch-plate">
+                <img src="assets/work/healthapp-arch.png" width="3248" height="1780" loading="lazy" alt="HealthApp dual-storage architecture diagram separating pgvector plans from Cloud Firestore logs" />
+              </figure>
+            </article>
           </div>
-          <div class="entry-body">
-            <h3>PingGate</h3>
-            <p>
-              Native Windows C# / WPF network route optimizer. Detects active game UDP endpoints via ETW, validates scoped /32 OpenVPN host routes in 60-second trials, and rolls back automatically on packet loss (168/168 Release tests).
-            </p>
-            <div class="entry-actions">
-              <a class="btn btn-primary" href="pinggate.html">Case study</a>
+        </div>
+
+        <!-- EcoCycle: Full-bleed --surface band, 5:7 reversed split -->
+        <div class="band band--surface">
+          <div class="chapter-inner">
+            <article class="system-split system-split--eco">
+              <div class="system-copy">
+                <h3>EcoCycle</h3>
+                <p>
+                  GIS fleet monitoring and dispatch monorepo combining React, TypeScript, NestJS, TimescaleDB, Redis, Socket.IO telemetry, OpenLayers, and GraphHopper map matching across Ninh Kieu collection routes.
+                </p>
+                <dl class="fact-list">
+                  <div class="fact-item">
+                    <dt>Telemetry</dt>
+                    <dd>Socket.IO + TimescaleDB</dd>
+                  </div>
+                  <div class="fact-item">
+                    <dt>Routing</dt>
+                    <dd>OpenLayers + GraphHopper</dd>
+                  </div>
+                </dl>
+                <div class="system-actions">
+                  <a class="btn btn-primary" href="ecocycle-live.html">Live map</a>
+                  <a class="plain-link" href="ecocycle.html">Case study</a>
+                </div>
+              </div>
+
+              <div class="system-media">
+                <figure class="shutter-plate">
+                  <img src="assets/work/ecocycle-live-ui.png" width="1440" height="900" loading="lazy" alt="EcoCycle GIS fleet tracking interface" style="view-transition-name: plate-ecocycle; view-transition-class: picture" />
+                </figure>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- PingGate: Wide architectural block on --bg -->
+        <div class="band band--bg">
+          <div class="chapter-inner">
+            <article class="system-wide">
+              <figure class="shutter-plate system-wide__media">
+                <img src="assets/work/pinggate-real-ui.png" width="1124" height="761" loading="lazy" alt="PingGate Windows WPF desktop network route optimizer interface" style="view-transition-name: plate-pinggate; view-transition-class: picture" />
+              </figure>
+              <div class="system-wide__body">
+                <div class="system-wide__copy">
+                  <h3>PingGate</h3>
+                  <p>
+                    Native Windows C# and WPF network route optimizer. Detects active game UDP endpoints via ETW, validates scoped /32 OpenVPN host routes in 60-second trials, and rolls back automatically on packet loss or jitter regression.
+                  </p>
+                </div>
+                <div class="system-wide__side">
+                  <dl class="fact-list fact-list--compact">
+                    <div class="fact-item">
+                      <dt>Release tests</dt>
+                      <dd><span data-roll>168/168</span> passed</dd>
+                    </div>
+                    <div class="fact-item">
+                      <dt>Trial window</dt>
+                      <dd>60s /32 rollback</dd>
+                    </div>
+                  </dl>
+                  <div class="system-actions">
+                    <a class="btn btn-primary" href="pinggate.html">Case study</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 4: APPLICATIONS SCENE 2 ==================== -->
+      <section class="scene scene--deck" id="applications" data-scene="apps-deck" data-options='{"hold":2.4}' data-chapter="dark" aria-label="Full-stack web and game showcase">
+        <div class="scene-stage">
+          <div class="deck-shell">
+            <div class="deck-rail">
+              <h2 class="deck-title">Live product builds</h2>
+
+              <div class="deck-nav" role="tablist" aria-label="Select application preview">
+                <button type="button" class="deck-tab is-active" role="tab" aria-selected="true" data-deck-jump="0">Helm</button>
+                <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck-jump="1">Fashivo</button>
+                <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck-jump="2">Here to Slay</button>
+                <button type="button" class="deck-tab" role="tab" aria-selected="false" data-deck-jump="3">SnackShop</button>
+                <span class="deck-step" data-deck-step>1 of 4</span>
+              </div>
+
+              <div class="deck-stories">
+                <article class="deck-story" data-deck-story="0" data-move>
+                  <h3>Helm</h3>
+                  <p>React 19, Redux Toolkit, Node.js, and MongoDB multi-workspace project operations app with role controls and Recharts analytics.</p>
+                  <div class="deck-actions">
+                    <a class="btn btn-stage-accent" href="https://drstone113.github.io/Helm/" target="_blank" rel="noopener noreferrer">Live demo</a>
+                    <a class="stage-link" href="helm.html">Overview</a>
+                  </div>
+                </article>
+
+                <article class="deck-story" data-deck-story="1" data-move>
+                  <h3>Fashivo</h3>
+                  <p>Vue 3, Pinia, Express, and PostgreSQL fashion storefront with category filtering, cart state, and OpenAPI documentation.</p>
+                  <div class="deck-actions">
+                    <a class="btn btn-stage-accent" href="demos/fashivo/">Live demo</a>
+                    <a class="stage-link" href="fashivo.html">Overview</a>
+                  </div>
+                </article>
+
+                <article class="deck-story" data-deck-story="2" data-move>
+                  <h3>Here to Slay Online</h3>
+                  <p>React 18, Zustand, Tailwind, and Socket.IO multiplayer card table featuring turn resolution and local bot opponents.</p>
+                  <div class="deck-actions">
+                    <a class="btn btn-stage-accent" href="demos/heretoslay/">Play demo</a>
+                    <a class="stage-link" href="heretoslay.html">Overview</a>
+                  </div>
+                </article>
+
+                <article class="deck-story" data-deck-story="3" data-move>
+                  <h3>SnackShop</h3>
+                  <p>ASP.NET Web Forms, C#, and SQL Server e-commerce storefront with atomic cart-to-order transactions and admin tools.</p>
+                  <div class="deck-actions">
+                    <a class="btn btn-stage-accent" href="https://drstone113.github.io/SnackShop/demo/" target="_blank" rel="noopener noreferrer">Live demo</a>
+                    <a class="stage-link" href="snackshop.html">Overview</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="deck-viewport">
+              <figure class="deck-card" data-deck-card="0" data-move>
+                <img src="assets/work/helm-real-ui.png" width="1440" height="900" loading="lazy" alt="Helm project management dashboard" style="view-transition-name: plate-helm; view-transition-class: picture" />
+              </figure>
+              <figure class="deck-card" data-deck-card="1" data-move>
+                <img src="assets/work/fashivo-real-ui.png" width="1440" height="900" loading="lazy" alt="Fashivo fashion storefront interface" style="view-transition-name: plate-fashivo; view-transition-class: picture" />
+              </figure>
+              <figure class="deck-card" data-deck-card="2" data-move>
+                <img src="assets/work/heretoslay-real-ui.png" width="1440" height="900" loading="lazy" alt="Here to Slay Online multiplayer card table" style="view-transition-name: plate-heretoslay; view-transition-class: picture" />
+              </figure>
+              <figure class="deck-card" data-deck-card="3" data-move>
+                <img src="assets/work/snackshop-real-ui.png" width="1440" height="900" loading="lazy" alt="SnackShop ASP.NET storefront interface" style="view-transition-name: plate-snackshop; view-transition-class: picture" />
+              </figure>
             </div>
           </div>
-        </article>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 5: DIRECTORY ==================== -->
+      <section class="band band--surface" id="directory" data-chapter="light" aria-label="Complete application directory">
+        <div class="chapter-inner">
+          <div class="directory-head">
+            <h2 class="chapter-heading">Complete application directory</h2>
+            <p class="chapter-copy">All shipped web applications, storefronts, and games with direct launch and overview pages.</p>
+          </div>
+
+          <div class="build-index">
+            <ul class="build-index__list">
+              <li class="build-index__row" data-preview="assets/work/helm-real-ui.png">
+                <span class="build-index__name">Helm</span>
+                <span class="build-index__stack">React 19, Redux Toolkit, Node.js, MongoDB</span>
+                <span class="build-index__links">
+                  <a class="row-cta" href="https://drstone113.github.io/Helm/" target="_blank" rel="noopener noreferrer">Live demo</a>
+                  <a class="plain-link" href="helm.html">Overview</a>
+                </span>
+              </li>
+
+              <li class="build-index__row" data-preview="assets/work/fashivo-real-ui.png">
+                <span class="build-index__name">Fashivo</span>
+                <span class="build-index__stack">Vue 3, Pinia, Express, PostgreSQL</span>
+                <span class="build-index__links">
+                  <a class="row-cta" href="demos/fashivo/">Live demo</a>
+                  <a class="plain-link" href="fashivo.html">Overview</a>
+                </span>
+              </li>
+
+              <li class="build-index__row" data-preview="assets/work/snackshop-real-ui.png">
+                <span class="build-index__name">SnackShop</span>
+                <span class="build-index__stack">ASP.NET Web Forms, C#, SQL Server</span>
+                <span class="build-index__links">
+                  <a class="row-cta" href="https://drstone113.github.io/SnackShop/demo/" target="_blank" rel="noopener noreferrer">Live demo</a>
+                  <a class="plain-link" href="snackshop.html">Overview</a>
+                </span>
+              </li>
+
+              <li class="build-index__row build-index__row--pixel" id="pixelDirectoryRow" data-preview="assets/images/Background/Blue.png">
+                <span class="build-index__name">
+                  <span class="pixel-inline-thumb" aria-hidden="true">
+                    <canvas id="arcadePixelThumb" width="480" height="300" style="view-transition-name: plate-pixel; view-transition-class: picture"></canvas>
+                  </span>
+                  <span>Pixel Adventure</span>
+                </span>
+                <span class="build-index__stack">Flutter, Flame, SQLite, PocketBase</span>
+                <span class="build-index__links">
+                  <a class="row-cta" href="https://drstone113.github.io/PixelAdventure/" target="_blank" rel="noopener noreferrer">Play game</a>
+                  <a class="plain-link" href="pixeladventure.html">Overview</a>
+                </span>
+              </li>
+
+              <li class="build-index__row" data-preview="assets/work/heretoslay-real-ui.png">
+                <span class="build-index__name">Here to Slay Online</span>
+                <span class="build-index__stack">React 18, Zustand, Tailwind, Socket.IO</span>
+                <span class="build-index__links">
+                  <a class="row-cta" href="demos/heretoslay/">Play demo</a>
+                  <a class="plain-link" href="heretoslay.html">Overview</a>
+                </span>
+              </li>
+
+              <li class="build-index__row" data-preview="assets/planex/banner-img.svg">
+                <span class="build-index__name">
+                  <span class="planex-inline-thumb" aria-hidden="true">
+                    <img src="assets/planex/banner-img.svg" width="1200" height="750" loading="lazy" alt="Planex task manager banner" style="view-transition-name: plate-planex; view-transition-class: picture" />
+                  </span>
+                  <span>Planex</span>
+                </span>
+                <span class="build-index__stack">PHP 8, MySQL, Firebase FCM</span>
+                <span class="build-index__links">
+                  <a class="row-cta" href="planex.html">Overview</a>
+                  <a class="plain-link" href="https://github.com/DrStone113/personal-task-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </span>
+              </li>
+            </ul>
+
+            <div class="build-index__frame" aria-hidden="true">
+              <img alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER 6: CONTACT ==================== -->
+      <section class="band band--bg" id="contact" data-chapter="light" aria-label="Contact and project Q&A">
+        <div class="chapter-inner ask-grid">
+          <div class="ask-col">
+            <h2 class="chapter-heading">Contact</h2>
+            <p class="chapter-copy">
+              Open to software engineering, full-stack web, and Flutter mobile internships or junior roles (graduating April 2027, Can Tho University, GPA 3.57 / 4.0).
+            </p>
+
+            <a class="contact-display-email" href="mailto:khangstone294@gmail.com">khangstone294@gmail.com</a>
+
+            <div class="contact-rows">
+              <div><span>Email</span><button type="button" class="copy-link" id="copyEmailBtn" data-email="khangstone294@gmail.com">Copy email</button></div>
+              <div><span>Phone</span><a href="tel:0868400641">0868 400 641</a></div>
+              <div><span>GitHub</span><a href="https://github.com/DrStone113" target="_blank" rel="noopener noreferrer">github.com/DrStone113</a></div>
+              <div><span>Location</span><span>Can Tho, Vietnam</span></div>
+            </div>
+
+            <p class="ask-prompt">Have a quick question about any project above?</p>
+
+            <form class="ask-form" id="portfolioAskForm">
+              <label class="sr-only" for="portfolioAskInput">Ask a question about these projects</label>
+              <input class="ask-input" id="portfolioAskInput" type="text" placeholder="Ask about architecture, tech stack, or test coverage" required />
+              <button class="ask-submit" id="portfolioAskBtn" type="submit" aria-label="Submit question">
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </form>
+
+            <div class="ask-suggestions">
+              <button type="button" class="suggest-btn" data-ask="Summarize the architecture and key evaluation results of MalPDF DeepDetection.">MalPDF architecture</button>
+              <button type="button" class="suggest-btn" data-ask="How does HealthApp separate proposed plans from confirmed logs?">HealthApp dual storage</button>
+              <button type="button" class="suggest-btn" data-ask="Which full-stack web projects use React, Vue, and ASP.NET?">Full-stack projects</button>
+            </div>
+
+            <div class="ask-answer" id="portfolioAskAnswer" hidden>
+              <p id="portfolioAskText"></p>
+              <span class="ask-meta" id="portfolioAskMeta"></span>
+            </div>
+          </div>
+
+          <div class="campfire-col" data-ui>
+            <canvas id="contactCampfireCanvas" width="480" height="300" aria-label="Pixel Adventure evening campfire scene"></canvas>
+            <p class="campfire-note" id="campfireLabel">Virtual Guy, Pixel Adventure (Flutter &amp; Flame)</p>
+          </div>
+        </div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== WEB & MOBILE APPLICATIONS ==================== -->
-  <section class="band band--surface" id="applications">
-    <div class="wrap">
-      <div class="band-head" data-reveal>
-        <h2 class="band-heading">Web &amp; mobile applications</h2>
-        <p class="band-copy">Full-stack products, storefronts, and games built across React, Vue, ASP.NET, PHP, and Flutter.</p>
+  <!-- ==================== STICKY CURTAIN FOOTER ==================== -->
+  <footer class="site-footer curtain-footer" data-chapter="dark">
+    <div class="chapter-inner footer-inner">
+      <div class="footer-top">
+        <p class="footer-brand">Thach Nguyen Khang</p>
+        <p class="footer-note">Information Technology, Can Tho University (High-Quality Program, GPA 3.57/4.0).</p>
       </div>
-
-      <div class="arcade-grid">
-        <article class="arcade-tile" data-reveal style="--stagger: 0">
-          <img src="assets/work/helm-real-ui.png" width="1440" height="900" loading="lazy" alt="Helm Task Manager dashboard" />
-          <div class="arcade-tile__meta">
-            <h3>Helm</h3>
-            <p>React 19, Redux Toolkit, Node.js, and MongoDB multi-workspace project management SaaS with Recharts analytics.</p>
-            <div class="tile-links">
-              <a class="arcade-cta" href="https://drstone113.github.io/Helm/" target="_blank" rel="noopener noreferrer">Live demo</a>
-              <a class="plain-link" href="helm.html">Overview</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="arcade-tile" data-reveal style="--stagger: 1">
-          <img src="assets/work/fashivo-real-ui.png" width="1440" height="900" loading="lazy" alt="Fashivo fashion storefront" />
-          <div class="arcade-tile__meta">
-            <h3>Fashivo</h3>
-            <p>Vue 3, Pinia, Express, and PostgreSQL fashion e-commerce platform with category filtering and OpenAPI docs.</p>
-            <div class="tile-links">
-              <a class="arcade-cta" href="demos/fashivo/">Live demo</a>
-              <a class="plain-link" href="fashivo.html">Overview</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="arcade-tile" data-reveal style="--stagger: 2">
-          <img src="assets/work/snackshop-real-ui.png" width="1440" height="900" loading="lazy" alt="SnackShop storefront" />
-          <div class="arcade-tile__meta">
-            <h3>SnackShop</h3>
-            <p>ASP.NET Web Forms, C#, and SQL Server storefront with atomic cart-to-order transactions and admin tools.</p>
-            <div class="tile-links">
-              <a class="arcade-cta" href="https://drstone113.github.io/SnackShop/demo/" target="_blank" rel="noopener noreferrer">Live demo</a>
-              <a class="plain-link" href="snackshop.html">Overview</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="arcade-tile" data-reveal style="--stagger: 0">
-          <div class="arcade-pixel-plate" aria-hidden="true">
-            <canvas id="arcadePixelThumb" width="480" height="300"></canvas>
-          </div>
-          <div class="arcade-tile__meta">
-            <h3>Pixel Adventure</h3>
-            <p>Flutter and Flame 2D platformer featuring four playable characters, level hazards, SQLite saves, and PocketBase leaderboards.</p>
-            <div class="tile-links">
-              <a class="arcade-cta" href="https://drstone113.github.io/PixelAdventure/" target="_blank" rel="noopener noreferrer">Play game</a>
-              <a class="plain-link" href="pixeladventure.html">Overview</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="arcade-tile" data-reveal style="--stagger: 1">
-          <img src="assets/work/heretoslay-real-ui.png" width="1440" height="900" loading="lazy" alt="Here to Slay Online card game" />
-          <div class="arcade-tile__meta">
-            <h3>Here to Slay Online</h3>
-            <p>React 18, Zustand, Tailwind, and Socket.IO multiplayer card table with turn resolution and bot opponents.</p>
-            <div class="tile-links">
-              <a class="arcade-cta" href="demos/heretoslay/">Play demo</a>
-              <a class="plain-link" href="heretoslay.html">Overview</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="arcade-tile" data-reveal style="--stagger: 2">
-          <img src="assets/planex/banner-img.svg" width="1200" height="750" loading="lazy" alt="Planex task manager illustration" />
-          <div class="arcade-tile__meta">
-            <h3>Planex</h3>
-            <p>PHP 8, MySQL, and Firebase FCM task planner with calendar views and an automated free-slot finder.</p>
-            <div class="tile-links">
-              <a class="arcade-cta" href="planex.html">Overview</a>
-              <a class="plain-link" href="https://github.com/DrStone113/personal-task-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CONTACT ==================== -->
-  <section class="band" id="contact">
-    <div class="wrap ask-grid">
-      <div class="ask-col" data-reveal>
-        <h2 class="band-heading">Contact</h2>
-        <p class="band-copy">
-          Open to software engineering, full-stack web, and Flutter mobile internships or junior roles (graduating April 2027, Can Tho University, GPA 3.57 / 4.0).
-        </p>
-
-        <div class="contact-rows">
-          <div><span>Email</span><a href="mailto:khangstone294@gmail.com">khangstone294@gmail.com</a> <button type="button" class="copy-link" id="copyEmailBtn" data-email="khangstone294@gmail.com">Copy</button></div>
-          <div><span>Phone</span><a href="tel:0868400641">0868 400 641</a></div>
-          <div><span>GitHub</span><a href="https://github.com/DrStone113" target="_blank" rel="noopener noreferrer">github.com/DrStone113</a></div>
-          <div><span>Location</span><span>Can Tho, Vietnam</span></div>
-        </div>
-
-        <p class="ask-prompt">Have a quick question about any project above?</p>
-
-        <form class="ask-form" id="portfolioAskForm">
-          <label class="sr-only" for="portfolioAskInput">Ask a question about these projects</label>
-          <input class="ask-input" id="portfolioAskInput" type="text" placeholder="Ask about architecture, tech stack, or test coverage…" required />
-          <button class="ask-submit" id="portfolioAskBtn" type="submit" aria-label="Submit question">
-            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-              <path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </form>
-
-        <div class="ask-suggestions">
-          <button type="button" class="suggest-btn" data-ask="Summarize the architecture and key evaluation results of MalPDF DeepDetection.">MalPDF architecture</button>
-          <button type="button" class="suggest-btn" data-ask="How does HealthApp separate proposed plans from confirmed logs?">HealthApp dual storage</button>
-          <button type="button" class="suggest-btn" data-ask="Which full-stack web projects use React, Vue, and ASP.NET?">Full-stack projects</button>
-        </div>
-
-        <div class="ask-answer" id="portfolioAskAnswer" hidden>
-          <p id="portfolioAskText"></p>
-          <span class="ask-meta" id="portfolioAskMeta"></span>
+      <div class="footer-bottom">
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#flagship">Flagship</a>
+          <a href="#systems">Systems</a>
+          <a href="#applications">Applications</a>
+          <a href="#directory">Directory</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="footer-places">
+          <a href="mailto:khangstone294@gmail.com">khangstone294@gmail.com</a>
+          <a href="https://github.com/DrStone113" target="_blank" rel="noopener noreferrer">github.com/DrStone113</a>
+          <span>Can Tho, Vietnam</span>
         </div>
       </div>
-
-      <div class="campfire-col" data-reveal style="--stagger: 1">
-        <canvas id="contactCampfireCanvas" width="480" height="300" aria-label="Pixel Adventure evening campfire scene"></canvas>
-        <p class="campfire-note" id="campfireLabel">Pixel Adventure — Flutter &amp; Flame</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p class="footer-brand">Thach Nguyen Khang</p>
-      <p class="footer-meta">Can Tho, Vietnam</p>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="scenes/stage.js?v=7"></script>
+  <script src="scenes/apple-scenes.js?v=7"></script>
   <script src="llm-client.js?v=2"></script>
   <script src="character-controller.js?v=4"></script>
-  <script src="portfolio-guide.js?v=6"></script>
-  <script src="portfolio.js?v=6"></script>
+  <script src="portfolio-guide.js?v=7"></script>
+  <script src="portfolio.js?v=7"></script>
 </body>
 </html>
