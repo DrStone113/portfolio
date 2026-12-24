@@ -1,103 +1,253 @@
-import { useEffect, useState } from 'react';
+import { type CSSProperties, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+
+export interface LiquidLensBackdropProps {
+  radius?: number;
+  bezelPx?: number;
+  scale?: number;
+  preBlur?: number;
+  className?: string;
+}
+
+const meniscusCache = new Map<string, string>();
 
 /**
- * Generates a neutral-center rounded-pill normal map PNG for subtle SVG edge refraction
- * inside `.liquid-glass-refract::before` (keeping text razor sharp in the interior).
+ * Generates a pixel-exact convex meniscus displacement normal map (n1 = 1.0, n2 = 1.52)
+ * using a signed-distance rounded-rect bezel profile z(d) = sqrt(1 - (1 - d)^2).
+ * Displacement points strictly inward (rx = -nx * shift, ry = -ny * shift), with a
+ * smooth 1.8px outer edge guard tapering to 0 shift at the perimeter seam.
  */
-export function LiquidGlassFilters() {
-  const [mapUrl, setMapUrl] = useState<string>('');
+function buildMeniscusMap(width: number, height: number, radius: number, bezelPx: number): string {
+  const r = Math.max(0, Math.min(radius, Math.floor(Math.min(width, height) * 0.5)));
+  const b = Math.max(1, Math.min(bezelPx, Math.floor(Math.min(width, height) * 0.45)));
+  const key = `${width}x${height}:r${r}:b${b}`;
+  const cached = meniscusCache.get(key);
+  if (cached) return cached;
 
-  useEffect(() => {
-    const w = 256;
-    const h = 64;
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return '';
 
-    const img = ctx.createImageData(w, h);
-    const data = img.data;
-    const rx = w * 0.5;
-    const ry = h * 0.5;
-    const bevelX = 24;
-    const bevelY = 12;
+  const img = ctx.createImageData(width, height);
+  const data = img.data;
+  const halfW = width * 0.5;
+  const halfH = height * 0.5;
+  const innerW = Math.max(0, halfW - r);
+  const innerH = Math.max(0, halfH - r);
+  const eta = 1.0 / 1.52;
 
-    for (let y = 0; y < h; y += 1) {
-      for (let x = 0; x < w; x += 1) {
-        const dx = x - rx;
-        const dy = y - ry;
+  for (let y = 0; y < height; y += 1) {
+    const py = y + 0.5 - halfH;
+    const qy = Math.abs(py) - innerH;
+    for (let x = 0; x < width; x += 1) {
+      const px = x + 0.5 - halfW;
+      const qx = Math.abs(px) - innerW;
 
-        // Pill signed-distance approximation: straight middle with rounded ends
-        const halfStraight = Math.max(0, rx - ry);
-        const clampedX = Math.max(-halfStraight, Math.min(halfStraight, dx));
-        const ex = dx - clampedX;
-        const distFromCenter = Math.hypot(ex, dy);
-        const distFromEdge = ry - distFromCenter;
+      const ox = Math.max(qx, 0);
+      const oy = Math.max(qy, 0);
+      const outside = Math.hypot(ox, oy);
+      const inside = Math.min(Math.max(qx, qy), 0);
+      const sd = outside + inside - r; // negative inside shape
+      const distFromEdge = Math.max(0, -sd);
 
+      let rx = 0;
+      let ry = 0;
+
+      if (distFromEdge > 0 && distFromEdge < b) {
         let nx = 0;
         let ny = 0;
-
-        if (Math.abs(dx) <= halfStraight) {
-          // Top / bottom curved glass lip
-          if (y < bevelY) {
-            const t = 1 - y / bevelY;
-            ny = -(t * t);
-          } else if (y > h - 1 - bevelY) {
-            const t = 1 - (h - 1 - y) / bevelY;
-            ny = t * t;
-          }
-        } else if (distFromEdge < bevelX && distFromCenter > 0.001) {
-          // Rounded end caps
-          const t = Math.max(0, Math.min(1, 1 - distFromEdge / bevelX));
-          const mag = t * t;
-          nx = (ex / distFromCenter) * mag;
-          ny = (dy / distFromCenter) * mag;
+        if (outside > 0.001) {
+          nx = (ox / outside) * Math.sign(px);
+          ny = (oy / outside) * Math.sign(py);
+        } else if (qx > qy) {
+          nx = Math.sign(px);
+        } else {
+          ny = Math.sign(py);
         }
 
-        const idx = (y * w + x) * 4;
-        data[idx] = Math.round(128 + nx * 96);
-        data[idx + 1] = Math.round(128 + ny * 96);
-        data[idx + 2] = 255;
-        data[idx + 3] = 255;
-      }
-    }
+        const d = Math.min(1, distFromEdge / b);
+        const u = 1 - d;
+        const z = Math.sqrt(Math.max(0.0001, 1 - u * u));
+        const rawSlope = u / z;
+        const smoothFalloff = u * u * u * (u * (u * 6 - 15) + 10);
+        const slope = Math.min(1.5, rawSlope * 0.42 + smoothFalloff * 0.58);
 
-    ctx.putImageData(img, 0, 0);
-    setMapUrl(canvas.toDataURL('image/png'));
+        const sinTheta = slope / Math.sqrt(1 + slope * slope);
+        const refracted = Math.asin(Math.min(0.99, eta * sinTheta));
+        const edgeGuard = Math.min(1, distFromEdge / 1.8);
+        const shift = Math.min(0.92, Math.sin(Math.atan(slope) - refracted) * 2.15) * edgeGuard;
+
+        rx = -nx * shift;
+        ry = -ny * shift;
+      }
+
+      const idx = (y * width + x) * 4;
+      data[idx] = Math.max(0, Math.min(255, Math.round(128 + rx * 127)));
+      data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + ry * 127)));
+      data[idx + 2] = 128;
+      data[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  const url = canvas.toDataURL('image/png');
+  meniscusCache.set(key, url);
+  return url;
+}
+
+/**
+ * Pixel-exact ResizeObserver-backed optical meniscus backdrop.
+ * Renders a non-zero offscreen <svg> with filterUnits="userSpaceOnUse" and
+ * primitiveUnits="userSpaceOnUse" matching the exact measured host box so Chromium
+ * never collapses <feImage> to 0x0.
+ */
+export function LiquidLensBackdrop({
+  radius = 27,
+  bezelPx = 15,
+  scale = 22,
+  preBlur = 1.6,
+  className = ''
+}: LiquidLensBackdropProps) {
+  const hostRef = useRef<HTMLSpanElement>(null);
+  const rawId = useId();
+  const filterId = useMemo(() => `liquid-lens-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`, [rawId]);
+  const [dims, setDims] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+  const [mapUrl, setMapUrl] = useState<string>('');
+  const [supportsUrlBackdrop, setSupportsUrlBackdrop] = useState<boolean>(false);
+
+  useEffect(() => {
+    try {
+      setSupportsUrlBackdrop(
+        typeof CSS !== 'undefined' &&
+          typeof CSS.supports === 'function' &&
+          CSS.supports('backdrop-filter', 'url(#liquid-lens-test)')
+      );
+    } catch {
+      setSupportsUrlBackdrop(false);
+    }
   }, []);
 
-  if (!mapUrl) return null;
+  useEffect(() => {
+    const el = hostRef.current;
+    if (!el) return;
+
+    let raf = 0;
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+      if (w > 0 && h > 0) {
+        setDims((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+      }
+    };
+
+    measure();
+    const ro = new ResizeObserver(() => {
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = window.requestAnimationFrame(measure);
+    });
+    ro.observe(el);
+
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (dims.w < 24 || dims.h < 24) {
+      setMapUrl('');
+      return;
+    }
+    const clampedRadius = Math.min(radius, Math.floor(Math.min(dims.w, dims.h) * 0.5));
+    const clampedBezel = Math.min(bezelPx, Math.floor(Math.min(dims.w, dims.h) * 0.45));
+    setMapUrl(buildMeniscusMap(dims.w, dims.h, clampedRadius, clampedBezel));
+  }, [dims.w, dims.h, radius, bezelPx]);
+
+  const lensActive = supportsUrlBackdrop && dims.w >= 24 && dims.h >= 24 && Boolean(mapUrl);
+
+  const lensStyle: CSSProperties = {
+    background: 'var(--lg-fill)',
+    backdropFilter: lensActive
+      ? `url(#${filterId}) saturate(190%) contrast(1.03) brightness(1.04)`
+      : 'blur(14px) saturate(185%) brightness(1.04)',
+    WebkitBackdropFilter: 'blur(14px) saturate(185%) brightness(1.04)'
+  };
 
   return (
-    <svg aria-hidden="true" className="pointer-events-none fixed h-0 w-0 overflow-hidden">
-      <defs>
-        <filter
-          id="liquid-pill-refraction"
-          x="-4%"
-          y="-10%"
-          width="108%"
-          height="120%"
-          colorInterpolationFilters="sRGB"
-        >
-          <feImage
-            href={mapUrl}
-            x="0"
-            y="0"
-            width="100%"
-            height="100%"
-            preserveAspectRatio="none"
-            result="refractMap"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="refractMap"
-            scale="12"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-      </defs>
-    </svg>
+    <>
+      <span
+        ref={hostRef}
+        aria-hidden="true"
+        className={`liquid-lens-backdrop pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] ${className}`}
+        style={lensStyle}
+      />
+      {lensActive &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <svg
+            aria-hidden="true"
+            width={dims.w}
+            height={dims.h}
+            viewBox={`0 0 ${dims.w} ${dims.h}`}
+            style={{
+              position: 'fixed',
+              top: -9999,
+              left: -9999,
+              width: `${dims.w}px`,
+              height: `${dims.h}px`,
+              pointerEvents: 'none',
+              opacity: 0
+            }}
+          >
+            <defs>
+              <filter
+                id={filterId}
+                filterUnits="userSpaceOnUse"
+                primitiveUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width={dims.w}
+                height={dims.h}
+                colorInterpolationFilters="sRGB"
+              >
+                <feGaussianBlur
+                  in="SourceGraphic"
+                  stdDeviation={preBlur}
+                  edgeMode="duplicate"
+                  result="preblur"
+                />
+                <feImage
+                  href={mapUrl}
+                  x="0"
+                  y="0"
+                  width={dims.w}
+                  height={dims.h}
+                  preserveAspectRatio="none"
+                  result="lensMap"
+                />
+                <feDisplacementMap
+                  in="preblur"
+                  in2="lensMap"
+                  scale={scale}
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+          </svg>,
+          document.body
+        )}
+    </>
   );
+}
+
+/**
+ * Lightweight no-op export kept for App.tsx compatibility now that each optical
+ * host renders its own pixel-exact <LiquidLensBackdrop /> instance.
+ */
+export function LiquidGlassFilters() {
+  return null;
 }

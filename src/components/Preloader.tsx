@@ -67,10 +67,10 @@ export function Preloader({ onComplete }: PreloaderProps) {
 
       <div className="flex flex-col items-start gap-5 border-t border-[var(--hairline)] pt-7 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium text-[var(--secondary)]">Preparing workspace</span>
+          <span className="text-sm font-medium text-[var(--secondary)]">Loading portfolio</span>
           <div className="h-1.5 w-56 overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#0A84FF] to-[#64D2FF] transition-all duration-100"
+              className="h-full rounded-full bg-gradient-to-r from-[#0A84FF] to-[#5AC8FA] transition-all duration-100"
               style={{ width: `${count}%` }}
             />
           </div>

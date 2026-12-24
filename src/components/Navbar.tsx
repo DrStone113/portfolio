@@ -1,20 +1,77 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { useLocalClock, useMotion } from '../lib/motion';
+import { LiquidLensBackdrop } from './LiquidGlassFilters';
 
 const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'Work', href: '#work' },
-  { label: 'Stack', href: '#stack' },
-  { label: 'Timeline', href: '#timeline' },
-  { label: 'Contact', href: '#contact' }
+  { id: 'work', label: 'Work', href: '#work' },
+  { id: 'stack', label: 'Lab & Stack', href: '#stack' },
+  { id: 'timeline', label: 'Education', href: '#timeline' },
+  { id: 'contact', label: 'Contact', href: '#contact' }
 ];
 
 export function Navbar() {
   const { theme, toggleTheme, paused, togglePaused, scrollTo } = useMotion();
   const clock = useLocalClock(portfolio.profile.timezone);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>('');
+  const navRef = useRef<HTMLElement>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [capsule, setCapsule] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0
+  });
+
+  // Track active section cleanly via scroll position
+  useEffect(() => {
+    const updateActive = () => {
+      const probeY = window.scrollY + window.innerHeight * 0.34;
+      let current = '';
+      for (const item of NAV_ITEMS) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const top = rect.top + window.scrollY;
+        const bottom = top + rect.height;
+        if (probeY >= top && probeY <= bottom) {
+          current = item.id;
+          break;
+        }
+      }
+      if (window.scrollY < 260) current = '';
+      // Ensure Contact highlights near bottom
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll > 0 && window.scrollY >= maxScroll - 120) current = 'contact';
+      setActiveId(current);
+    };
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    updateActive();
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
+  }, []);
+
+  // Measure sliding translucent active capsule inside desktop nav
+  useEffect(() => {
+    const navEl = navRef.current;
+    const activeEl = activeId ? linkRefs.current[activeId] : null;
+    if (!navEl || !activeEl) {
+      setCapsule((prev) => (prev.opacity === 0 ? prev : { ...prev, opacity: 0 }));
+      return;
+    }
+    const navRect = navEl.getBoundingClientRect();
+    const linkRect = activeEl.getBoundingClientRect();
+    setCapsule({
+      left: linkRect.left - navRect.left,
+      width: linkRect.width,
+      opacity: 1
+    });
+  }, [activeId]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -22,9 +79,10 @@ export function Navbar() {
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
-  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string, id?: string) => {
     e.preventDefault();
     setMenuOpen(false);
+    if (id) setActiveId(id);
     scrollTo(href, { offset: -84 });
   };
 
@@ -35,15 +93,18 @@ export function Navbar() {
       <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:px-5">
         <div
           onPointerMove={handlePointerMove}
-          className="liquid-glass liquid-glass-refract liquid-sheen pointer-events-auto flex h-[54px] w-[min(100%,1120px)] items-center justify-between gap-2 rounded-full px-3 sm:px-4 md:px-5"
+          className="liquid-glass liquid-glass-nav has-liquid-lens pointer-events-auto flex h-[54px] w-[min(100%,960px)] items-center justify-between gap-2 rounded-full px-3 sm:px-4"
         >
+          <LiquidLensBackdrop radius={27} bezelPx={16} scale={24} preBlur={1.6} />
+          <span className="liquid-sheen-layer" aria-hidden="true" />
+
           {/* Brand Pill */}
           <a
             href="#hero"
-            onClick={(e) => handleLink(e, '#hero')}
-            className="group inline-flex shrink-0 items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-2.5 transition-colors hover:bg-white/[0.08]"
+            onClick={(e) => handleLink(e, '#hero', '')}
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1 pr-2.5 transition-colors hover:bg-white/[0.10]"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#64D2FF] to-[#0A84FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.55),0_4px_12px_rgba(10,132,255,0.45)]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#5AC8FA] to-[#0A84FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_4px_12px_rgba(10,132,255,0.45)]">
               <span className="h-2 w-2 rounded-full bg-white" />
             </span>
             <span className="font-display text-sm font-semibold tracking-[-0.02em] text-[var(--ink)]">
@@ -51,23 +112,42 @@ export function Navbar() {
             </span>
           </a>
 
-          {/* Primary Links (Title Case) */}
-          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleLink(e, item.href)}
-                className="rounded-full px-3.5 py-1.5 text-[13.5px] font-medium text-[var(--secondary)] transition-all duration-200 hover:bg-white/[0.12] hover:text-[var(--ink)]"
-              >
-                {item.label}
-              </a>
-            ))}
+          {/* Primary Links with Sliding Liquid Glass Active Capsule */}
+          <nav ref={navRef} aria-label="Primary" className="relative hidden items-center gap-1 lg:flex">
+            <span
+              aria-hidden="true"
+              className="nav-active-capsule pointer-events-none absolute top-0 bottom-0 left-0 rounded-full"
+              style={{
+                width: `${capsule.width}px`,
+                transform: `translate3d(${capsule.left}px, 0, 0)`,
+                opacity: capsule.opacity
+              }}
+            />
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.href}
+                  ref={(el) => {
+                    linkRefs.current[item.id] = el;
+                  }}
+                  href={item.href}
+                  onClick={(e) => handleLink(e, item.href, item.id)}
+                  className={`relative z-10 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'text-[var(--ink)]'
+                      : 'text-[var(--secondary)] hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Controls */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium tabular-nums text-[var(--secondary)] xl:inline-flex">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+            <span className="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium tabular-nums text-[var(--secondary)] md:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" />
               <span>
                 {portfolio.profile.cityShort} &middot; {shortClock}
@@ -110,14 +190,18 @@ export function Navbar() {
       {/* Rounded Frosted Mobile Dropdown */}
       {menuOpen && (
         <div className="fixed inset-x-3 top-[74px] z-50 sm:inset-x-5 lg:hidden">
-          <div className="liquid-glass rounded-[28px] p-3">
+          <div className="liquid-glass liquid-glass-panel rounded-[28px] p-3">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={(e) => handleLink(e, item.href)}
-                  className="rounded-full px-4 py-3 text-[15px] font-medium text-[var(--ink)] transition-colors hover:bg-white/[0.12]"
+                  onClick={(e) => handleLink(e, item.href, item.id)}
+                  className={`rounded-full px-4 py-3 text-[15px] font-medium transition-colors ${
+                    activeId === item.id
+                      ? 'bg-white/[0.16] text-[var(--ink)]'
+                      : 'text-[var(--ink)] hover:bg-white/[0.10]'
+                  }`}
                 >
                   {item.label}
                 </a>

@@ -59,7 +59,7 @@ export interface TimelineItem {
   period: string;
   title: string;
   organization: string;
-  type: 'Education' | 'Research' | 'Thesis' | 'Systems' | 'Full-Stack';
+  type: 'Education' | 'Research' | 'Thesis';
   description: string;
   highlights: string[];
 }
@@ -94,6 +94,7 @@ export interface PortfolioData {
   manifesto: string;
   capabilities: Capability[];
   featuredProjects: Project[];
+  pixelAdventureProject: Project;
   archiveProjects: Project[];
   allProjects: Project[];
   stackGroups: BentoGroup[];
@@ -105,24 +106,24 @@ const featuredProjects: Project[] = [
     id: 'malpdf',
     index: '01',
     title: 'MalPDF DeepDetection',
-    subtitle: 'PDF-TransGraph v4.2 — Graduation Thesis',
+    subtitle: 'PDF-TransGraph v4.2, Graduation Thesis',
     windowLabel: 'MalPDF Workbench',
     backdropTone: 'ocean',
     role: 'Lead ML Security Engineer & Author',
     year: '2026',
     category: 'ML Security',
     summary:
-      'Four-modality Graphormer PDF malware detector (3.60 MiB branchless ONNX, 1.662 ms CPU forward) paired with Mondrian Conformal calibration and fail-closed pikepdf binary CDR.',
+      'Four-modality Graphormer PDF malware detector (3.60 MiB branchless ONNX, 1.662 ms CPU forward) with Mondrian Conformal calibration and fail-closed pikepdf binary CDR.',
     problem:
-      'Static PDF scanners frequently fail against obfuscated action chains, polyglot containers, and active JavaScript triggers, while deep neural classifiers often suffer high false positive rates on legitimate publisher documents and lack safe document reconstruction.',
+      'Static PDF scanners miss obfuscated action chains, polyglot containers, and active JavaScript triggers. Deep classifiers often raise too many false alarms on clean publisher documents and do not reconstruct a safe file.',
     architecture:
-      'PDF-TransGraph v4.2 fuses four structural modalities (raw byte statistics, lexical tokens, object-reference graphs, and structural metadata) inside a compact Graphormer exported as a 3.60 MiB branchless ONNX graph. A Mondrian Conformal Prediction head calibrates class-conditional thresholds at alpha = 0.01 before passing suspicious files through fail-closed pikepdf Content Disarm and Reconstruction (CDR) that strips active triggers while refusing ambiguous binaries.',
+      'PDF-TransGraph v4.2 combines raw byte statistics, lexical tokens, object-reference graphs, and structural metadata inside a compact Graphormer exported as a 3.60 MiB branchless ONNX graph. A Mondrian Conformal Prediction head sets class-conditional thresholds at alpha = 0.01 before passing suspicious files to fail-closed pikepdf Content Disarm and Reconstruction (CDR) that removes active triggers and rejects ambiguous binaries.',
     highlights: [
       '3.60 MiB branchless ONNX export executing CPU forward inference in 1.662 ms per file.',
       '99.93% F1-macro evaluated across 41,724 PDF documents.',
-      '0.22% external false positive rate verified on 3,127 legitimate publisher PDFs.',
+      '0.22% external false positive rate measured on 3,127 legitimate publisher PDFs.',
       '93/93 active-trigger recall on wild malware samples with SSIM 1.00 visual fidelity after pikepdf CDR.',
-      'Deployed live on Hugging Face Spaces with FastAPI workbench UI and explainable structural verdict.'
+      'Hosted live on Hugging Face Spaces with a FastAPI scan and CDR workbench UI.'
     ],
     metrics: [
       { label: 'F1-Macro (41,724 PDFs)', value: '99.93%' },
@@ -152,7 +153,7 @@ const featuredProjects: Project[] = [
         src: './assets/work/malpdf-cdr-ui.png',
         alt: 'MalPDF fail-closed pikepdf binary CDR sanitization view',
         windowLabel: 'Binary CDR Inspector',
-        caption: 'Fail-closed pikepdf binary CDR stripping active triggers at SSIM 1.00'
+        caption: 'Fail-closed pikepdf binary CDR removing active triggers at SSIM 1.00'
       }
     ],
     liveUrl: 'https://drstone113-malpdfdetection.hf.space/ui',
@@ -171,16 +172,16 @@ const featuredProjects: Project[] = [
     year: '2026',
     category: 'Research',
     summary:
-      'Flutter and FastAPI health assistant keeping RMR, TDEE, and MET math deterministic while isolating AI-proposed pgvector plans from confirmed Cloud Firestore daily logs.',
+      'Flutter and FastAPI health assistant that computes RMR, TDEE, and MET in deterministic backend code and keeps AI-proposed pgvector plans separate from Cloud Firestore daily logs.',
     problem:
-      'Consumer LLM fitness apps frequently hallucinate calorie targets, overwrite user records silently, or leak unconfirmed coaching drafts into historical health tracking logs.',
+      'LLM fitness apps often invent calorie numbers, overwrite confirmed user records silently, or mix unreviewed draft plans into historical health logs.',
     architecture:
-      'All physiological computations (RMR, TDEE, and MET expenditure) run in deterministic backend functions rather than inside LLM prompts. A hybrid RAG pipeline using PostgreSQL/pgvector and BAAI/bge-m3 retrieves Vietnamese nutrition and exercise records. Draft Plan V2 schedules remain strictly isolated in pgvector until explicitly confirmed into Cloud Firestore daily logs.',
+      'Physiological formulas (RMR, TDEE, and MET expenditure) run inside deterministic backend functions rather than inside LLM prompts. A hybrid RAG pipeline using PostgreSQL/pgvector and BAAI/bge-m3 retrieves Vietnamese nutrition and exercise records. Pending Plan V2 schedules stay isolated in pgvector until users explicitly approve them into Cloud Firestore daily logs.',
     highlights: [
-      'Deterministic RMR, TDEE, and MET computation completely decoupled from probabilistic LLM output.',
-      'Hybrid RAG powered by BAAI/bge-m3 on PostgreSQL/pgvector reaching 54/55 Hit@1 and 0.9909 MRR@10.',
-      'Dual-storage isolation separates pending AI Plan V2 drafts from confirmed Cloud Firestore logs.',
-      'Verified with 140/140 safety-suite assertions and 2,085 automated tests passing.'
+      'RMR, TDEE, and MET calculations run strictly outside LLM prompts.',
+      'Hybrid RAG with BAAI/bge-m3 on PostgreSQL/pgvector reaches 54/55 Hit@1 and 0.9909 MRR@10.',
+      'Dual-storage design keeps pending Plan V2 drafts separate from confirmed Cloud Firestore logs.',
+      'Passed 140/140 safety-suite assertions and 2,085 automated tests.'
     ],
     metrics: [
       { label: 'Automated Tests', value: '2,085' },
@@ -221,15 +222,15 @@ const featuredProjects: Project[] = [
     year: '2026',
     category: 'GIS & Realtime',
     summary:
-      'Real-time urban waste-collection fleet dispatch combining React, TypeScript, NestJS, TimescaleDB, Redis, Socket.IO telemetry, OpenLayers, and GraphHopper map matching.',
+      'Urban waste-collection fleet monitor combining React, TypeScript, NestJS, TimescaleDB, Redis, Socket.IO telemetry, OpenLayers, and GraphHopper map matching.',
     problem:
-      'Municipal collection fleets operate on noisy GPS streams across dense urban streets, making manual dispatch, route deviation checks, and replay auditing slow and error-prone.',
+      'Collection fleets send noisy GPS readings across dense urban streets, making manual dispatch, route deviation checks, and replay audits slow.',
     architecture:
-      'A TypeScript monorepo pairs a React + OpenLayers map workbench with a NestJS API ingesting high-frequency GPS pings through Redis pub/sub and TimescaleDB hypertables. Socket.IO broadcasts live fleet state to operators while GraphHopper snaps noisy coordinates onto Ninh Kieu road geometry.',
+      'A TypeScript monorepo pairs a React and OpenLayers map client with a NestJS API that ingests GPS pings through Redis pub/sub and TimescaleDB hypertables. Socket.IO broadcasts live fleet state to operators while GraphHopper snaps coordinates onto Ninh Kieu road geometry.',
     highlights: [
-      'Real-time Socket.IO telemetry backed by Redis caching and TimescaleDB time-series storage.',
-      'OpenLayers GIS map view paired with GraphHopper road map matching for Ninh Kieu routes.',
-      'Interactive static simulation demo featuring live vehicle replay, CSV exports, and depot placement.'
+      'Real-time Socket.IO telemetry backed by Redis caching and TimescaleDB hypertables.',
+      'OpenLayers GIS view paired with GraphHopper map matching for Ninh Kieu routes.',
+      'Interactive static simulation demo with vehicle replay, CSV exports, and depot placement.'
     ],
     metrics: [
       { label: 'Data Store', value: 'TimescaleDB' },
@@ -262,16 +263,16 @@ const featuredProjects: Project[] = [
     year: '2026',
     category: 'Systems',
     summary:
-      'Native Windows network route optimizer detecting active game UDP endpoints via ETW, testing scoped /32 OpenVPN host routes in 60-second trials, and rolling back on loss.',
+      'Native Windows route optimizer that detects active game UDP endpoints via ETW, tests scoped /32 OpenVPN host routes in 60-second trials, and rolls back on loss.',
     problem:
-      'Gaming VPN clients frequently route all system traffic through broad gateways and keep degraded tunnels active even when latency or packet loss worsens mid-session.',
+      'Standard gaming VPN clients push all OS traffic through broad gateways and leave degraded tunnels active when latency or packet loss rises.',
     architecture:
-      'PingGate monitors process-scoped UDP traffic using Windows Event Tracing (ETW) to identify live game server IPs without packet-sniffing drivers. It installs scoped /32 host routes through OpenVPN for a bounded 60-second trial and continuously scores RTT, jitter, and packet loss, rolling back automatically on regression.',
+      'PingGate reads process-scoped UDP events from Windows Event Tracing (ETW) to locate live game server IPs without packet-sniffing drivers. It applies scoped /32 OpenVPN host routes for a 60-second trial and measures RTT, jitter, and packet loss, restoring the default route automatically on regression.',
     highlights: [
-      'Zero-bloat C# / WPF native desktop application targeting Windows ETW network events.',
-      'Scoped /32 OpenVPN host routes keep non-game traffic untouched on the default gateway.',
-      'Automatic 60-second trial evaluation with deterministic rollback on loss or jitter spike.',
-      'Verified by 168/168 passing Release test cases.'
+      'Native C# and WPF desktop application consuming Windows ETW network events.',
+      'Scoped /32 OpenVPN host routes leave unrelated OS traffic on the default gateway.',
+      '60-second trial checks with automatic rollback on packet loss or jitter spikes.',
+      'Passed 168/168 Release tests.'
     ],
     metrics: [
       { label: 'Release Tests', value: '168/168' },
@@ -290,73 +291,74 @@ const featuredProjects: Project[] = [
       }
     ],
     embeddable: false
-  },
-  {
-    id: 'pixeladventure',
-    index: '05',
-    title: 'Pixel Adventure',
-    subtitle: 'Flutter 3.9 & Flame 1.33 Platformer',
-    windowLabel: 'Pixel Adventure',
-    backdropTone: 'indigo',
-    role: 'Game & Mobile Developer',
-    year: '2025',
-    category: 'Game',
-    summary:
-      'Cross-platform 2D platformer built with Flutter and Flame featuring four playable heroes, hazard physics, offline SQLite saves, and PocketBase leaderboards.',
-    problem:
-      'Delivering crisp 60fps pixel-art physics, deterministic collision handling, and persistent progress across both web browsers and mobile devices in a single Dart codebase.',
-    architecture:
-      'Built on Flame 1.33 game loop and Tiled level layouts with custom sprite-sheet animation states (Idle, Run, Jump, Fall), enemy patrols, and trap collision components. Local progression persists offline in SQLite while competitive time/score runs sync to PocketBase.',
-    highlights: [
-      'Four playable heroes (Virtual Guy, Pink Man, Ninja Frog, Mask Dude) with crisp sprite-sheet states.',
-      'Custom collision physics, moving hazards, fruit collectibles, and responsive touch/keyboard input.',
-      'Offline-first SQLite saves paired with PocketBase global leaderboards.'
-    ],
-    metrics: [
-      { label: 'Engine', value: 'Flame 1.33' },
-      { label: 'Playable Heroes', value: '4' },
-      { label: 'Persistence', value: 'SQLite + PB' }
-    ],
-    tags: ['Flutter 3.9', 'Flame 1.33', 'Dart', 'SQLite', 'PocketBase'],
-    image: './assets/images/Main Characters/Virtual Guy/Idle (32x32).png',
-    imageAlt: 'Pixel Adventure Virtual Guy idle sprite sheet',
-    isPixelArt: true,
-    gallery: [
-      {
-        src: './assets/images/Main Characters/Virtual Guy/Idle (32x32).png',
-        alt: 'Virtual Guy sprite sheet',
-        windowLabel: 'Virtual Guy',
-        caption: 'Virtual Guy idle sheet (32x32 pixel frames)',
-        isPixelArt: true
-      },
-      {
-        src: './assets/images/Main Characters/Pink Man/Idle (32x32).png',
-        alt: 'Pink Man sprite sheet',
-        windowLabel: 'Pink Man',
-        caption: 'Pink Man idle sheet (32x32 pixel frames)',
-        isPixelArt: true
-      },
-      {
-        src: './assets/images/Main Characters/Ninja Frog/Idle (32x32).png',
-        alt: 'Ninja Frog sprite sheet',
-        windowLabel: 'Ninja Frog',
-        caption: 'Ninja Frog idle sheet (32x32 pixel frames)',
-        isPixelArt: true
-      },
-      {
-        src: './assets/images/Main Characters/Mask Dude/Idle (32x32).png',
-        alt: 'Mask Dude sprite sheet',
-        windowLabel: 'Mask Dude',
-        caption: 'Mask Dude idle sheet (32x32 pixel frames)',
-        isPixelArt: true
-      }
-    ],
-    liveUrl: 'https://drstone113.github.io/PixelAdventure/',
-    liveLabel: 'Play Full Game',
-    githubUrl: 'https://github.com/DrStone113/PixelAdventure',
-    embeddable: false
   }
 ];
+
+export const pixelAdventureProject: Project = {
+  id: 'pixeladventure',
+  index: '05',
+  title: 'Pixel Adventure',
+  subtitle: 'Flutter 3.9 & Flame 1.33 Platformer',
+  windowLabel: 'Pixel Adventure',
+  backdropTone: 'indigo',
+  role: 'Game & Mobile Developer',
+  year: '2025',
+  category: 'Game',
+  summary:
+    'Cross-platform 2D platformer built with Flutter and Flame with four playable heroes, hazard physics, offline SQLite saves, and PocketBase leaderboards.',
+  problem:
+    'Shipping smooth 60fps pixel-art physics, collision handling, and saved progress across web browsers and mobile devices from one Dart codebase.',
+  architecture:
+    'Runs on the Flame 1.33 game loop and Tiled level layouts with sprite-sheet animation states (Idle, Run, Jump, Fall), enemy patrols, and trap collision components. Progress saves locally in SQLite and syncs competitive scores to PocketBase.',
+  highlights: [
+    'Four playable heroes (Virtual Guy, Pink Man, Ninja Frog, Mask Dude) with 32x32 sprite sheets.',
+    'Custom collision physics, moving hazards, fruit collectibles, and touch or keyboard controls.',
+    'Offline-first SQLite saves paired with PocketBase global leaderboards.'
+  ],
+  metrics: [
+    { label: 'Engine', value: 'Flame 1.33' },
+    { label: 'Playable Heroes', value: '4' },
+    { label: 'Persistence', value: 'SQLite + PB' }
+  ],
+  tags: ['Flutter 3.9', 'Flame 1.33', 'Dart', 'SQLite', 'PocketBase'],
+  image: './assets/images/Main Characters/Virtual Guy/Idle (32x32).png',
+  imageAlt: 'Pixel Adventure Virtual Guy idle sprite sheet',
+  isPixelArt: true,
+  gallery: [
+    {
+      src: './assets/images/Main Characters/Virtual Guy/Idle (32x32).png',
+      alt: 'Virtual Guy sprite sheet',
+      windowLabel: 'Virtual Guy',
+      caption: 'Virtual Guy idle sheet (32x32 pixel frames)',
+      isPixelArt: true
+    },
+    {
+      src: './assets/images/Main Characters/Pink Man/Idle (32x32).png',
+      alt: 'Pink Man sprite sheet',
+      windowLabel: 'Pink Man',
+      caption: 'Pink Man idle sheet (32x32 pixel frames)',
+      isPixelArt: true
+    },
+    {
+      src: './assets/images/Main Characters/Ninja Frog/Idle (32x32).png',
+      alt: 'Ninja Frog sprite sheet',
+      windowLabel: 'Ninja Frog',
+      caption: 'Ninja Frog idle sheet (32x32 pixel frames)',
+      isPixelArt: true
+    },
+    {
+      src: './assets/images/Main Characters/Mask Dude/Idle (32x32).png',
+      alt: 'Mask Dude sprite sheet',
+      windowLabel: 'Mask Dude',
+      caption: 'Mask Dude idle sheet (32x32 pixel frames)',
+      isPixelArt: true
+    }
+  ],
+  liveUrl: 'https://drstone113.github.io/PixelAdventure/',
+  liveLabel: 'Play Full Game',
+  githubUrl: 'https://github.com/DrStone113/PixelAdventure',
+  embeddable: false
+};
 
 const archiveProjects: Project[] = [
   {
@@ -370,10 +372,10 @@ const archiveProjects: Project[] = [
     year: '2025',
     category: 'Full-Stack',
     summary: 'React 19, Redux Toolkit, Node.js, MongoDB, and Recharts task operations workspace for teams and roles.',
-    problem: 'Coordinating multi-team tasks, subtasks, priorities, and sprint metrics inside a single fast workspace without heavyweight enterprise clutter.',
-    architecture: 'React 19 client managed with Redux Toolkit and Recharts visualizations talking to a Node.js/Express REST API backed by MongoDB workspace collections and role-scoped authorization.',
+    problem: 'Coordinating multi-team tasks, subtasks, priorities, and sprint metrics inside one fast workspace without heavy setup.',
+    architecture: 'React 19 client managed with Redux Toolkit and Recharts charts talking to a Node.js and Express REST API backed by MongoDB collections and role-scoped authorization.',
     highlights: [
-      'Workspace switcher, priority and status filtering, and live Recharts progress breakdowns.',
+      'Workspace switcher, priority and status filtering, and Recharts progress charts.',
       'Role-scoped team member assignments and task lifecycle workflows.'
     ],
     metrics: [
@@ -400,10 +402,10 @@ const archiveProjects: Project[] = [
     year: '2025',
     category: 'Full-Stack',
     summary: 'Vue 3, Pinia, TanStack Query, Express, and PostgreSQL storefront with category filtering, cart state, and OpenAPI docs.',
-    problem: 'Building a responsive apparel catalog with instant client-side cache synchronization, clean REST contracts, and relational inventory data.',
-    architecture: 'Vue 3 SPA using Pinia stores and TanStack Query caching connected to an Express API with OpenAPI specification and PostgreSQL normalized product tables.',
+    problem: 'Building a responsive apparel catalog with client-side cache sync, typed REST contracts, and relational inventory data.',
+    architecture: 'Vue 3 SPA using Pinia stores and TanStack Query caching connected to an Express API with OpenAPI specification and PostgreSQL product tables.',
     highlights: [
-      'Instant category and facet filtering with persistent cart state management.',
+      'Category and facet filtering with persistent cart state.',
       'Typed OpenAPI documentation covering catalog, cart, and order endpoints.'
     ],
     metrics: [
@@ -430,10 +432,10 @@ const archiveProjects: Project[] = [
     year: '2025',
     category: 'Game',
     summary: 'React 18, Zustand, Tailwind, and Socket.IO multiplayer card table with turn resolution and bot opponents.',
-    problem: 'Synchronizing complex card-game turns, action-point limits, leader selection, and challenge interrupts deterministically across live clients and bots.',
-    architecture: 'React 18 table UI driven by Zustand state slices paired with Socket.IO room events and an automated local bot runner for instant single-player demos.',
+    problem: 'Synchronizing card-game turns, action-point limits, leader selection, and challenge interrupts across live clients and bots.',
+    architecture: 'React 18 table UI driven by Zustand state slices paired with Socket.IO room events and a local bot runner for single-player demos.',
     highlights: [
-      'Real-time multiplayer table synchronization plus local AI bot play.',
+      'Real-time multiplayer table sync plus local AI bot play.',
       'Structured turn-resolution state machine handling leader powers and deck actions.'
     ],
     metrics: [
@@ -459,11 +461,11 @@ const archiveProjects: Project[] = [
     year: '2025',
     category: 'Full-Stack',
     summary: 'ASP.NET Web Forms, C#, and SQL Server e-commerce storefront with atomic cart-to-order transactions and admin tools.',
-    problem: 'Preventing partial order writes and stock mismatches when multiple customers check out simultaneously on a relational storefront.',
-    architecture: 'Layered C# ASP.NET Web Forms architecture executing cart-to-order checkout inside atomic SQL Server transactions alongside role-gated product and order administration.',
+    problem: 'Preventing partial order writes and stock mismatches when multiple buyers check out at the same time.',
+    architecture: 'Layered C# ASP.NET Web Forms app running cart-to-order checkout inside atomic SQL Server transactions alongside role-gated product and order administration.',
     highlights: [
-      'Atomic SQL Server checkout transactions safeguarding order consistency.',
-      'Complete product, inventory, and order management panel.'
+      'Atomic SQL Server checkout transactions keeping inventory and orders consistent.',
+      'Product, inventory, and order management panel.'
     ],
     metrics: [
       { label: 'Stack', value: 'ASP.NET / C#' },
@@ -489,10 +491,10 @@ const archiveProjects: Project[] = [
     year: '2025',
     category: 'Full-Stack',
     summary: 'PHP 8, MySQL, and Firebase FCM task planner with calendar views and an automated free-slot finder.',
-    problem: 'Helping students schedule recurring coursework around existing deadlines and receive timely push reminders without missing open study windows.',
-    architecture: 'PHP 8 MVC-style backend with MySQL task and event tables, calendar scheduling endpoints, free-slot interval detection, and Firebase Cloud Messaging (FCM) notifications.',
+    problem: 'Helping students schedule coursework around existing deadlines and get push reminders for open study windows.',
+    architecture: 'PHP 8 backend with MySQL task and event tables, calendar endpoints, free-slot interval detection, and Firebase Cloud Messaging (FCM) notifications.',
     highlights: [
-      'Automated free-slot finder scanning daily calendar intervals.',
+      'Free-slot finder scanning daily calendar intervals.',
       'Push notification reminders delivered through Firebase Cloud Messaging.'
     ],
     metrics: [
@@ -534,101 +536,84 @@ export const portfolio: PortfolioData = {
     hfLabel: 'MalPDF Workbench',
     availability: 'Open to Software Engineering, Full-Stack & Flutter Internships / Junior Roles',
     heroHook:
-      'Building verifiable ML security detectors, deterministic cross-platform apps, and real-time systems grounded in measurable proof.'
+      'Final-year Information Technology student at Can Tho University (GPA 3.57 / 4.00). I build CPU-deployed ML security scanners, cross-platform Flutter apps, and real-time web and Windows network tools.'
   },
   manifesto:
-    'I build software where probabilistic models never override deterministic truth. From 1.66 ms ONNX PDF malware scanners and fail-closed binary sanitization to dual-storage Flutter research apps and low-latency network tooling, every system ships with automated verification.',
+    'I build CPU-deployed ML security scanners, cross-platform Flutter apps, and real-time web and Windows network tools backed by repeatable automated tests.',
   capabilities: [
     {
       index: '01',
-      title: 'ML Security & Verification',
-      description: 'Compact graph classifiers, calibrated uncertainty bounds, and fail-closed binary sanitization pipelines built for CPU deployment.',
-      items: ['Graphormer & ONNX Runtime', 'Mondrian Conformal Calibration', 'pikepdf Binary CDR', 'Hybrid RAG (pgvector + bge-m3)']
+      title: 'ML & Backend Python',
+      description: 'Compact ONNX inference, calibrated uncertainty thresholds, and FastAPI pipelines.',
+      items: ['PyTorch & ONNX Runtime', 'Graphormer & Conformal Prediction', 'pikepdf Binary CDR', 'FastAPI, pgvector & bge-m3']
     },
     {
       index: '02',
-      title: 'Full-Stack & Realtime Systems',
-      description: 'Type-safe web architectures, time-series telemetry ingestion, and atomic relational checkout workflows.',
-      items: ['React 19, Vue 3, TypeScript', 'FastAPI, NestJS, Node.js, ASP.NET', 'TimescaleDB, PostgreSQL, MongoDB', 'Redis, Socket.IO, OpenLayers']
+      title: 'Web, GIS & Realtime',
+      description: 'Typed frontend apps, time-series telemetry APIs, and road-matched fleet maps.',
+      items: ['React 19, Vue 3, TypeScript', 'NestJS, Express, ASP.NET, PHP 8', 'TimescaleDB, PostgreSQL, MongoDB', 'Redis, Socket.IO, OpenLayers']
     },
     {
       index: '03',
-      title: 'Mobile, Games & Native Tools',
-      description: 'Cross-platform Flutter applications, 60fps Flame game loops, and low-level Windows networking utilities.',
+      title: 'Mobile, Games & Native C#',
+      description: 'Cross-platform Flutter builds, 2D Flame loops, and Windows ETW networking utilities.',
       items: ['Flutter 3.9 & Flame 1.33', 'Cloud Firestore & SQLite', 'C# / WPF & Windows ETW', 'Scoped /32 OpenVPN Routing']
     }
   ],
   featuredProjects,
+  pixelAdventureProject,
   archiveProjects,
-  allProjects: [...featuredProjects, ...archiveProjects],
+  allProjects: [...featuredProjects, pixelAdventureProject, ...archiveProjects],
   stackGroups: [
     {
-      id: 'ml-security',
+      id: 'ml-python',
       index: '01',
-      title: 'ML Security & Hybrid RAG',
-      summary: 'Production CPU inference, calibrated abstention, and structural PDF sanitization.',
-      skills: ['PyTorch', 'ONNX Runtime', 'Graphormer', 'Conformal Prediction', 'pikepdf CDR', 'FastAPI', 'pgvector', 'BAAI/bge-m3']
+      title: 'ML & Backend Python',
+      summary: 'CPU ONNX inference, conformal calibration, PDF sanitization, and FastAPI retrieval services.',
+      skills: ['PyTorch', 'ONNX Runtime', 'Graphormer', 'Conformal Prediction', 'pikepdf', 'FastAPI', 'pgvector', 'BAAI/bge-m3']
     },
     {
-      id: 'fullstack-realtime',
+      id: 'web-gis-realtime',
       index: '02',
-      title: 'Full-Stack & Realtime Web',
-      summary: 'Modern TypeScript frontends paired with relational, document, and time-series backends.',
+      title: 'Web, GIS & Realtime',
+      summary: 'Typed React and Vue clients connected to REST APIs, Redis pub/sub, and time-series maps.',
       skills: ['React 19', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'NestJS', 'Express', 'TimescaleDB', 'Redis', 'Socket.IO', 'OpenLayers', 'GraphHopper']
     },
     {
-      id: 'mobile-desktop',
+      id: 'mobile-games-csharp',
       index: '03',
-      title: 'Mobile & Native Systems',
-      summary: 'Cross-platform Flutter products, 2D game physics, and native Windows diagnostics.',
-      skills: ['Flutter', 'Flame 1.33', 'Dart', 'C# / WPF', 'ETW UDP', 'OpenVPN /32', 'ASP.NET', 'SQL Server', 'PHP 8', 'MySQL', 'Docker', 'Firebase']
+      title: 'Mobile, Games & Native C#',
+      summary: 'Flutter apps, Flame 2D physics, relational storefronts, and Windows ETW network tools.',
+      skills: ['Flutter', 'Flame 1.33', 'Dart', 'C# / WPF', 'ETW UDP', 'OpenVPN /32', 'ASP.NET', 'SQL Server', 'PHP 8', 'MySQL', 'SQLite', 'Firebase']
     }
   ],
   timeline: [
     {
-      id: 'ctu',
-      period: '2022 – 2027',
-      title: 'B.Sc. Information Technology (High-Quality Program)',
+      id: 'ctu-bsc',
+      period: '2022 to April 2027',
+      title: 'B.Sc. in Information Technology (High-Quality Program)',
       organization: 'Can Tho University',
       type: 'Education',
-      description: 'Undergraduate studies focused on software architecture, databases, computer networks, and applied machine learning.',
+      description: 'Undergraduate degree focused on software engineering, relational databases, computer networks, and applied machine learning.',
       highlights: ['Current GPA: 3.57 / 4.00', 'Expected graduation: April 2027']
     },
     {
-      id: 'web-games-2025',
-      period: '2025',
-      title: 'Full-Stack Web & Game Engineering Suite',
-      organization: 'Independent & Coursework Builds',
-      type: 'Full-Stack',
-      description: 'Shipped deployed web and game applications across diverse stacks covering state management, atomic transactions, and real-time sync.',
-      highlights: ['Helm (React 19 + MongoDB), Fashivo (Vue 3 + PostgreSQL)', 'Here to Slay (Socket.IO), SnackShop (ASP.NET), Pixel Adventure (Flame), Planex (PHP 8)']
-    },
-    {
-      id: 'nckh-2026',
-      period: '2026',
-      title: 'HealthApp — Scientific Research Project (NCKH)',
-      organization: 'Can Tho University (5-Member Team)',
+      id: 'nckh-research',
+      period: '2025 to 2026',
+      title: 'University Scientific Research (NCKH)',
+      organization: 'Can Tho University · 5-Member Team',
       type: 'Research',
-      description: 'Engineered deterministic RMR/TDEE/MET calculation services and dual-storage isolation separating pgvector AI proposals from Cloud Firestore logs.',
-      highlights: ['54/55 Hybrid RAG Hit@1 (0.9909 MRR@10)', '140/140 safety suite & 2,085 automated tests passed']
+      description: 'Researched and implemented HealthApp, separating deterministic energy calculations from LLM-generated plans via dual storage in pgvector and Cloud Firestore.',
+      highlights: ['Hybrid RAG Hit@1: 54/55 (0.9909 MRR@10)', '140/140 safety checks and 2,085 automated tests passed']
     },
     {
-      id: 'systems-2026',
+      id: 'graduation-thesis',
       period: '2026',
-      title: 'EcoCycle GIS & PingGate Windows Optimizer',
-      organization: 'Systems Engineering Builds',
-      type: 'Systems',
-      description: 'Built real-time fleet dispatch monitoring with TimescaleDB and GraphHopper alongside a native C# WPF ETW UDP route optimizer.',
-      highlights: ['EcoCycle live Ninh Kieu interactive telemetry map', 'PingGate 60s /32 OpenVPN trial rollback (168/168 Release tests)']
-    },
-    {
-      id: 'malpdf-2026',
-      period: '2026',
-      title: 'MalPDF DeepDetection — Graduation Thesis',
+      title: 'Undergraduate Graduation Thesis',
       organization: 'Can Tho University',
       type: 'Thesis',
-      description: 'Designed PDF-TransGraph v4.2, a 4-modality Graphormer detector exported to 3.60 MiB branchless ONNX with Mondrian Conformal calibration and fail-closed pikepdf CDR.',
-      highlights: ['99.93% F1-macro (41,724 PDFs), 0.22% external FPR (3,127 PDFs)', '1.662 ms CPU forward, 93/93 active recall, SSIM 1.00 CDR']
+      description: 'Designed MalPDF DeepDetection (PDF-TransGraph v4.2), a four-modality Graphormer detector exported to ONNX with Mondrian Conformal calibration and fail-closed pikepdf CDR.',
+      highlights: ['99.93% F1-macro across 41,724 PDFs; 0.22% external FPR on 3,127 PDFs', '1.662 ms CPU forward pass and 93/93 active-trigger recall']
     }
   ]
 };

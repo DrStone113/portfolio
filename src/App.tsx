@@ -6,7 +6,6 @@ import { AmbientBackground } from './components/AmbientBackground';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { AboutManifesto } from './components/AboutManifesto';
 import { SelectedWork } from './components/SelectedWork';
 import { StackBento } from './components/StackBento';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
@@ -32,7 +31,7 @@ export default function App() {
       <Navbar />
 
       <main className="relative z-10 overflow-x-clip bg-[var(--bg)] lg:rounded-b-[36px] lg:shadow-[var(--main-lift-shadow)]">
-        {/* Opaque living mesh backdrop scoped inside <main> so sticky footer never bleeds through */}
+        {/* Opaque sculpted caustic aurora wallpaper scoped inside <main> so sticky footer never bleeds through */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:rounded-b-[36px]">
           <div className="sticky top-0 h-[100svh]">
             <AmbientBackground scoped />
@@ -40,10 +39,9 @@ export default function App() {
         </div>
 
         <div className="relative z-10">
-          <Hero />
-          <AboutManifesto />
+          <Hero onSelectProject={setActiveProject} />
           <SelectedWork onSelectProject={setActiveProject} />
-          <StackBento />
+          <StackBento onSelectProject={setActiveProject} />
           <ExperienceTimeline />
           <div className="h-8 w-full" aria-hidden="true" />
         </div>

@@ -32,11 +32,21 @@ export function ContactFooter() {
     <footer
       id="contact"
       style={{ background: 'var(--footer-bg)' }}
-      className={`px-5 pt-24 pb-12 text-[var(--ink)] md:px-10 lg:pt-32 lg:pb-14 ${
+      className={`relative overflow-hidden px-5 pt-24 pb-12 text-[var(--ink)] md:px-10 lg:pt-32 lg:pb-14 ${
         isStatic ? 'relative z-10' : 'lg:sticky lg:bottom-0 lg:z-0'
       }`}
     >
-      <div className="mx-auto max-w-[1380px]">
+      {/* Luminous atmospheric glow behind the footer glass capsules */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/4 h-[340px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(10,132,255,0.34)_0%,rgba(90,200,250,0.16)_42%,transparent_72%)] blur-[44px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[8%] bottom-6 h-[260px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.24)_0%,rgba(56,189,248,0.14)_46%,transparent_72%)] blur-[48px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1380px]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--hairline)] pb-6 text-sm text-[var(--secondary)]">
           <span className="inline-flex items-center gap-2 font-medium text-[var(--accent)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
@@ -48,25 +58,23 @@ export function ContactFooter() {
           </span>
         </div>
 
-        {/* Oversized Apple Title Case Closing Statement */}
         <div className="py-12 lg:py-16">
-          <h2 className="font-display text-[clamp(2.4rem,6.4vw,5.6rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-[var(--ink)]">
-            Let&apos;s build
-            <br />
-            <span className="hero-metallic">something remarkable.</span>
+          <h2 className="font-display text-[clamp(2.6rem,6.2vw,5.4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-[var(--ink)]">
+            Get in touch.
           </h2>
 
-          <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-[var(--secondary)] md:text-lg">
+          <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--secondary)] md:text-lg">
             {portfolio.profile.availability}.
           </p>
 
-          {/* Rounded Liquid Glass Pill Actions */}
+          {/* Wet-Crystal Liquid Glass Action Pills */}
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleCopyEmail}
               className="liquid-glass group inline-flex cursor-pointer items-center gap-3 rounded-full px-5 py-3 text-sm font-medium text-[var(--ink)] md:text-[15px]"
             >
+              <span className="liquid-sheen-layer" aria-hidden="true" />
               <span>{portfolio.profile.email}</span>
               {copied ? (
                 <span className="liquid-cta inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold">
@@ -87,6 +95,7 @@ export function ContactFooter() {
               rel="noopener noreferrer"
               className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-[var(--ink)]"
             >
+              <span className="liquid-sheen-layer" aria-hidden="true" />
               <Github className="h-4 w-4" aria-hidden="true" />
               <span>GitHub</span>
               <ArrowUpRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
@@ -98,6 +107,7 @@ export function ContactFooter() {
               rel="noopener noreferrer"
               className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-[var(--ink)]"
             >
+              <span className="liquid-sheen-layer" aria-hidden="true" />
               <span>Hugging Face</span>
               <ArrowUpRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
             </a>
@@ -106,13 +116,13 @@ export function ContactFooter() {
               href={portfolio.profile.phoneHref}
               className="liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-3 tabular-nums text-sm font-medium text-[var(--secondary)] hover:text-[var(--ink)]"
             >
+              <span className="liquid-sheen-layer" aria-hidden="true" />
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>{portfolio.profile.phone}</span>
             </a>
           </div>
         </div>
 
-        {/* Bottom Metadata Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--hairline)] pt-6 text-xs text-[var(--muted)]">
           <span>
             © 2026 {portfolio.profile.name} · {portfolio.profile.degree}
