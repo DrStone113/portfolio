@@ -113,7 +113,7 @@ vec3 shadeGlass(
   vec2 refrG = refract(-V, N, invG).xy * 0.095;
   vec2 refrB = refract(-V, N, invB).xy * 0.095;
 
-  // Note: reuse outer `aspect` without shadowing inside shadeGlass; avoid duplicate declaration
+  // Compute aspect ratio cleanly inside shadeGlass
   float scAspect = uResolution.x / max(1.0, uResolution.y);
   vec2 scaleUv = vec2(1.0 / scAspect, 1.0);
 
