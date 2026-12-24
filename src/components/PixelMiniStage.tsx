@@ -424,19 +424,28 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
       aria-label="Playable Pixel Adventure mini-stage. Press Space or click canvas to jump."
       className="flex h-full flex-col justify-between gap-4 outline-none"
     >
+      {/* Tactile Glass Arcade Header + Precision HUD Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="tabular-nums text-xs font-medium text-[var(--muted)]">
-            05 · Pixel Adventure
+          <span className="tabular-nums text-[11px] font-medium text-[var(--muted)]">
+            Flame 1.33 · 32x32 Sprite FSM · 60fps
           </span>
           <h3 className="mt-0.5 font-display text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
-            Flutter 3.9 &amp; Flame 1.33 Mini-Stage
+            05 · Pixel Adventure
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="glass-chip tabular-nums rounded-full px-3 py-1 text-xs font-medium text-[var(--ink)]">
-            Fruits <strong className="font-semibold text-[var(--ink)]">{score}</strong> / {FRUITS.length}
+          <span className="glass-chip tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-[var(--ink)]">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                score === FRUITS.length
+                  ? 'bg-[#30D158] shadow-[0_0_8px_rgba(48,209,88,0.85)]'
+                  : 'bg-[var(--secondary)]'
+              }`}
+              aria-hidden="true"
+            />
+            Fruits <strong className="font-semibold">{score}</strong> / {FRUITS.length}
           </span>
 
           {onInspectCase && (
@@ -464,7 +473,7 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
         </div>
       </div>
 
-      {/* Rounded Console Well with optical screen glass glaze */}
+      {/* Rounded Console Well with optical screen glass glaze & precision corner ticks */}
       <div className="inset-well relative overflow-hidden rounded-[16px]">
         <canvas
           ref={canvasRef}
@@ -477,7 +486,11 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[16px] bg-[linear-gradient(128deg,rgba(255,255,255,0.14)_0%,rgba(255,255,255,0.03)_28%,transparent_52%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
         />
-        <span className="pointer-events-none absolute top-3 left-3.5 rounded-full bg-slate-950/42 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
+        <span className="pointer-events-none absolute top-2.5 left-2.5 h-2 w-2 border-t border-l border-white/35" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-2.5 right-2.5 h-2 w-2 border-t border-r border-white/35" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-2 w-2 border-b border-l border-white/35" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-2 w-2 border-b border-r border-white/35" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-3 left-6 rounded-full bg-slate-950/45 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
           {isStatic ? 'Motion paused' : 'Click or Space to jump'}
         </span>
       </div>

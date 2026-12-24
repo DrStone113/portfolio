@@ -24,10 +24,10 @@ export default function App() {
   return (
     <MotionProvider isPreloaderDone={true}>
       <LiquidGlassFilters />
-      <Navbar />
+      <Navbar onSelectProject={setActiveProject} />
 
       <main className="relative z-10 overflow-x-clip bg-[var(--bg)] lg:rounded-b-[36px] lg:shadow-[var(--main-lift-shadow)]">
-        {/* Opaque sculpted caustic aurora wallpaper scoped inside <main> so sticky footer never bleeds through */}
+        {/* Opaque architectural studio backdrop scoped inside <main> so sticky footer never bleeds through */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:rounded-b-[36px]">
           <div className="sticky top-0 h-[100svh]">
             <AmbientBackground scoped />

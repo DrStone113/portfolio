@@ -7,13 +7,14 @@ import { MacWindowFrame } from './MacWindowFrame';
 export interface CaseStudyDrawerProps {
   project: Project | null;
   onClose: () => void;
+  initialMode?: 'screenshots' | 'sandbox';
 }
 
 type MediaMode = 'screenshots' | 'sandbox';
 
-export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
+export function CaseStudyDrawer({ project, onClose, initialMode = 'screenshots' }: CaseStudyDrawerProps) {
   const { lockScroll, reducedMotion, paused } = useMotion();
-  const [mediaMode, setMediaMode] = useState<MediaMode>('screenshots');
+  const [mediaMode, setMediaMode] = useState<MediaMode>(initialMode);
   const [activeSlide, setActiveSlide] = useState(0);
   const [sandboxLoaded, setSandboxLoaded] = useState(false);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -21,10 +22,11 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    setMediaMode('screenshots');
+    const canSandbox = Boolean(project?.embeddable && project?.liveUrl);
+    setMediaMode(initialMode === 'sandbox' && canSandbox ? 'sandbox' : 'screenshots');
     setActiveSlide(0);
     setSandboxLoaded(false);
-  }, [project?.id]);
+  }, [project?.id, project?.embeddable, project?.liveUrl, initialMode]);
 
   useEffect(() => {
     if (mediaMode !== 'sandbox') {
@@ -328,7 +330,14 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                 }`}
               >
                 {project.metrics.map((metric) => (
-                  <div key={metric.label} className="inset-well rounded-[20px] p-4">
+                  <div
+                    key={metric.label}
+                    className="inset-well relative overflow-hidden rounded-[20px] p-4"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                    />
                     <dt className="text-xs font-medium text-[var(--muted)]">
                       {metric.label}
                     </dt>

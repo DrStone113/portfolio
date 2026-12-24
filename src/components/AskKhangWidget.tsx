@@ -112,17 +112,17 @@ export function AskKhangWidget() {
 
   return (
     <div className="flex h-full flex-col justify-between gap-4">
-      {/* Header Bar */}
-      <div className="flex items-center justify-between gap-2 pb-1">
+      {/* Optical Telemetry Console Header */}
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--hairline)] pb-3">
         <div className="flex items-center gap-2.5">
           <div className="glass-chip flex h-8 w-8 items-center justify-center rounded-[10px] text-[var(--ink)]">
             <Terminal className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--ink)]">
-              Ask About Projects
+            <h3 className="font-display text-lg font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
+              Optical Telemetry Console
             </h3>
-            <p className="text-xs text-[var(--muted)]">Live endpoint with local fallback</p>
+            <p className="text-[11px] text-[var(--muted)]">Live endpoint · deterministic fallback</p>
           </div>
         </div>
 
@@ -132,7 +132,7 @@ export function AskKhangWidget() {
               loading
                 ? 'bg-[var(--ink)]/70'
                 : mode === 'Live AI'
-                  ? 'bg-[#30D158]'
+                  ? 'bg-[#30D158] shadow-[0_0_8px_rgba(48,209,88,0.8)]'
                   : 'bg-[var(--muted)]'
             }`}
             aria-hidden="true"
@@ -143,11 +143,32 @@ export function AskKhangWidget() {
 
       {/* Inset Monospace Terminal Output Well */}
       <div
-        className="inset-well font-mono-tech flex-1 overflow-y-auto rounded-[16px] p-4 text-[12.5px] leading-relaxed text-[var(--secondary)]"
+        className="inset-well font-mono-tech flex flex-1 flex-col justify-between gap-4 overflow-y-auto rounded-[16px] p-4 text-[12.5px] leading-relaxed text-[var(--secondary)]"
         aria-live="polite"
       >
-        <span className="text-[var(--ink)]">&gt; </span>
-        {answer}
+        <div>
+          <span className="text-[var(--ink)]">&gt; </span>
+          {answer}
+        </div>
+
+        {mode === 'Ready' && !loading && (
+          <div className="space-y-1.5 border-t border-[var(--hairline-soft)] pt-3 text-[11px] text-[var(--muted)]">
+            <div className="flex items-center justify-between gap-2">
+              <span>route</span>
+              <span className="truncate text-[var(--secondary)]">POST /api/v1/llm/chat</span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span>index</span>
+              <span className="tabular-nums text-[var(--secondary)]">
+                {portfolio.allProjects.length} shipped systems · CTU 2022 to 2027
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span>fallback</span>
+              <span className="text-[var(--secondary)]">deterministic local summary</span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Refractive Quick Prompt Pills */}

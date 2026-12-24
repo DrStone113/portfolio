@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -10,10 +11,15 @@ export { gsap, ScrollTrigger, SplitText };
 
 export type ThemeMode = 'dark' | 'light';
 
+export interface ThemeToggleOrigin {
+  clientX?: number;
+  clientY?: number;
+}
+
 export interface MotionContextValue {
   lenis: Lenis | null;
   theme: ThemeMode;
-  toggleTheme: () => void;
+  toggleTheme: (e?: ThemeToggleOrigin) => void;
   reducedMotion: boolean;
   paused: boolean;
   togglePaused: () => void;
@@ -52,6 +58,10 @@ function readInitialTheme(): ThemeMode {
   return 'dark';
 }
 
+type DocWithVT = Document & {
+  startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+};
+
 export function MotionProvider({ children, isPreloaderDone = true }: MotionProviderProps) {
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
@@ -66,7 +76,7 @@ export function MotionProvider({ children, isPreloaderDone = true }: MotionProvi
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#060913' : '#EEF3F9');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#08090C' : '#F3F4F7');
     try {
       window.localStorage.setItem(THEME_KEY, theme);
     } catch {
@@ -129,9 +139,40 @@ export function MotionProvider({ children, isPreloaderDone = true }: MotionProvi
     };
   }, [reducedMotion, paused]);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
+  const toggleTheme = useCallback(
+    (e?: ThemeToggleOrigin) => {
+      const nextTheme: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+      const doc = document as DocWithVT;
+      const canVT =
+        typeof doc.startViewTransition === 'function' && !reducedMotion && !paused;
+
+      if (!canVT) {
+        setTheme(nextTheme);
+        return;
+      }
+
+      const vx = typeof e?.clientX === 'number' ? `${Math.round(e.clientX)}px` : '50%';
+      const vy = typeof e?.clientY === 'number' ? `${Math.round(e.clientY)}px` : '28px';
+      document.documentElement.style.setProperty('--vt-x', vx);
+      document.documentElement.style.setProperty('--vt-y', vy);
+
+      const transition = doc.startViewTransition!(() => {
+        flushSync(() => {
+          document.documentElement.dataset.theme = nextTheme;
+          setTheme(nextTheme);
+        });
+      });
+
+      transition.finished
+        .catch(() => {
+          // Ignore aborted transitions
+        })
+        .finally(() => {
+          window.requestAnimationFrame(() => ScrollTrigger.refresh());
+        });
+    },
+    [theme, reducedMotion, paused]
+  );
 
   const togglePaused = useCallback(() => {
     setPaused((prev) => !prev);
