@@ -36,21 +36,20 @@ export function ContactFooter() {
         isStatic ? 'relative z-10' : 'lg:sticky lg:bottom-0 lg:z-0'
       }`}
     >
-      {/* Luminous atmospheric glow behind the footer glass capsules */}
+      {/* Subtle colorless studio light pool behind the footer glass capsules */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/4 h-[340px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(10,132,255,0.34)_0%,rgba(90,200,250,0.16)_42%,transparent_72%)] blur-[44px]"
+        className="pointer-events-none absolute -bottom-28 left-1/4 h-[340px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,246,232,0.14)_0%,rgba(220,235,255,0.06)_45%,transparent_72%)] blur-[52px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[8%] bottom-6 h-[260px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.24)_0%,rgba(56,189,248,0.14)_46%,transparent_72%)] blur-[48px]"
+        className="pointer-events-none absolute right-[8%] bottom-6 h-[260px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.10)_0%,rgba(200,218,240,0.05)_48%,transparent_72%)] blur-[56px]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1380px]">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--hairline)] pb-6 text-sm text-[var(--secondary)]">
-          <span className="inline-flex items-center gap-2 font-medium text-[var(--accent)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-            Contact
+          <span className="tabular-nums text-[var(--muted)]">
+            {portfolio.profile.location} · {timeStr} {portfolio.profile.tzLabel}
           </span>
           <span className="tabular-nums">
             {portfolio.profile.university} · GPA {portfolio.profile.gpa} · Graduating{' '}
@@ -67,7 +66,7 @@ export function ContactFooter() {
             {portfolio.profile.availability}.
           </p>
 
-          {/* Wet-Crystal Liquid Glass Action Pills */}
+          {/* Colorless 4mm Double-Bevel Liquid Glass Capsules */}
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -83,7 +82,7 @@ export function ContactFooter() {
                 </span>
               ) : (
                 <Copy
-                  className="h-4 w-4 text-[var(--muted)] transition-colors group-hover:text-[var(--accent)]"
+                  className="h-4 w-4 text-[var(--muted)] transition-colors group-hover:text-[var(--ink)]"
                   aria-hidden="true"
                 />
               )}
@@ -127,8 +126,8 @@ export function ContactFooter() {
           <span>
             © 2026 {portfolio.profile.name} · {portfolio.profile.degree}
           </span>
-          <span className="tabular-nums text-[var(--secondary)]">
-            {portfolio.profile.location} · {timeStr} {portfolio.profile.tzLabel}
+          <span className="text-[var(--secondary)]">
+            {portfolio.profile.githubLabel}
           </span>
         </div>
       </div>

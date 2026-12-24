@@ -426,7 +426,7 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="tabular-nums text-xs font-medium text-[var(--accent)]">
+          <span className="tabular-nums text-xs font-medium text-[var(--muted)]">
             05 · Pixel Adventure
           </span>
           <h3 className="mt-0.5 font-display text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
@@ -436,7 +436,7 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="glass-chip tabular-nums rounded-full px-3 py-1 text-xs font-medium text-[var(--ink)]">
-            Fruits <strong className="text-[var(--accent)]">{score}</strong> / {FRUITS.length}
+            Fruits <strong className="font-semibold text-[var(--ink)]">{score}</strong> / {FRUITS.length}
           </span>
 
           {onInspectCase && (
@@ -446,7 +446,7 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
               className="liquid-glass inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--ink)]"
             >
               <span className="liquid-sheen-layer" aria-hidden="true" />
-              <FileText className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+              <FileText className="h-3.5 w-3.5 text-[var(--secondary)]" aria-hidden="true" />
               <span>Case Study</span>
             </button>
           )}
@@ -464,8 +464,8 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
         </div>
       </div>
 
-      {/* Rounded Console Well */}
-      <div className="inset-well relative overflow-hidden rounded-[20px]">
+      {/* Rounded Console Well with optical screen glass glaze */}
+      <div className="inset-well relative overflow-hidden rounded-[16px]">
         <canvas
           ref={canvasRef}
           width={CANVAS_W}
@@ -473,7 +473,11 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
           onClick={triggerJump}
           className="pixel-art block h-auto w-full cursor-pointer select-none"
         />
-        <span className="pointer-events-none absolute top-3 left-3.5 rounded-full bg-slate-950/38 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[16px] bg-[linear-gradient(128deg,rgba(255,255,255,0.14)_0%,rgba(255,255,255,0.03)_28%,transparent_52%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
+        />
+        <span className="pointer-events-none absolute top-3 left-3.5 rounded-full bg-slate-950/42 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
           {isStatic ? 'Motion paused' : 'Click or Space to jump'}
         </span>
       </div>
@@ -491,7 +495,7 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
                 className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                   active
                     ? 'liquid-cta'
-                    : 'glass-chip hover:border-[var(--accent)] hover:text-[var(--ink)]'
+                    : 'glass-chip hover:border-[var(--hairline-strong,rgba(255,255,255,0.28))] hover:text-[var(--ink)]'
                 }`}
               >
                 {name}
@@ -505,7 +509,7 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
             <button
               type="button"
               onClick={resetFruits}
-              className="liquid-glass inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--accent)]"
+              className="liquid-glass inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--ink)]"
             >
               <span className="liquid-sheen-layer" aria-hidden="true" />
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />

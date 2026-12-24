@@ -59,15 +59,9 @@ export function StackBento({ onSelectProject }: StackBentoProps) {
       <div className="mx-auto max-w-[1380px]">
         {/* Section Header */}
         <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-              Live Sandboxes &amp; Tools
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.036em] text-[var(--ink)] md:text-5xl">
-              Interactive Lab &amp; Stack
-            </h2>
-          </div>
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.036em] text-[var(--ink)] md:text-5xl">
+            Interactive Lab &amp; Stack
+          </h2>
           <p className="max-w-[40ch] text-sm leading-relaxed text-[var(--secondary)] md:text-base">
             Playable demos first, followed by the languages and frameworks used across shipped builds.
           </p>
@@ -78,7 +72,7 @@ export function StackBento({ onSelectProject }: StackBentoProps) {
           <article
             data-bento-card
             onPointerMove={handleSpotlightMove}
-            className="glass-surface bento-spotlight rounded-[28px] p-6 md:p-7 lg:col-span-7"
+            className="glass-surface bento-spotlight rounded-[24px] p-6 md:p-7 lg:col-span-7"
           >
             <PixelMiniStage
               onInspectCase={
@@ -92,7 +86,7 @@ export function StackBento({ onSelectProject }: StackBentoProps) {
           <article
             data-bento-card
             onPointerMove={handleSpotlightMove}
-            className="glass-surface bento-spotlight rounded-[28px] p-6 md:p-7 lg:col-span-5"
+            className="glass-surface bento-spotlight rounded-[24px] p-6 md:p-7 lg:col-span-5"
           >
             <AskKhangWidget />
           </article>
@@ -103,10 +97,10 @@ export function StackBento({ onSelectProject }: StackBentoProps) {
               key={group.id}
               data-bento-card
               onPointerMove={handleSpotlightMove}
-              className="glass-surface bento-spotlight flex flex-col justify-between rounded-[28px] p-6 md:p-7 lg:col-span-4"
+              className="glass-surface bento-spotlight flex flex-col justify-between rounded-[24px] p-6 md:p-7 lg:col-span-4"
             >
               <div>
-                <span className="tabular-nums text-xs font-semibold text-[var(--accent)]">
+                <span className="tabular-nums text-xs font-medium text-[var(--muted)]">
                   {group.index}
                 </span>
 

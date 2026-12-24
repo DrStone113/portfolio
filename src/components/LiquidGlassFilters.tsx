@@ -9,38 +9,51 @@ export interface LiquidLensBackdropProps {
   className?: string;
 }
 
-const meniscusCache = new Map<string, string>();
+interface LensMapPair {
+  dispUrl: string;
+  specUrl: string;
+}
+
+const meniscusCache = new Map<string, LensMapPair>();
 
 /**
- * Generates a pixel-exact convex meniscus displacement normal map (n1 = 1.0, n2 = 1.52)
- * using a signed-distance rounded-rect bezel profile z(d) = sqrt(1 - (1 - d)^2).
- * Displacement points strictly inward (rx = -nx * shift, ry = -ny * shift), with a
- * smooth 1.8px outer edge guard tapering to 0 shift at the perimeter seam.
+ * Generates pixel-exact convex borosilicate meniscus displacement + specular rim maps
+ * (n1 = 1.0, n2 = 1.52) at <= 0.5x internal resolution with fast flat-interior skip.
+ * - dispUrl: inward Snell's-law refraction vector with 1.8px smooth perimeter guard
+ * - specUrl: key-light Phong specular + opposite TIR bounce + grazing Fresnel silver rim
  */
-function buildMeniscusMap(width: number, height: number, radius: number, bezelPx: number): string {
+function buildMeniscusMaps(width: number, height: number, radius: number, bezelPx: number): LensMapPair {
   const r = Math.max(0, Math.min(radius, Math.floor(Math.min(width, height) * 0.5)));
   const b = Math.max(1, Math.min(bezelPx, Math.floor(Math.min(width, height) * 0.45)));
   const key = `${width}x${height}:r${r}:b${b}`;
   const cached = meniscusCache.get(key);
   if (cached) return cached;
 
-  // Generate displacement map at <= 0.5x resolution (capped near 320px long edge) for 10x faster startup
   const scaleFactor = Math.min(0.5, 320 / Math.max(width, height, 1));
   const mw = Math.max(24, Math.round(width * scaleFactor));
   const mh = Math.max(24, Math.round(height * scaleFactor));
   const mr = Math.min(r * scaleFactor, Math.min(mw, mh) * 0.5);
   const mb = Math.max(1, Math.min(b * scaleFactor, Math.min(mw, mh) * 0.45));
 
-  const canvas = document.createElement('canvas');
-  canvas.width = mw;
-  canvas.height = mh;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return '';
+  const dispCanvas = document.createElement('canvas');
+  dispCanvas.width = mw;
+  dispCanvas.height = mh;
+  const dCtx = dispCanvas.getContext('2d');
 
-  const img = ctx.createImageData(mw, mh);
-  const data = img.data;
-  // Pre-fill flat neutral optical interior in one native op (little-endian RGBA = 128,128,128,255)
-  new Uint32Array(data.buffer).fill(0xFF808080);
+  const specCanvas = document.createElement('canvas');
+  specCanvas.width = mw;
+  specCanvas.height = mh;
+  const sCtx = specCanvas.getContext('2d');
+
+  if (!dCtx || !sCtx) return { dispUrl: '', specUrl: '' };
+
+  const dispImg = dCtx.createImageData(mw, mh);
+  const specImg = sCtx.createImageData(mw, mh);
+  const dData = dispImg.data;
+  const sData = specImg.data;
+
+  // Fast fill: neutral interior (RGBA = 128,128,128,255) for displacement, transparent for specular
+  new Uint32Array(dData.buffer).fill(0xFF808080);
 
   const halfW = mw * 0.5;
   const halfH = mh * 0.5;
@@ -56,7 +69,7 @@ function buildMeniscusMap(width: number, height: number, radius: number, bezelPx
       const px = x + 0.5 - halfW;
       const qx = Math.abs(px) - innerW;
 
-      // Fast skip for the entire flat neutral interior
+      // Fast skip for the flat distortion-free optical interior
       if (qx < -mb && qy < -mb) continue;
 
       const ox = Math.max(qx, 0);
@@ -93,51 +106,74 @@ function buildMeniscusMap(width: number, height: number, radius: number, bezelPx
         const rx = -nx * shift;
         const ry = -ny * shift;
         const idx = (y * mw + x) * 4;
-        data[idx] = Math.max(0, Math.min(255, Math.round(128 + rx * 127)));
-        data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + ry * 127)));
+        dData[idx] = Math.max(0, Math.min(255, Math.round(128 + rx * 127)));
+        dData[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + ry * 127)));
+
+        // Physical specular meniscus rim: key light + opposite TIR bounce + grazing Fresnel
+        const keySpec = Math.pow(Math.max(0, -nx * 0.62 - ny * 0.78), 4.0);
+        const tirBounce = Math.pow(Math.max(0, nx * 0.62 + ny * 0.78), 5.0) * 0.55;
+        const grazing = Math.pow(1 - z, 3.0) * 0.32;
+        const specAlpha = Math.min(1, (keySpec * 0.42 + tirBounce * 0.34 + grazing * 0.55) * edgeGuard);
+
+        sData[idx] = 245;
+        sData[idx + 1] = 248;
+        sData[idx + 2] = 255;
+        sData[idx + 3] = Math.round(specAlpha * 255);
       }
     }
   }
 
-  ctx.putImageData(img, 0, 0);
-  const url = canvas.toDataURL('image/png');
-  meniscusCache.set(key, url);
-  return url;
+  dCtx.putImageData(dispImg, 0, 0);
+  sCtx.putImageData(specImg, 0, 0);
+
+  const pair: LensMapPair = {
+    dispUrl: dispCanvas.toDataURL('image/png'),
+    specUrl: specCanvas.toDataURL('image/png')
+  };
+  meniscusCache.set(key, pair);
+  return pair;
 }
 
+function detectBlinkSvgBackdrop(): boolean {
+  if (typeof navigator === 'undefined' || typeof CSS === 'undefined' || typeof CSS.supports !== 'function') {
+    return false;
+  }
+  const ua = navigator.userAgent || '';
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // iOS 18 Safari falsely reports CSS.supports('backdrop-filter', 'url(#...)') and drops the blur entirely
+  const isBlink = /Chrome\/|Chromium\/|Edg\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua) && !isIOS;
+  if (!isBlink) return false;
+  try {
+    return CSS.supports('backdrop-filter', 'url(#liquid-lens-test)');
+  } catch {
+    return false;
+  }
+}
+
+const FALLBACK_BLUR = 'blur(18px) saturate(180%) brightness(1.06) contrast(1.04)';
+
 /**
- * Pixel-exact ResizeObserver-backed optical meniscus backdrop.
- * Renders a non-zero offscreen <svg> with filterUnits="userSpaceOnUse" and
- * primitiveUnits="userSpaceOnUse" matching the exact measured host box so Chromium
- * never collapses <feImage> to 0x0.
+ * Pixel-exact ResizeObserver-backed borosilicate optical meniscus backdrop.
+ * Uses strict Blink detection so iOS Safari / macOS Safari / Firefox receive
+ * clean frosted blur instead of dropping backdrop-filter.
  */
 export function LiquidLensBackdrop({
   radius = 27,
   bezelPx = 15,
   scale = 22,
-  preBlur = 1.6,
+  preBlur = 1.4,
   className = ''
 }: LiquidLensBackdropProps) {
   const hostRef = useRef<HTMLSpanElement>(null);
   const rawId = useId();
   const filterId = useMemo(() => `liquid-lens-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`, [rawId]);
   const [dims, setDims] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
-  const [mapUrl, setMapUrl] = useState<string>('');
-  const [supportsUrlBackdrop, setSupportsUrlBackdrop] = useState<boolean>(false);
+  const [maps, setMaps] = useState<LensMapPair>({ dispUrl: '', specUrl: '' });
+  const [isBlinkSupported] = useState<boolean>(detectBlinkSvgBackdrop);
 
   useEffect(() => {
-    try {
-      setSupportsUrlBackdrop(
-        typeof CSS !== 'undefined' &&
-          typeof CSS.supports === 'function' &&
-          CSS.supports('backdrop-filter', 'url(#liquid-lens-test)')
-      );
-    } catch {
-      setSupportsUrlBackdrop(false);
-    }
-  }, []);
-
-  useEffect(() => {
+    if (!isBlinkSupported) return;
     const el = hostRef.current;
     if (!el) return;
 
@@ -162,26 +198,26 @@ export function LiquidLensBackdrop({
       if (raf) window.cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, []);
+  }, [isBlinkSupported]);
 
   useEffect(() => {
-    if (dims.w < 24 || dims.h < 24) {
-      setMapUrl('');
+    if (!isBlinkSupported || dims.w < 24 || dims.h < 24) {
+      setMaps({ dispUrl: '', specUrl: '' });
       return;
     }
     const clampedRadius = Math.min(radius, Math.floor(Math.min(dims.w, dims.h) * 0.5));
     const clampedBezel = Math.min(bezelPx, Math.floor(Math.min(dims.w, dims.h) * 0.45));
-    setMapUrl(buildMeniscusMap(dims.w, dims.h, clampedRadius, clampedBezel));
-  }, [dims.w, dims.h, radius, bezelPx]);
+    setMaps(buildMeniscusMaps(dims.w, dims.h, clampedRadius, clampedBezel));
+  }, [isBlinkSupported, dims.w, dims.h, radius, bezelPx]);
 
-  const lensActive = supportsUrlBackdrop && dims.w >= 24 && dims.h >= 24 && Boolean(mapUrl);
+  const lensActive = isBlinkSupported && dims.w >= 24 && dims.h >= 24 && Boolean(maps.dispUrl);
 
   const lensStyle: CSSProperties = {
     background: 'var(--lg-fill)',
     backdropFilter: lensActive
-      ? `url(#${filterId}) saturate(190%) contrast(1.03) brightness(1.04)`
-      : 'blur(14px) saturate(185%) brightness(1.04)',
-    WebkitBackdropFilter: 'blur(14px) saturate(185%) brightness(1.04)'
+      ? `url(#${filterId}) saturate(165%) brightness(1.04) contrast(1.03)`
+      : FALLBACK_BLUR,
+    WebkitBackdropFilter: FALLBACK_BLUR
   };
 
   return (
@@ -228,7 +264,7 @@ export function LiquidLensBackdrop({
                   result="preblur"
                 />
                 <feImage
-                  href={mapUrl}
+                  href={maps.dispUrl}
                   x="0"
                   y="0"
                   width={dims.w}
@@ -242,7 +278,18 @@ export function LiquidLensBackdrop({
                   scale={scale}
                   xChannelSelector="R"
                   yChannelSelector="G"
+                  result="refracted"
                 />
+                <feImage
+                  href={maps.specUrl}
+                  x="0"
+                  y="0"
+                  width={dims.w}
+                  height={dims.h}
+                  preserveAspectRatio="none"
+                  result="specMap"
+                />
+                <feBlend in="refracted" in2="specMap" mode="screen" />
               </filter>
             </defs>
           </svg>,
@@ -253,8 +300,8 @@ export function LiquidLensBackdrop({
 }
 
 /**
- * Lightweight no-op export kept for App.tsx compatibility now that each optical
- * host renders its own pixel-exact <LiquidLensBackdrop /> instance.
+ * Lightweight no-op kept for App.tsx compatibility; each optical host mounts
+ * its own pixel-exact <LiquidLensBackdrop /> instance.
  */
 export function LiquidGlassFilters() {
   return null;

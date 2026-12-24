@@ -127,9 +127,9 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
       cards.forEach((card) => {
         gsap.fromTo(
           card,
-          { clipPath: 'inset(10% 0% 0% 0% round 28px)', opacity: 0.25 },
+          { clipPath: 'inset(10% 0% 0% 0% round 24px)', opacity: 0.25 },
           {
-            clipPath: 'inset(0% 0% 0% 0% round 28px)',
+            clipPath: 'inset(0% 0% 0% 0% round 24px)',
             opacity: 1,
             duration: 0.78,
             ease: 'power3.out',
@@ -160,19 +160,19 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
       className="relative"
       aria-labelledby="work-heading"
     >
-      {/* Floating refractive Liquid Glass hover cursor pill */}
+      {/* Floating colorless 4mm Liquid Glass hover cursor pill */}
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className={`hidden lg:flex fixed top-0 left-0 z-50 pointer-events-none items-center gap-1.5 rounded-full liquid-glass px-4 py-2 text-xs font-semibold text-[var(--ink)] transition-opacity duration-150 ${
+        className={`hidden lg:flex fixed top-0 left-0 z-50 pointer-events-none items-center gap-1.5 rounded-full liquid-glass px-4 py-2 text-xs font-medium text-[var(--ink)] transition-opacity duration-150 ${
           cursorActive ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
         }`}
       >
         <span className="relative z-[1]">View case</span>
-        <ArrowUpRight className="relative z-[1] w-3.5 h-3.5 text-[var(--accent)]" strokeWidth={2.2} />
+        <ArrowUpRight className="relative z-[1] w-3.5 h-3.5 text-[var(--ink)]" strokeWidth={2} />
       </div>
 
-      {/* Pinned Horizontal Featured Showcase (Desktop) / Vertical Stack (Mobile & Tablet) */}
+      {/* Pinned Horizontal Featured Track (Desktop) / Vertical Stack (Mobile & Tablet) */}
       <div
         ref={pinRef}
         className={`relative ${
@@ -180,23 +180,12 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
         }`}
       >
         <div className="max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 mb-6 lg:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-chip text-xs font-medium mb-3">
-              <span
-                className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]"
-                aria-hidden="true"
-              />
-              <span className="text-[var(--secondary)] tabular-nums">
-                Case Studies · 01 to {displayTotal}
-              </span>
-            </div>
-            <h2
-              id="work-heading"
-              className="font-display text-[clamp(2rem,3.9vw,3.35rem)] font-semibold tracking-[-0.036em] leading-[1.04] text-[var(--ink)]"
-            >
-              Selected Work
-            </h2>
-          </div>
+          <h2
+            id="work-heading"
+            className="font-display text-[clamp(2rem,3.9vw,3.35rem)] font-semibold tracking-[-0.036em] leading-[1.04] text-[var(--ink)]"
+          >
+            Selected Work
+          </h2>
 
           <div className="flex items-center gap-3.5">
             <span className="text-xs font-medium text-[var(--muted)] tabular-nums">
@@ -206,12 +195,12 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
             </span>
             {isPinnedMode && (
               <div
-                className="w-28 h-1.5 rounded-full overflow-hidden bg-[var(--hairline)]"
+                className="w-28 h-[3px] rounded-full overflow-hidden bg-[var(--hairline)]"
                 aria-hidden="true"
               >
                 <div
                   ref={progressRef}
-                  className="h-full w-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-soft)] origin-left"
+                  className="h-full w-full rounded-full bg-gradient-to-r from-[var(--ink)]/90 to-[var(--ink)]/35 origin-left"
                   style={{ transform: 'scaleX(0)' }}
                 />
               </div>
@@ -243,53 +232,48 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
               onPointerMove={updateSpotlight}
               onPointerEnter={() => setCursorActive(true)}
               onPointerLeave={() => setCursorActive(false)}
-              className={`group glass-surface bento-spotlight rounded-[28px] p-4 sm:p-5 flex flex-col gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+              className={`group glass-surface bento-spotlight rounded-[24px] p-5 sm:p-6 flex flex-col gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
                 isPinnedMode
                   ? 'w-[clamp(480px,48vw,680px)] max-h-[calc(100svh-196px)] shrink-0'
                   : ''
               }`}
               aria-label={`Open case study for ${project.title}`}
             >
-              {/* Clean airy header row above media */}
-              <div className="flex items-center justify-between gap-3 px-1">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-xs font-semibold tabular-nums text-[var(--accent)] shrink-0">
-                    {project.index}
-                  </span>
-                  <span className="text-xs font-medium text-[var(--muted)] truncate">
-                    {project.category} · {project.year}
-                  </span>
-                </div>
+              {/* Quiet monochrome metadata row */}
+              <div className="flex items-center justify-between gap-3 px-0.5">
+                <span className="text-xs font-medium text-[var(--muted)] tabular-nums truncate">
+                  {project.index} · {project.category} · {project.year}
+                </span>
                 {project.liveUrl && (
                   <span className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-[var(--ink)] shrink-0">
-                    <span className="relative z-[1] w-1.5 h-1.5 rounded-full bg-[#30D158] shadow-[0_0_8px_rgba(48,209,88,0.8)]" aria-hidden="true" />
+                    <span className="relative z-[1] w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
                     <span className="relative z-[1]">Live</span>
                   </span>
                 )}
               </div>
 
-              {/* Tone-matched MacWindowFrame (object-contain, 100% unclipped) */}
-              <div className="shrink-0 px-1 sm:px-2">
+              {/* Retina-glazed MacWindowFrame (lazy-loaded, object-contain, 100% unclipped) */}
+              <div className="shrink-0 px-0.5 sm:px-1.5">
                 <MacWindowFrame
                   src={project.image}
                   alt={project.imageAlt}
                   title={project.windowLabel}
                   tone={project.backdropTone}
                   isParallax={isPinnedMode}
-                  imgClassName={isPinnedMode ? 'max-h-[250px] xl:max-h-[295px]' : 'max-h-[340px]'}
+                  imgClassName={isPinnedMode ? 'max-h-[248px] xl:max-h-[292px]' : 'max-h-[340px]'}
                 />
               </div>
 
               {/* Card details */}
-              <div className="flex-1 flex flex-col justify-between gap-3 px-1 min-h-0">
+              <div className="flex-1 flex flex-col justify-between gap-3 px-0.5 min-h-0">
                 <div>
                   <div className="flex items-baseline justify-between gap-3 mb-1">
-                    <h3 className="font-display text-xl sm:text-[1.4rem] font-semibold tracking-[-0.028em] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                    <h3 className="font-display text-xl sm:text-[1.4rem] font-semibold tracking-[-0.028em] text-[var(--ink)] transition-opacity group-hover:opacity-85">
                       {project.title}
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--secondary)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--secondary)] group-hover:text-[var(--ink)] transition-colors shrink-0">
                       <span>Inspect</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
                   <p className="text-xs font-medium text-[var(--muted)] mb-2">
@@ -316,7 +300,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
         </div>
       </div>
 
-      {/* Archive Table (06 to 10) inside sleek Liquid Glass surface */}
+      {/* Archive Table (06 to 10) inside carved Optical Quartz surface */}
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pb-20 lg:pb-28 pt-8 lg:pt-14">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
@@ -332,7 +316,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
           </p>
         </div>
 
-        <div className="glass-surface rounded-[28px] overflow-hidden divide-y divide-[var(--hairline)]">
+        <div className="glass-surface rounded-[24px] overflow-hidden divide-y divide-[var(--hairline)]">
           {archive.map((project) => (
             <div
               key={project.id}
@@ -349,16 +333,25 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
               aria-label={`Inspect ${project.title} case study`}
             >
               <div className="md:col-span-4 flex items-center gap-4 min-w-0">
-                <div className="hidden sm:block w-16 aspect-[16/10] rounded-[12px] overflow-hidden shrink-0 border border-[var(--hairline)] bg-white">
+                <div className="relative hidden sm:block w-16 aspect-[16/10] rounded-[10px] overflow-hidden shrink-0 border border-[var(--hairline)] bg-[var(--surface-solid)]">
                   <img
                     src={project.image}
                     alt={project.imageAlt}
                     loading="lazy"
-                    className={`w-full h-full ${project.id === 'planex' ? 'object-contain p-1' : 'object-cover object-top'}`}
+                    decoding="async"
+                    className={`w-full h-full ${project.id === 'planex' ? 'object-contain p-1 bg-white' : 'object-cover object-top'}`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(128deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 42%)'
+                    }}
                   />
                 </div>
                 <div className="flex items-baseline gap-3 min-w-0">
-                  <span className="text-xs font-semibold tabular-nums text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors shrink-0">
+                  <span className="text-xs font-medium tabular-nums text-[var(--muted)] group-hover:text-[var(--ink)] transition-colors shrink-0">
                     {project.index}
                   </span>
                   <span className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--ink)] group-hover:translate-x-0.5 transition-transform truncate">
@@ -376,7 +369,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
               </div>
 
               <div
-                className="md:col-span-3 flex items-center md:justify-end gap-2"
+                className="md:col-span-3 flex items-center md:justify-end gap-2.5"
                 onClick={(e) => e.stopPropagation()}
               >
                 {project.liveUrl && (
@@ -384,7 +377,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                     href={project.liveUrl}
                     target={/^https?:/.test(project.liveUrl) ? '_blank' : undefined}
                     rel={/^https?:/.test(project.liveUrl) ? 'noopener noreferrer' : undefined}
-                    className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] hover:text-[var(--accent)]"
+                    className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] transition-opacity hover:opacity-85"
                     aria-label={`Open live demo for ${project.title}`}
                   >
                     <span className="relative z-[1]">Live</span>
@@ -396,7 +389,7 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium hover:text-[var(--ink)] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
                     aria-label={`Open GitHub repository for ${project.title}`}
                   >
                     <Github className="w-3.5 h-3.5" />

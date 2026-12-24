@@ -5,87 +5,66 @@ export interface AmbientBackgroundProps {
 }
 
 /**
- * Sculpted macOS Tahoe / iOS 26 caustic aurora ribbon wallpaper.
- * Renders rich luminous sapphire, cyan, iris, and pearl crests behind the
- * navbar and hero live dock at scrollY = 0 so edge refraction reads vividly.
+ * Colorless architectural optical studio backdrop.
+ * Fine calibration grid hairlines, subtle concentric lens arcs, and soft
+ * warm-ivory / cool-platinum studio softbox light bands give floating glass
+ * crisp monochrome geometry to refract without blue wash.
  */
 export function AmbientBackground({ scoped = false }: AmbientBackgroundProps) {
   const { theme } = useMotion();
   const isLight = theme === 'light';
 
+  const lineColor = isLight ? 'rgba(14, 16, 21, 0.042)' : 'rgba(255, 255, 255, 0.042)';
+  const arcColor = isLight ? 'rgba(14, 16, 21, 0.065)' : 'rgba(255, 255, 255, 0.065)';
+
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none ${scoped ? 'absolute' : 'fixed'} inset-0 z-0 overflow-hidden transition-colors duration-500`}
+      className={`pointer-events-none ${scoped ? 'absolute' : 'fixed'} inset-0 z-0 overflow-hidden transition-colors duration-300`}
       style={{
-        background: isLight
-          ? 'linear-gradient(155deg, #F3F8FF 0%, #E7F0FC 44%, #EDF3FA 76%, #E4EEFA 100%)'
-          : 'linear-gradient(160deg, #040711 0%, #060B1A 45%, #050914 78%, #03060E 100%)'
+        backgroundColor: isLight ? '#F3F4F7' : '#08090C'
       }}
     >
-      {/* Top Sapphire Aurora Band (sweeps directly under the floating pill navbar) */}
+      {/* Precision Architectural Calibration Hairline Grid */}
       <div
-        className="aurora-ribbon-a absolute -top-[14%] -left-[12%] h-[42vh] w-[96vw] rounded-[100%] will-change-transform"
+        className="absolute inset-0"
         style={{
-          background: isLight
-            ? 'linear-gradient(110deg, rgba(10, 132, 255, 0.34) 0%, rgba(56, 189, 248, 0.40) 42%, rgba(99, 102, 241, 0.24) 76%, rgba(255, 255, 255, 0) 100%)'
-            : 'linear-gradient(110deg, rgba(10, 132, 255, 0.56) 0%, rgba(90, 200, 250, 0.42) 38%, rgba(99, 102, 241, 0.34) 74%, rgba(4, 7, 17, 0) 100%)',
-          filter: 'blur(42px)'
+          backgroundImage: `linear-gradient(to right, ${lineColor} 1px, transparent 1px), linear-gradient(to bottom, ${lineColor} 1px, transparent 1px)`,
+          backgroundSize: '88px 88px'
         }}
       />
 
-      {/* Right Glacier Cyan Caustic Ribbon (sweeps behind Hero Live Workbench Dock) */}
-      <div
-        className="aurora-ribbon-b absolute top-[6%] -right-[16%] h-[58vh] w-[72vw] rounded-[100%] will-change-transform"
-        style={{
-          background: isLight
-            ? 'linear-gradient(135deg, rgba(56, 189, 248, 0.42) 0%, rgba(14, 165, 233, 0.30) 46%, rgba(129, 140, 248, 0.26) 80%, transparent 100%)'
-            : 'linear-gradient(135deg, rgba(90, 200, 250, 0.48) 0%, rgba(10, 132, 255, 0.46) 44%, rgba(99, 102, 241, 0.36) 78%, transparent 100%)',
-          filter: 'blur(38px)'
-        }}
-      />
+      {/* Concentric Optical Lens Arcs */}
+      <svg
+        className="absolute -right-[14%] top-[10%] h-[92vh] w-[92vh] opacity-90"
+        viewBox="0 0 800 800"
+        fill="none"
+      >
+        <circle cx="400" cy="400" r="220" stroke={arcColor} strokeWidth="1" />
+        <circle cx="400" cy="400" r="330" stroke={arcColor} strokeWidth="1" strokeDasharray="3 7" />
+        <circle cx="400" cy="400" r="395" stroke={arcColor} strokeWidth="0.75" />
+      </svg>
 
-      {/* Deep Iris & Pearl Mid-Page Swell */}
+      {/* Angled Warm-Ivory Studio Softbox Band */}
       <div
-        className="aurora-ribbon-c absolute top-[34%] -left-[18%] h-[54vh] w-[88vw] rounded-[100%] will-change-transform"
+        className="studio-band-drift absolute -top-[10%] left-[8%] h-[34vh] w-[86vw] rounded-full will-change-transform"
         style={{
           background: isLight
-            ? 'linear-gradient(95deg, rgba(99, 102, 241, 0.22) 0%, rgba(56, 189, 248, 0.28) 45%, rgba(255, 255, 255, 0.85) 85%, transparent 100%)'
-            : 'linear-gradient(95deg, rgba(99, 102, 241, 0.32) 0%, rgba(10, 132, 255, 0.30) 46%, rgba(90, 200, 250, 0.16) 82%, transparent 100%)',
-          filter: 'blur(46px)'
-        }}
-      />
-
-      {/* Diagonal Caustic Light Crest 1 (sharper optical highlight for refraction bends) */}
-      <div
-        className="caustic-crest-a absolute -top-[4%] left-[12%] h-[18vh] w-[78vw] rounded-full will-change-transform"
-        style={{
-          background: isLight
-            ? 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.92) 32%, rgba(125, 211, 252, 0.72) 56%, rgba(99, 102, 241, 0.38) 78%, transparent 100%)'
-            : 'linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 28%, rgba(90, 200, 250, 0.56) 54%, rgba(10, 132, 255, 0.42) 76%, transparent 100%)',
-          filter: 'blur(18px)'
-        }}
-      />
-
-      {/* Diagonal Caustic Light Crest 2 (frames right hero dock edge & lower sections) */}
-      <div
-        className="caustic-crest-b absolute top-[48%] right-[-8%] h-[16vh] w-[66vw] rounded-full will-change-transform"
-        style={{
-          background: isLight
-            ? 'linear-gradient(90deg, transparent 0%, rgba(14, 165, 233, 0.48) 38%, rgba(255, 255, 255, 0.90) 64%, rgba(129, 140, 248, 0.30) 86%, transparent 100%)'
-            : 'linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.38) 32%, rgba(90, 200, 250, 0.48) 58%, rgba(226, 242, 255, 0.26) 80%, transparent 100%)',
-          filter: 'blur(20px)'
-        }}
-      />
-
-      {/* Lower Ocean Horizon Glow */}
-      <div
-        className="absolute -bottom-[16%] left-[14%] h-[44vh] w-[76vw] rounded-[100%]"
-        style={{
-          background: isLight
-            ? 'radial-gradient(ellipse at center, rgba(56, 189, 248, 0.30) 0%, rgba(191, 219, 254, 0.24) 48%, transparent 74%)'
-            : 'radial-gradient(ellipse at center, rgba(10, 132, 255, 0.28) 0%, rgba(30, 58, 138, 0.20) 50%, transparent 74%)',
+            ? 'linear-gradient(95deg, transparent 0%, rgba(255, 250, 240, 0.85) 36%, rgba(255, 255, 255, 0.92) 64%, transparent 100%)'
+            : 'linear-gradient(95deg, transparent 0%, rgba(255, 243, 226, 0.085) 34%, rgba(230, 238, 248, 0.075) 66%, transparent 100%)',
           filter: 'blur(48px)'
+        }}
+      />
+
+      {/* Angled Cool-Platinum Studio Softbox Band */}
+      <div
+        className="studio-band-drift absolute bottom-[4%] -right-[8%] h-[30vh] w-[72vw] rounded-full will-change-transform"
+        style={{
+          background: isLight
+            ? 'linear-gradient(95deg, transparent 0%, rgba(214, 224, 240, 0.52) 42%, rgba(255, 255, 255, 0.85) 72%, transparent 100%)'
+            : 'linear-gradient(95deg, transparent 0%, rgba(220, 232, 248, 0.07) 40%, rgba(184, 225, 255, 0.055) 70%, transparent 100%)',
+          filter: 'blur(52px)',
+          animationDirection: 'reverse'
         }}
       />
     </div>

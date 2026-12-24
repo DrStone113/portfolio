@@ -115,7 +115,7 @@ export function AskKhangWidget() {
       {/* Header Bar */}
       <div className="flex items-center justify-between gap-2 pb-1">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)]/14 text-[var(--accent)]">
+          <div className="glass-chip flex h-8 w-8 items-center justify-center rounded-[10px] text-[var(--ink)]">
             <Terminal className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
@@ -130,10 +130,10 @@ export function AskKhangWidget() {
           <span
             className={`h-1.5 w-1.5 rounded-full ${
               loading
-                ? 'bg-[var(--accent-soft)]'
+                ? 'bg-[var(--ink)]/70'
                 : mode === 'Live AI'
                   ? 'bg-[#30D158]'
-                  : 'bg-[var(--accent)]'
+                  : 'bg-[var(--muted)]'
             }`}
             aria-hidden="true"
           />
@@ -143,10 +143,10 @@ export function AskKhangWidget() {
 
       {/* Inset Monospace Terminal Output Well */}
       <div
-        className="inset-well font-mono-tech flex-1 overflow-y-auto rounded-[18px] p-4 text-[12.5px] leading-relaxed text-[var(--secondary)]"
+        className="inset-well font-mono-tech flex-1 overflow-y-auto rounded-[16px] p-4 text-[12.5px] leading-relaxed text-[var(--secondary)]"
         aria-live="polite"
       >
-        <span className="text-[var(--accent)]">&gt; </span>
+        <span className="text-[var(--ink)]">&gt; </span>
         {answer}
       </div>
 

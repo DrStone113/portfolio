@@ -24,7 +24,6 @@ export function Navbar() {
     opacity: 0
   });
 
-  // Track active section cleanly via scroll position
   useEffect(() => {
     const updateActive = () => {
       const probeY = window.scrollY + window.innerHeight * 0.34;
@@ -41,7 +40,6 @@ export function Navbar() {
         }
       }
       if (window.scrollY < 260) current = '';
-      // Ensure Contact highlights near bottom
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (maxScroll > 0 && window.scrollY >= maxScroll - 120) current = 'contact';
       setActiveId(current);
@@ -56,7 +54,6 @@ export function Navbar() {
     };
   }, []);
 
-  // Measure sliding translucent active capsule inside desktop nav
   useEffect(() => {
     const navEl = navRef.current;
     const activeEl = activeId ? linkRefs.current[activeId] : null;
@@ -83,37 +80,44 @@ export function Navbar() {
     e.preventDefault();
     setMenuOpen(false);
     if (id) setActiveId(id);
-    scrollTo(href, { offset: -84 });
+    scrollTo(href, { offset: -80 });
   };
 
   const shortClock = clock.slice(0, 5);
+  const isLight = theme === 'light';
 
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-3.5 z-50 flex justify-center px-3 sm:px-5">
         <div
           onPointerMove={handlePointerMove}
-          className="liquid-glass liquid-glass-nav has-liquid-lens pointer-events-auto flex h-[54px] w-[min(100%,960px)] items-center justify-between gap-2 rounded-full px-3 sm:px-4"
+          className="liquid-glass liquid-glass-nav has-liquid-lens pointer-events-auto flex h-[50px] w-[min(100%,940px)] items-center justify-between gap-2 rounded-full px-2.5 sm:px-3.5"
         >
-          <LiquidLensBackdrop radius={27} bezelPx={16} scale={24} preBlur={1.6} />
+          <LiquidLensBackdrop radius={25} bezelPx={18} scale={30} preBlur={1.1} />
           <span className="liquid-sheen-layer" aria-hidden="true" />
 
-          {/* Brand Pill */}
+          {/* Etched-glass monogram square + brand */}
           <a
             href="#hero"
             onClick={(e) => handleLink(e, '#hero', '')}
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1 pr-2.5 transition-colors hover:bg-white/[0.10]"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full py-1 pl-0.5 pr-2.5 transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
           >
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#5AC8FA] to-[#0A84FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_4px_12px_rgba(10,132,255,0.45)]">
-              <span className="h-2 w-2 rounded-full bg-white" />
+            <span
+              className={`flex h-[26px] w-[26px] items-center justify-center rounded-[8px] border text-[9px] font-semibold tracking-[-0.03em] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] ${
+                isLight
+                  ? 'border-black/[0.12] bg-white/80 text-[#0E1015]'
+                  : 'border-white/[0.22] bg-white/[0.08] text-[#F4F5F8]'
+              }`}
+            >
+              TNK
             </span>
-            <span className="font-display text-sm font-semibold tracking-[-0.02em] text-[var(--ink)]">
+            <span className="font-display text-[13.5px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
               Khang
             </span>
           </a>
 
-          {/* Primary Links with Sliding Liquid Glass Active Capsule */}
-          <nav ref={navRef} aria-label="Primary" className="relative hidden items-center gap-1 lg:flex">
+          {/* Primary Links with tactile colorless sliding capsule */}
+          <nav ref={navRef} aria-label="Primary" className="relative hidden items-center gap-0.5 lg:flex">
             <span
               aria-hidden="true"
               className="nav-active-capsule pointer-events-none absolute top-0 bottom-0 left-0 rounded-full"
@@ -133,7 +137,7 @@ export function Navbar() {
                   }}
                   href={item.href}
                   onClick={(e) => handleLink(e, item.href, item.id)}
-                  className={`relative z-10 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-200 ${
+                  className={`relative z-10 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                     isActive
                       ? 'text-[var(--ink)]'
                       : 'text-[var(--secondary)] hover:text-[var(--ink)]'
@@ -146,8 +150,8 @@ export function Navbar() {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
-            <span className="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium tabular-nums text-[var(--secondary)] md:inline-flex">
+          <div className="flex shrink-0 items-center gap-1">
+            <span className="hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium tabular-nums text-[var(--secondary)] md:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" />
               <span>
                 {portfolio.profile.cityShort} &middot; {shortClock}
@@ -157,9 +161,9 @@ export function Navbar() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-white/[0.14]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-black/[0.06] dark:hover:bg-white/[0.12]"
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              title={theme === 'dark' ? 'Tahoe Light' : 'Midnight Ocean'}
+              title={theme === 'dark' ? 'Optical Quartz' : 'Obsidian Studio'}
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -167,7 +171,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={togglePaused}
-              className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-[var(--ink)] transition-colors hover:bg-white/[0.14]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-[var(--ink)] transition-colors hover:bg-black/[0.06] dark:hover:bg-white/[0.12]"
               aria-label={paused ? 'Play motion' : 'Pause motion'}
             >
               {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
@@ -177,7 +181,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-white/[0.14] lg:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-black/[0.06] dark:hover:bg-white/[0.12] lg:hidden"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
             >
@@ -189,8 +193,8 @@ export function Navbar() {
 
       {/* Rounded Frosted Mobile Dropdown */}
       {menuOpen && (
-        <div className="fixed inset-x-3 top-[74px] z-50 sm:inset-x-5 lg:hidden">
-          <div className="liquid-glass liquid-glass-panel rounded-[28px] p-3">
+        <div className="fixed inset-x-3 top-[70px] z-50 sm:inset-x-5 lg:hidden">
+          <div className="liquid-glass liquid-glass-panel rounded-[26px] p-3">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
                 <a
@@ -199,8 +203,8 @@ export function Navbar() {
                   onClick={(e) => handleLink(e, item.href, item.id)}
                   className={`rounded-full px-4 py-3 text-[15px] font-medium transition-colors ${
                     activeId === item.id
-                      ? 'bg-white/[0.16] text-[var(--ink)]'
-                      : 'text-[var(--ink)] hover:bg-white/[0.10]'
+                      ? 'bg-[var(--chip-bg)] text-[var(--ink)]'
+                      : 'text-[var(--ink)] hover:bg-[var(--chip-bg)]'
                   }`}
                 >
                   {item.label}
@@ -211,8 +215,8 @@ export function Navbar() {
               <span>
                 {portfolio.profile.cityShort} &middot; {clock} {portfolio.profile.tzLabel}
               </span>
-              <span className="text-[var(--accent)]">
-                {theme === 'dark' ? 'Midnight Ocean' : 'Tahoe Light'}
+              <span className="text-[var(--ink)]">
+                {theme === 'dark' ? 'Obsidian Studio' : 'Optical Quartz'}
               </span>
             </div>
           </div>

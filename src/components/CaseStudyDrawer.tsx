@@ -98,12 +98,12 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
       <aside
         ref={panelRef}
         style={{ background: 'var(--drawer-bg)' }}
-        className="relative z-10 flex h-[100svh] w-full max-w-[820px] flex-col overflow-hidden rounded-l-[32px] border-l border-[var(--surface-border)] text-[var(--ink)] shadow-[-28px_0_90px_rgba(0,0,0,0.44)] backdrop-blur-2xl"
+        className="relative z-10 flex h-[100svh] w-full max-w-[820px] flex-col overflow-hidden rounded-l-[28px] border-l border-[var(--surface-border)] text-[var(--ink)] shadow-[-28px_0_90px_rgba(0,0,0,0.44)] backdrop-blur-2xl"
       >
         {/* Top Header */}
         <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--hairline)] px-6 py-4 md:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="glass-chip tabular-nums shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]">
+            <span className="glass-chip tabular-nums shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium text-[var(--ink)]">
               {project.index}
             </span>
             <span className="truncate text-xs font-medium text-[var(--secondary)]">
@@ -243,17 +243,17 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
               </div>
 
               {mediaMode === 'sandbox' && hasSandbox && project.liveUrl ? (
-                <div className="overflow-hidden rounded-[24px] border border-[var(--surface-border)] bg-[var(--well-bg)]">
+                <div className="overflow-hidden rounded-[20px] border border-[var(--surface-border)] bg-[var(--well-bg)]">
                   <div className="flex items-center justify-between border-b border-[var(--hairline)] px-4 py-2.5">
                     <span className="inline-flex items-center gap-2 text-xs font-medium text-[var(--ink)]">
-                      <span className="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#30D158]" aria-hidden="true" />
                       {project.title}
                     </span>
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--secondary)] hover:text-[var(--ink)]"
                     >
                       <span>Open tab</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -266,7 +266,7 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                         className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[var(--well-bg)] text-sm font-medium text-[var(--secondary)]"
                       >
                         <span
-                          className="h-6 w-6 rounded-full border-2 border-[var(--accent)]/30 border-t-[var(--accent)] animate-spin"
+                          className="h-6 w-6 rounded-full border-2 border-[var(--hairline)] border-t-[var(--ink)] animate-spin"
                           aria-hidden="true"
                         />
                         <span>Loading live sandbox...</span>
@@ -344,7 +344,7 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
           {/* Problem & Architecture */}
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             <section className="inset-well rounded-[20px] p-5">
-              <h3 className="text-xs font-semibold text-[var(--accent)]">
+              <h3 className="text-xs font-semibold text-[var(--ink)]">
                 Problem
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--secondary)]">
@@ -353,7 +353,7 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
             </section>
 
             <section className="inset-well rounded-[20px] p-5">
-              <h3 className="text-xs font-semibold text-[var(--accent)]">
+              <h3 className="text-xs font-semibold text-[var(--ink)]">
                 Architecture
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[var(--secondary)]">
@@ -375,7 +375,7 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                     className="flex items-start gap-3 text-sm leading-relaxed text-[var(--secondary)]"
                   >
                     <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--secondary)]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>

@@ -7,47 +7,34 @@ export interface MacWindowFrameProps {
   title: string;
   tone?: BackdropTone;
   eager?: boolean;
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
   isParallax?: boolean;
   className?: string;
   imgClassName?: string;
 }
 
-const DARK_TONE_BACKDROPS: Record<BackdropTone, string> = {
-  ocean:
-    'radial-gradient(90% 85% at 15% 15%, rgba(10, 132, 255, 0.34) 0%, rgba(30, 58, 110, 0.26) 48%, rgba(10, 18, 36, 0.72) 100%)',
-  teal:
-    'radial-gradient(90% 85% at 20% 10%, rgba(45, 212, 191, 0.28) 0%, rgba(14, 116, 144, 0.24) 50%, rgba(10, 22, 34, 0.62) 100%)',
-  emerald:
-    'radial-gradient(90% 85% at 85% 15%, rgba(16, 185, 129, 0.26) 0%, rgba(6, 95, 70, 0.22) 48%, rgba(10, 20, 28, 0.64) 100%)',
-  amber:
-    'radial-gradient(90% 85% at 18% 12%, rgba(251, 146, 60, 0.28) 0%, rgba(120, 53, 15, 0.20) 48%, rgba(18, 20, 30, 0.62) 100%)',
-  indigo:
-    'radial-gradient(90% 85% at 50% 10%, rgba(56, 189, 248, 0.28) 0%, rgba(30, 58, 138, 0.26) 50%, rgba(10, 14, 28, 0.70) 100%)',
-  rose:
-    'radial-gradient(90% 85% at 80% 15%, rgba(244, 114, 182, 0.22) 0%, rgba(225, 29, 72, 0.16) 48%, rgba(16, 18, 30, 0.62) 100%)',
-  slate:
-    'radial-gradient(90% 85% at 25% 15%, rgba(148, 163, 184, 0.28) 0%, rgba(51, 65, 85, 0.26) 50%, rgba(15, 23, 42, 0.68) 100%)',
-  titanium:
-    'radial-gradient(90% 85% at 50% 0%, rgba(226, 232, 240, 0.26) 0%, rgba(100, 116, 139, 0.22) 50%, rgba(15, 23, 42, 0.66) 100%)'
+const DARK_STAGE_BACKDROPS: Record<BackdropTone, string> = {
+  ocean: 'linear-gradient(155deg, #12151C 0%, #0D1017 100%)',
+  teal: 'linear-gradient(155deg, #111618 0%, #0C1013 100%)',
+  emerald: 'linear-gradient(155deg, #111715 0%, #0C100F 100%)',
+  amber: 'linear-gradient(155deg, #171411 0%, #100E0C 100%)',
+  indigo: 'linear-gradient(155deg, #12141C 0%, #0C0E15 100%)',
+  rose: 'linear-gradient(155deg, #171215 0%, #100C0E 100%)',
+  slate: 'linear-gradient(155deg, #13151B 0%, #0E1015 100%)',
+  titanium: 'linear-gradient(155deg, #15171E 0%, #0E1015 100%)'
 };
 
-const LIGHT_TONE_BACKDROPS: Record<BackdropTone, string> = {
-  ocean:
-    'radial-gradient(95% 85% at 15% 10%, rgba(186, 224, 255, 0.92) 0%, rgba(219, 237, 254, 0.86) 48%, rgba(232, 241, 251, 0.92) 100%)',
-  teal:
-    'radial-gradient(95% 85% at 20% 10%, rgba(190, 242, 238, 0.90) 0%, rgba(217, 245, 249, 0.86) 50%, rgba(232, 243, 248, 0.92) 100%)',
-  emerald:
-    'radial-gradient(95% 85% at 85% 12%, rgba(198, 244, 222, 0.90) 0%, rgba(221, 245, 236, 0.86) 50%, rgba(232, 243, 241, 0.92) 100%)',
-  amber:
-    'radial-gradient(95% 85% at 18% 12%, rgba(254, 232, 206, 0.92) 0%, rgba(249, 239, 226, 0.86) 50%, rgba(238, 240, 244, 0.92) 100%)',
-  indigo:
-    'radial-gradient(95% 85% at 50% 8%, rgba(204, 226, 255, 0.92) 0%, rgba(224, 236, 253, 0.88) 52%, rgba(234, 241, 250, 0.94) 100%)',
-  rose:
-    'radial-gradient(95% 85% at 80% 14%, rgba(253, 224, 233, 0.90) 0%, rgba(248, 233, 239, 0.86) 50%, rgba(237, 240, 246, 0.92) 100%)',
-  slate:
-    'radial-gradient(95% 85% at 25% 14%, rgba(218, 227, 239, 0.92) 0%, rgba(231, 237, 245, 0.88) 50%, rgba(238, 242, 248, 0.94) 100%)',
-  titanium:
-    'radial-gradient(95% 85% at 50% 0%, rgba(241, 245, 249, 0.96) 0%, rgba(226, 234, 244, 0.88) 52%, rgba(235, 241, 248, 0.94) 100%)'
+const LIGHT_STAGE_BACKDROPS: Record<BackdropTone, string> = {
+  ocean: 'linear-gradient(155deg, #EAEEF4 0%, #E1E6EE 100%)',
+  teal: 'linear-gradient(155deg, #E8F0F0 0%, #DFE8E9 100%)',
+  emerald: 'linear-gradient(155deg, #E8F0EC 0%, #DFE8E4 100%)',
+  amber: 'linear-gradient(155deg, #F1ECE6 0%, #E8E2DC 100%)',
+  indigo: 'linear-gradient(155deg, #EBEDF4 0%, #E1E5EE 100%)',
+  rose: 'linear-gradient(155deg, #F1EBEE 0%, #E9E2E6 100%)',
+  slate: 'linear-gradient(155deg, #EBEEF3 0%, #E2E6ED 100%)',
+  titanium: 'linear-gradient(155deg, #EEF0F4 0%, #E4E7ED 100%)'
 };
 
 export function MacWindowFrame({
@@ -56,6 +43,9 @@ export function MacWindowFrame({
   title,
   tone = 'titanium',
   eager = false,
+  fetchPriority,
+  width,
+  height,
   isParallax = false,
   className = '',
   imgClassName = ''
@@ -65,47 +55,77 @@ export function MacWindowFrame({
 
   return (
     <div
-      className={`relative flex items-center justify-center overflow-hidden rounded-[20px] border px-5 py-4 transition-colors duration-300 sm:px-6 sm:py-5 ${
-        isLight ? 'border-white/90' : 'border-white/[0.12]'
+      className={`relative flex items-center justify-center overflow-hidden rounded-[16px] border p-2.5 transition-colors duration-300 sm:p-3.5 ${
+        isLight ? 'border-black/[0.07]' : 'border-white/[0.10]'
       } ${className}`}
-      style={{ background: isLight ? LIGHT_TONE_BACKDROPS[tone] : DARK_TONE_BACKDROPS[tone] }}
+      style={{ background: isLight ? LIGHT_STAGE_BACKDROPS[tone] : DARK_STAGE_BACKDROPS[tone] }}
     >
-      {/* Soft top glass bounce */}
+      {/* Top physical edge highlight */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${
-          isLight ? 'via-white/95' : 'via-white/35'
+          isLight ? 'via-white/95' : 'via-white/30'
         } to-transparent`}
       />
 
       <div
         data-parallax-window={isParallax ? 'true' : undefined}
-        className={`flex w-full max-w-[97%] flex-col overflow-hidden rounded-[14px] border bg-white will-change-transform ${
+        className={`relative flex w-full max-w-[98%] flex-col overflow-hidden rounded-[11px] border will-change-transform ${
           isLight
-            ? 'border-slate-900/[0.08] shadow-[0_14px_34px_-12px_rgba(15,23,42,0.18)]'
-            : 'border-white/[0.22] shadow-[0_18px_44px_-10px_rgba(0,0,0,0.38)]'
+            ? 'border-black/[0.09] bg-white shadow-[0_14px_34px_-14px_rgba(14,16,21,0.20)]'
+            : 'border-white/[0.16] bg-[#101218] shadow-[0_18px_46px_-14px_rgba(0,0,0,0.62)]'
         }`}
       >
-        {/* Translucent macOS Tahoe Titlebar */}
-        <div className="relative flex h-7 shrink-0 items-center bg-[#F1F5F9]/92 px-3 backdrop-blur-md border-b border-slate-900/[0.08]">
+        {/* Adaptive macOS Display Titlebar */}
+        <div
+          className={`relative flex h-7 shrink-0 items-center border-b px-3 ${
+            isLight
+              ? 'border-black/[0.07] bg-[#F2F3F6] text-[#454B57]'
+              : 'border-white/[0.08] bg-[#15171E] text-[#B0B6C3]'
+          }`}
+        >
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#28C840] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.12)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.16)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.16)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28C840] shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.16)]" />
           </div>
-          <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 truncate max-w-[60%] text-[11px] font-medium tracking-[-0.01em] text-slate-600">
+          <span className="pointer-events-none absolute left-1/2 max-w-[60%] -translate-x-1/2 truncate text-[11px] font-medium tracking-[-0.01em]">
             {title}
           </span>
         </div>
 
-        {/* Uncropped real screenshot viewport */}
-        <div className="relative flex w-full items-center justify-center bg-white">
+        {/* Display Screenshot Surface + Physical Screen Glass Glaze */}
+        <div className={`relative flex w-full items-center justify-center overflow-hidden ${isLight ? 'bg-white' : 'bg-[#0E1015]'}`}>
           <img
             src={src}
             alt={alt}
+            width={width}
+            height={height}
             loading={eager ? 'eager' : 'lazy'}
+            fetchPriority={fetchPriority}
             decoding="async"
-            className={`block h-auto max-h-full w-full object-contain ${imgClassName}`}
+            className={`block h-auto max-h-full w-full ${
+              isLight ? 'object-contain' : 'object-contain brightness-[0.96] contrast-[1.02]'
+            } ${imgClassName}`}
+          />
+          {/* Subtle diagonal softbox screen glass glaze */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: isLight
+                ? 'linear-gradient(128deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 36%, transparent 56%)'
+                : 'linear-gradient(128deg, rgba(255,255,255,0.085) 0%, rgba(255,255,255,0.02) 34%, transparent 54%)'
+            }}
+          />
+          {/* Inner 1px glass lip */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 ${
+              isLight
+                ? 'shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]'
+                : 'shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]'
+            }`}
           />
         </div>
       </div>

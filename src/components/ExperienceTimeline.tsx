@@ -13,7 +13,7 @@ export function ExperienceTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackWrapRef = useRef<HTMLDivElement>(null);
   const lineFillRef = useRef<HTMLDivElement>(null);
-  const { reducedMotion, paused } = useMotion();
+  const { reducedMotion, paused, theme } = useMotion();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -81,6 +81,10 @@ export function ExperienceTimeline() {
   }, [reducedMotion, paused]);
 
   const timeline = portfolio.timeline;
+  const filamentGradient =
+    theme === 'light'
+      ? 'linear-gradient(180deg, #0E1015 0%, rgba(14, 16, 21, 0.28) 100%)'
+      : 'linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(220, 235, 255, 0.38) 100%)';
 
   return (
     <section
@@ -93,13 +97,6 @@ export function ExperienceTimeline() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Sticky left header */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-chip text-xs font-medium mb-5">
-              <span
-                className="w-2 h-2 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]"
-                aria-hidden="true"
-              />
-              <span className="text-[var(--secondary)]">Education & Research</span>
-            </div>
             <h2
               id="timeline-heading"
               className="font-display text-[clamp(2rem,3.6vw,3.1rem)] font-semibold tracking-[-0.036em] leading-[1.06] text-[var(--ink)] mb-4"
@@ -111,19 +108,20 @@ export function ExperienceTimeline() {
             </p>
           </div>
 
-          {/* Scroll-Drawn Sapphire to Cyan Vertical Timeline */}
+          {/* Scroll-Drawn Silver-White Optical Glass Filament */}
           <div ref={trackWrapRef} className="lg:col-span-8 relative pl-9 sm:pl-12">
-            {/* Soft background rail */}
+            {/* Subtle background rail */}
             <div
-              className="absolute left-[9px] sm:left-[11px] top-3 bottom-3 w-[2px] rounded-full bg-[var(--hairline)]"
+              className="absolute left-[9px] sm:left-[11px] top-3 bottom-3 w-[1.5px] rounded-full bg-[var(--hairline)]"
               aria-hidden="true"
             />
-            {/* Animated Apple Blue to Ice Cyan beam */}
+            {/* Animated precision optical filament */}
             <div
               ref={lineFillRef}
-              className="absolute left-[9px] sm:left-[11px] top-3 bottom-3 w-[2px] rounded-full origin-top shadow-[0_0_12px_rgba(10,132,255,0.45)]"
+              className="absolute left-[9px] sm:left-[11px] top-3 bottom-3 w-[2px] rounded-full origin-top"
               style={{
-                background: 'linear-gradient(180deg, var(--accent) 0%, var(--accent-soft) 100%)',
+                background: filamentGradient,
+                boxShadow: theme === 'light' ? 'none' : '0 0 12px rgba(255, 255, 255, 0.24)',
                 transform: reducedMotion || paused ? 'scaleY(1)' : 'scaleY(0)'
               }}
               aria-hidden="true"
@@ -136,22 +134,26 @@ export function ExperienceTimeline() {
                   data-timeline-item
                   className="relative"
                 >
-                  {/* Circular refractive Liquid Glass node on rail */}
+                  {/* Circular 4mm double-bevel colorless Liquid Glass node */}
                   <span
                     data-timeline-dot
                     data-active={reducedMotion || paused ? 'true' : 'false'}
                     aria-hidden="true"
-                    className="liquid-glass absolute -left-9 sm:-left-12 top-7 w-[20px] h-[20px] sm:w-[24px] sm:h-[24px] rounded-full flex items-center justify-center transition-all duration-300 data-[active=true]:shadow-[0_0_18px_rgba(10,132,255,0.60)]"
+                    className={`liquid-glass absolute -left-9 sm:-left-12 top-7 w-[20px] h-[20px] sm:w-[24px] sm:h-[24px] rounded-full flex items-center justify-center transition-all duration-300 ${
+                      theme === 'light'
+                        ? 'data-[active=true]:shadow-[0_4px_14px_rgba(14,16,21,0.18)]'
+                        : 'data-[active=true]:shadow-[0_0_16px_rgba(255,255,255,0.32)]'
+                    }`}
                   >
-                    <span className="relative z-[1] w-[7px] h-[7px] sm:w-[8px] sm:h-[8px] rounded-full bg-[var(--muted)]/50 transition-colors duration-300 [[data-active=true]_&]:bg-[var(--accent)]" />
+                    <span className="relative z-[1] w-[6px] h-[6px] sm:w-[7px] sm:h-[7px] rounded-full bg-[var(--muted)]/45 transition-colors duration-300 [[data-active=true]_&]:bg-[var(--ink)]" />
                   </span>
 
                   <div
                     onPointerMove={updateSpotlight}
-                    className="glass-surface bento-spotlight rounded-[28px] p-6 sm:p-8"
+                    className="glass-surface bento-spotlight rounded-[24px] p-6 sm:p-8"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-semibold tabular-nums text-[var(--accent)]">
+                      <span className="text-xs font-medium tabular-nums text-[var(--muted)]">
                         {entry.period}
                       </span>
                       <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-medium">
@@ -178,7 +180,7 @@ export function ExperienceTimeline() {
                           className="text-xs sm:text-[13px] font-medium text-[var(--ink)]/90 flex items-start gap-2.5"
                         >
                           <span
-                            className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                            className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--secondary)] shrink-0"
                             aria-hidden="true"
                           />
                           <span>{item}</span>
