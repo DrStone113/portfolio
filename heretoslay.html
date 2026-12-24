@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Here to Slay Online — Case Study</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="case-study.css?v=2" />
+</head>
+<body>
+  <header class="cs-nav">
+    <div class="cs-nav__inner">
+      <a class="cs-back" href="index.html#applications">← Back to portfolio</a>
+      <span class="cs-nav__title">Here to Slay Online</span>
+      <a class="cs-nav__link" href="index.html#applications">Applications</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cs-hero">
+      <div class="cs-container">
+        <p class="cs-kicker">Multiplayer Card Room Engine · 2025</p>
+        <h1 class="cs-title">Here to Slay Online</h1>
+        <p class="cs-lead">
+          Browser-based multiplayer room engine bringing turn-based card game resolution, live lobby synchronization, and table interaction to the web using React 18, Zustand, Tailwind CSS, and Socket.IO.
+        </p>
+
+        <div class="cs-actions">
+          <a class="cs-btn cs-btn--primary" href="demos/heretoslay/">Play demo</a>
+          <a class="cs-btn" href="index.html#applications">Back to Applications</a>
+        </div>
+
+        <ul class="cs-tags">
+          <li>React 18</li>
+          <li>Zustand</li>
+          <li>Tailwind CSS</li>
+          <li>Socket.IO</li>
+          <li>Real-time state sync</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--alt">
+      <div class="cs-container">
+        <h2>Core Modules</h2>
+        <div class="cs-cards">
+          <article class="cs-card">
+            <span class="cs-card__num">01 / Room Engine</span>
+            <h3>Socket.IO Lobbies</h3>
+            <p>Manages room creation, player join/leave events, and synchronized game state broadcasts across connected browser clients.</p>
+          </article>
+          <article class="cs-card">
+            <span class="cs-card__num">02 / Client State</span>
+            <h3>Zustand Store</h3>
+            <p>Keeps local hand state, active turn pointers, and card action prompts decoupled from presentational table components.</p>
+          </article>
+          <article class="cs-card">
+            <span class="cs-card__num">03 / Table UI</span>
+            <h3>Responsive Card Board</h3>
+            <p>Tailwind-styled player boards and action controls built for clear readability across multiple active player hands.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cs-footer">
+    <div class="cs-container cs-footer__inner">
+      <span>Here to Slay Online · Thach Nguyen Khang · 2025</span>
+      <a href="index.html#applications">← Back to portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>
