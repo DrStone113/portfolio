@@ -69,45 +69,32 @@ export function Hero({ onSelectProject }: HeroProps) {
     }
 
     let split: SplitText | null = null;
-    let ctx: gsap.Context | null = null;
-    let cancelled = false;
+    const ctx = gsap.context(() => {
+      split = new SplitText(headingRef.current!, {
+        type: 'lines',
+        mask: 'lines'
+      });
 
-    const run = async () => {
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
-      if (cancelled || !headingRef.current || !sectionRef.current) return;
+      // Generous descender clearance for lowercase "g" and "y"
+      split.lines.forEach((line) => {
+        const maskEl = line.parentElement;
+        if (maskEl && maskEl !== headingRef.current) {
+          maskEl.style.paddingBottom = '0.18em';
+          maskEl.style.marginBottom = '-0.18em';
+        }
+      });
 
-      ctx = gsap.context(() => {
-        split = new SplitText(headingRef.current!, {
-          type: 'lines',
-          mask: 'lines'
-        });
-
-        // Generous descender clearance for lowercase "g" and "y"
-        split.lines.forEach((line) => {
-          const maskEl = line.parentElement;
-          if (maskEl && maskEl !== headingRef.current) {
-            maskEl.style.paddingBottom = '0.18em';
-            maskEl.style.marginBottom = '-0.18em';
-          }
-        });
-
-        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-        tl.from(pillRef.current, { opacity: 0, y: 10, duration: 0.48 })
-          .from(split.lines, { yPercent: 108, duration: 0.85, stagger: 0.08 }, '-=0.28')
-          .from(hookRef.current, { opacity: 0, y: 14, duration: 0.58 }, '-=0.42')
-          .from(actionsRef.current, { opacity: 0, y: 12, duration: 0.52 }, '-=0.38')
-          .from(dockRef.current, { opacity: 0, y: 18, scale: 0.985, duration: 0.65 }, '-=0.44');
-      }, sectionRef);
-    };
-
-    run();
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from(pillRef.current, { opacity: 0, y: 8, duration: 0.28 })
+        .from(split.lines, { yPercent: 105, duration: 0.44, stagger: 0.05 }, '-=0.20')
+        .from(hookRef.current, { opacity: 0, y: 10, duration: 0.34 }, '-=0.28')
+        .from(actionsRef.current, { opacity: 0, y: 8, duration: 0.30 }, '-=0.26')
+        .from(dockRef.current, { opacity: 0, y: 12, scale: 0.99, duration: 0.38 }, '-=0.30');
+    }, sectionRef);
 
     return () => {
-      cancelled = true;
       split?.revert();
-      ctx?.revert();
+      ctx.revert();
     };
   }, [isPreloaderDone, reducedMotion, paused]);
 
@@ -285,7 +272,10 @@ export function Hero({ onSelectProject }: HeroProps) {
                     <img
                       src={active.project.image}
                       alt={active.project.imageAlt}
+                      width={1440}
+                      height={900}
                       loading="eager"
+                      fetchPriority="high"
                       decoding="async"
                       className="block h-full w-full bg-white object-contain"
                     />

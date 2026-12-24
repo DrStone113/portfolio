@@ -1,33 +1,29 @@
-import { useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useState } from 'react';
 import type { Project } from './data/portfolio';
 import { MotionProvider } from './lib/motion';
 import { LiquidGlassFilters } from './components/LiquidGlassFilters';
 import { AmbientBackground } from './components/AmbientBackground';
-import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { SelectedWork } from './components/SelectedWork';
 import { StackBento } from './components/StackBento';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { ContactFooter } from './components/ContactFooter';
-import { CaseStudyDrawer } from './components/CaseStudyDrawer';
+
+const CaseStudyDrawer = lazy(() =>
+  import('./components/CaseStudyDrawer').then((m) => ({ default: m.CaseStudyDrawer }))
+);
 
 export default function App() {
-  const [preloaderDone, setPreloaderDone] = useState(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-
-  const handlePreloaderComplete = useCallback(() => {
-    setPreloaderDone(true);
-  }, []);
 
   const handleCloseDrawer = useCallback(() => {
     setActiveProject(null);
   }, []);
 
   return (
-    <MotionProvider isPreloaderDone={preloaderDone}>
+    <MotionProvider isPreloaderDone={true}>
       <LiquidGlassFilters />
-      {!preloaderDone && <Preloader onComplete={handlePreloaderComplete} />}
       <Navbar />
 
       <main className="relative z-10 overflow-x-clip bg-[var(--bg)] lg:rounded-b-[36px] lg:shadow-[var(--main-lift-shadow)]">
@@ -48,7 +44,11 @@ export default function App() {
       </main>
 
       <ContactFooter />
-      <CaseStudyDrawer project={activeProject} onClose={handleCloseDrawer} />
+      {activeProject && (
+        <Suspense fallback={null}>
+          <CaseStudyDrawer project={activeProject} onClose={handleCloseDrawer} />
+        </Suspense>
+      )}
     </MotionProvider>
   );
 }

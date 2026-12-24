@@ -24,38 +24,49 @@ function buildMeniscusMap(width: number, height: number, radius: number, bezelPx
   const cached = meniscusCache.get(key);
   if (cached) return cached;
 
+  // Generate displacement map at <= 0.5x resolution (capped near 320px long edge) for 10x faster startup
+  const scaleFactor = Math.min(0.5, 320 / Math.max(width, height, 1));
+  const mw = Math.max(24, Math.round(width * scaleFactor));
+  const mh = Math.max(24, Math.round(height * scaleFactor));
+  const mr = Math.min(r * scaleFactor, Math.min(mw, mh) * 0.5);
+  const mb = Math.max(1, Math.min(b * scaleFactor, Math.min(mw, mh) * 0.45));
+
   const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
+  canvas.width = mw;
+  canvas.height = mh;
   const ctx = canvas.getContext('2d');
   if (!ctx) return '';
 
-  const img = ctx.createImageData(width, height);
+  const img = ctx.createImageData(mw, mh);
   const data = img.data;
-  const halfW = width * 0.5;
-  const halfH = height * 0.5;
-  const innerW = Math.max(0, halfW - r);
-  const innerH = Math.max(0, halfH - r);
-  const eta = 1.0 / 1.52;
+  // Pre-fill flat neutral optical interior in one native op (little-endian RGBA = 128,128,128,255)
+  new Uint32Array(data.buffer).fill(0xFF808080);
 
-  for (let y = 0; y < height; y += 1) {
+  const halfW = mw * 0.5;
+  const halfH = mh * 0.5;
+  const innerW = Math.max(0, halfW - mr);
+  const innerH = Math.max(0, halfH - mr);
+  const eta = 1.0 / 1.52;
+  const edgeGuardSpan = Math.max(1, 1.8 * scaleFactor);
+
+  for (let y = 0; y < mh; y += 1) {
     const py = y + 0.5 - halfH;
     const qy = Math.abs(py) - innerH;
-    for (let x = 0; x < width; x += 1) {
+    for (let x = 0; x < mw; x += 1) {
       const px = x + 0.5 - halfW;
       const qx = Math.abs(px) - innerW;
+
+      // Fast skip for the entire flat neutral interior
+      if (qx < -mb && qy < -mb) continue;
 
       const ox = Math.max(qx, 0);
       const oy = Math.max(qy, 0);
       const outside = Math.hypot(ox, oy);
       const inside = Math.min(Math.max(qx, qy), 0);
-      const sd = outside + inside - r; // negative inside shape
+      const sd = outside + inside - mr; // negative inside shape
       const distFromEdge = Math.max(0, -sd);
 
-      let rx = 0;
-      let ry = 0;
-
-      if (distFromEdge > 0 && distFromEdge < b) {
+      if (distFromEdge > 0 && distFromEdge < mb) {
         let nx = 0;
         let ny = 0;
         if (outside > 0.001) {
@@ -67,7 +78,7 @@ function buildMeniscusMap(width: number, height: number, radius: number, bezelPx
           ny = Math.sign(py);
         }
 
-        const d = Math.min(1, distFromEdge / b);
+        const d = Math.min(1, distFromEdge / mb);
         const u = 1 - d;
         const z = Math.sqrt(Math.max(0.0001, 1 - u * u));
         const rawSlope = u / z;
@@ -76,18 +87,15 @@ function buildMeniscusMap(width: number, height: number, radius: number, bezelPx
 
         const sinTheta = slope / Math.sqrt(1 + slope * slope);
         const refracted = Math.asin(Math.min(0.99, eta * sinTheta));
-        const edgeGuard = Math.min(1, distFromEdge / 1.8);
+        const edgeGuard = Math.min(1, distFromEdge / edgeGuardSpan);
         const shift = Math.min(0.92, Math.sin(Math.atan(slope) - refracted) * 2.15) * edgeGuard;
 
-        rx = -nx * shift;
-        ry = -ny * shift;
+        const rx = -nx * shift;
+        const ry = -ny * shift;
+        const idx = (y * mw + x) * 4;
+        data[idx] = Math.max(0, Math.min(255, Math.round(128 + rx * 127)));
+        data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + ry * 127)));
       }
-
-      const idx = (y * width + x) * 4;
-      data[idx] = Math.max(0, Math.min(255, Math.round(128 + rx * 127)));
-      data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + ry * 127)));
-      data[idx + 2] = 128;
-      data[idx + 3] = 255;
     }
   }
 

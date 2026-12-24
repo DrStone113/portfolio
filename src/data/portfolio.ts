@@ -134,23 +134,23 @@ const featuredProjects: Project[] = [
       { label: 'CDR Visual SSIM', value: '1.00' }
     ],
     tags: ['ONNX Runtime', 'Graphormer', 'PyTorch', 'FastAPI', 'pikepdf CDR', 'Conformal Prediction'],
-    image: './assets/work/malpdf-real-ui.png',
+    image: './assets/work/malpdf-real-ui.webp',
     imageAlt: 'MalPDF DeepDetection live web workbench interface',
     gallery: [
       {
-        src: './assets/work/malpdf-real-ui.png',
+        src: './assets/work/malpdf-real-ui.webp',
         alt: 'MalPDF DeepDetection workbench interface',
         windowLabel: 'MalPDF Workbench',
         caption: 'Live workbench UI served on Hugging Face Spaces'
       },
       {
-        src: './assets/work/malpdf-scan-ui.png',
+        src: './assets/work/malpdf-scan-ui.webp',
         alt: 'MalPDF structural scan verdict with Mondrian conformal calibration',
         windowLabel: 'Conformal Verdict',
         caption: 'Conformal verdict view with risk score and structural flags'
       },
       {
-        src: './assets/work/malpdf-cdr-ui.png',
+        src: './assets/work/malpdf-cdr-ui.webp',
         alt: 'MalPDF fail-closed pikepdf binary CDR sanitization view',
         windowLabel: 'Binary CDR Inspector',
         caption: 'Fail-closed pikepdf binary CDR removing active triggers at SSIM 1.00'
@@ -190,17 +190,17 @@ const featuredProjects: Project[] = [
       { label: 'Safety Suite', value: '140/140' }
     ],
     tags: ['Flutter', 'FastAPI', 'PostgreSQL', 'pgvector', 'BAAI/bge-m3', 'Cloud Firestore'],
-    image: './assets/work/healthapp-real-ui.png',
+    image: './assets/work/healthapp-real-ui.webp',
     imageAlt: 'HealthApp Flutter Web dashboard interface',
     gallery: [
       {
-        src: './assets/work/healthapp-real-ui.png',
+        src: './assets/work/healthapp-real-ui.webp',
         alt: 'HealthApp Flutter Web dashboard',
         windowLabel: 'HealthApp Dashboard',
         caption: 'Cross-platform Flutter Web interface with deterministic daily logs'
       },
       {
-        src: './assets/work/healthapp-arch.png',
+        src: './assets/work/healthapp-arch.webp',
         alt: 'HealthApp dual-storage architecture diagram',
         windowLabel: 'Dual-Storage Architecture',
         caption: 'Isolation between pgvector Plan V2 drafts and Cloud Firestore daily records'
@@ -238,11 +238,11 @@ const featuredProjects: Project[] = [
       { label: 'Map Matching', value: 'GraphHopper' }
     ],
     tags: ['React', 'TypeScript', 'NestJS', 'TimescaleDB', 'Redis', 'Socket.IO', 'OpenLayers', 'GraphHopper'],
-    image: './assets/work/ecocycle-live-ui.png',
+    image: './assets/work/ecocycle-live-ui.webp',
     imageAlt: 'EcoCycle interactive GIS fleet dispatch map',
     gallery: [
       {
-        src: './assets/work/ecocycle-live-ui.png',
+        src: './assets/work/ecocycle-live-ui.webp',
         alt: 'EcoCycle GIS dispatch map across Ninh Kieu',
         windowLabel: 'EcoCycle Live Map',
         caption: 'Live simulated telemetry, route replay, and depot placement map'
@@ -280,11 +280,11 @@ const featuredProjects: Project[] = [
       { label: 'Route Scope', value: '/32 Host' }
     ],
     tags: ['C#', 'WPF', 'ETW', 'UDP Diagnostics', 'OpenVPN /32'],
-    image: './assets/work/pinggate-real-ui.png',
+    image: './assets/work/pinggate-real-ui.webp',
     imageAlt: 'PingGate native Windows WPF desktop interface',
     gallery: [
       {
-        src: './assets/work/pinggate-real-ui.png',
+        src: './assets/work/pinggate-real-ui.webp',
         alt: 'PingGate route optimizer main dashboard',
         windowLabel: 'PingGate Desktop',
         caption: 'Active UDP endpoint detection, route status, and trial telemetry'
@@ -383,9 +383,9 @@ const archiveProjects: Project[] = [
       { label: 'Database', value: 'MongoDB' }
     ],
     tags: ['React 19', 'Redux Toolkit', 'Node.js', 'MongoDB', 'Recharts'],
-    image: './assets/work/helm-real-ui.png',
+    image: './assets/work/helm-real-ui.webp',
     imageAlt: 'Helm task management dashboard',
-    gallery: [{ src: './assets/work/helm-real-ui.png', alt: 'Helm dashboard overview', windowLabel: 'Helm Workspace' }],
+    gallery: [{ src: './assets/work/helm-real-ui.webp', alt: 'Helm dashboard overview', windowLabel: 'Helm Workspace' }],
     liveUrl: 'https://drstone113.github.io/Helm/',
     liveLabel: 'Open Live Demo',
     githubUrl: 'https://github.com/DrStone113/Helm',
@@ -413,9 +413,9 @@ const archiveProjects: Project[] = [
       { label: 'Database', value: 'PostgreSQL' }
     ],
     tags: ['Vue 3', 'Pinia', 'TanStack Query', 'Express', 'PostgreSQL'],
-    image: './assets/work/fashivo-real-ui.png',
+    image: './assets/work/fashivo-real-ui.webp',
     imageAlt: 'Fashivo Vue 3 storefront interface',
-    gallery: [{ src: './assets/work/fashivo-real-ui.png', alt: 'Fashivo storefront catalog', windowLabel: 'Fashivo Storefront' }],
+    gallery: [{ src: './assets/work/fashivo-real-ui.webp', alt: 'Fashivo storefront catalog', windowLabel: 'Fashivo Storefront' }],
     liveUrl: './demos/fashivo/',
     liveLabel: 'Launch Storefront',
     githubUrl: 'https://github.com/DrStone113/Fashivo',
@@ -443,9 +443,9 @@ const archiveProjects: Project[] = [
       { label: 'State', value: 'Zustand' }
     ],
     tags: ['React 18', 'Zustand', 'Tailwind CSS', 'Socket.IO'],
-    image: './assets/work/heretoslay-real-ui.png',
+    image: './assets/work/heretoslay-real-ui.webp',
     imageAlt: 'Here to Slay Online leader selection table',
-    gallery: [{ src: './assets/work/heretoslay-real-ui.png', alt: 'Here to Slay leader selection screen', windowLabel: 'Here to Slay Table' }],
+    gallery: [{ src: './assets/work/heretoslay-real-ui.webp', alt: 'Here to Slay leader selection screen', windowLabel: 'Here to Slay Table' }],
     liveUrl: './demos/heretoslay/',
     liveLabel: 'Play Demo',
     embeddable: true
@@ -472,9 +472,9 @@ const archiveProjects: Project[] = [
       { label: 'Database', value: 'SQL Server' }
     ],
     tags: ['ASP.NET Web Forms', 'C#', 'SQL Server'],
-    image: './assets/work/snackshop-real-ui.png',
+    image: './assets/work/snackshop-real-ui.webp',
     imageAlt: 'SnackShop ASP.NET storefront interface',
-    gallery: [{ src: './assets/work/snackshop-real-ui.png', alt: 'SnackShop homepage', windowLabel: 'SnackShop Store' }],
+    gallery: [{ src: './assets/work/snackshop-real-ui.webp', alt: 'SnackShop homepage', windowLabel: 'SnackShop Store' }],
     liveUrl: 'https://drstone113.github.io/SnackShop/demo/',
     liveLabel: 'Open Live Demo',
     githubUrl: 'https://github.com/DrStone113/SnackShop',

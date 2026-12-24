@@ -259,7 +259,7 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
-                  <div className="relative aspect-[16/10] w-full bg-[var(--well-bg)]">
+                  <div className="relative h-[68svh] min-h-[460px] max-h-[640px] w-full bg-[var(--well-bg)] sm:h-auto sm:min-h-[460px] sm:aspect-[16/10]">
                     {!sandboxLoaded && (
                       <div
                         aria-live="polite"
@@ -275,11 +275,12 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                     <iframe
                       src={project.liveUrl}
                       title={`${project.title} live interactive demo`}
+                      allow="clipboard-write"
                       onLoad={() => setSandboxLoaded(true)}
-                      className={`h-full w-full border-0 transition-opacity duration-300 ${
+                      style={{ width: '1px', minWidth: '100%' }}
+                      className={`h-full w-px min-w-full border-0 transition-opacity duration-300 ${
                         sandboxLoaded ? 'opacity-100' : 'opacity-0'
                       }`}
-                      loading="lazy"
                       referrerPolicy="no-referrer"
                     />
                   </div>

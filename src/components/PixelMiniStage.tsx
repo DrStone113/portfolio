@@ -48,12 +48,17 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
   const [selectedChar, setSelectedChar] = useState<CharacterName>('Virtual Guy');
   const [score, setScore] = useState(0);
   const [ready, setReady] = useState(false);
+  const [nearViewport, setNearViewport] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const inViewRef = useRef(true);
   const charRef = useRef<CharacterName>('Virtual Guy');
   const themeRef = useRef(theme);
+  const loadedCharsRef = useRef<Set<CharacterName>>(new Set());
+  const loadingCharsRef = useRef<Set<CharacterName>>(new Set());
+  const baseLoadedRef = useRef(false);
+  const mountedRef = useRef(true);
   const spritesRef = useRef<{
     chars: Partial<Record<CharacterName, CharacterSheets>>;
     terrain: HTMLImageElement | null;
@@ -186,40 +191,121 @@ export function PixelMiniStage({ onInspectCase }: PixelMiniStageProps) {
     }
   }, [isStatic]);
 
+  const ensureCharacterLoaded = useCallback(
+    async (name: CharacterName) => {
+      if (loadedCharsRef.current.has(name) || loadingCharsRef.current.has(name)) return;
+      loadingCharsRef.current.add(name);
+      const base = `./assets/images/Main Characters/${name}`;
+      const [idle, run, jump, fall] = await Promise.all([
+        loadImage(`${base}/Idle (32x32).png`),
+        loadImage(`${base}/Run (32x32).png`),
+        loadImage(`${base}/Jump (32x32).png`),
+        loadImage(`${base}/Fall (32x32).png`)
+      ]);
+      loadingCharsRef.current.delete(name);
+      if (!mountedRef.current) return;
+      if (idle && run && jump && fall) {
+        spritesRef.current.chars[name] = { idle, run, jump, fall };
+        loadedCharsRef.current.add(name);
+        if (charRef.current === name) {
+          const ctx = canvasRef.current?.getContext('2d');
+          if (ctx) drawScene(ctx, performance.now());
+        }
+      }
+    },
+    [drawScene]
+  );
+
+  // Track mount lifecycle
   useEffect(() => {
-    let active = true;
-    async function loadAll() {
-      const terrainPromise = loadImage('./assets/images/Terrain/Terrain (16x16).png');
-      const fruitPromises = FRUITS.map((f) => loadImage(f.src));
-      const charEntries = await Promise.all(
-        CHARACTERS.map(async (name) => {
-          const base = `./assets/images/Main Characters/${name}`;
-          const [idle, run, jump, fall] = await Promise.all([
-            loadImage(`${base}/Idle (32x32).png`),
-            loadImage(`${base}/Run (32x32).png`),
-            loadImage(`${base}/Jump (32x32).png`),
-            loadImage(`${base}/Fall (32x32).png`)
-          ]);
-          return [name, idle && run && jump && fall ? { idle, run, jump, fall } : null] as const;
-        })
-      );
-      const [terrain, ...fruits] = await Promise.all([terrainPromise, ...fruitPromises]);
-      if (!active) return;
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  // Defer sprite fetching until approaching viewport (500px margin)
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '500px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Load only terrain + 3 fruits + initial selected hero first, then prefetch others when idle
+  useEffect(() => {
+    if (!nearViewport || baseLoadedRef.current) return;
+    baseLoadedRef.current = true;
+    let cancelled = false;
+    let idleHandle: number | null = null;
+    let timeoutHandle: number | null = null;
+
+    async function loadInitial() {
+      const initialHero = charRef.current;
+      const [terrain, fruits] = await Promise.all([
+        loadImage('./assets/images/Terrain/Terrain (16x16).png'),
+        Promise.all(FRUITS.map((f) => loadImage(f.src))),
+        ensureCharacterLoaded(initialHero)
+      ]);
+      if (cancelled || !mountedRef.current) return;
 
       spritesRef.current.terrain = terrain;
       spritesRef.current.fruits = fruits;
-      for (const [name, sheets] of charEntries) {
-        if (sheets) spritesRef.current.chars[name] = sheets;
-      }
       setReady(true);
       const ctx = canvasRef.current?.getContext('2d');
       if (ctx) drawScene(ctx, performance.now());
+
+      const prefetchRest = () => {
+        if (cancelled || !mountedRef.current) return;
+        for (const name of CHARACTERS) {
+          if (name !== initialHero) {
+            void ensureCharacterLoaded(name);
+          }
+        }
+      };
+
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (typeof win.requestIdleCallback === 'function') {
+        idleHandle = win.requestIdleCallback(prefetchRest, { timeout: 2500 });
+      } else {
+        timeoutHandle = window.setTimeout(prefetchRest, 1200);
+      }
     }
-    loadAll();
+
+    void loadInitial();
+
     return () => {
-      active = false;
+      cancelled = true;
+      const win = window as Window & {
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (idleHandle !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle !== null) {
+        window.clearTimeout(timeoutHandle);
+      }
     };
-  }, [drawScene]);
+  }, [nearViewport, drawScene, ensureCharacterLoaded]);
+
+  // Ensure selected hero is loaded if chosen before idle prefetch completes
+  useEffect(() => {
+    if (nearViewport) {
+      void ensureCharacterLoaded(selectedChar);
+    }
+  }, [selectedChar, nearViewport, ensureCharacterLoaded]);
 
   useEffect(() => {
     const el = stageRef.current;

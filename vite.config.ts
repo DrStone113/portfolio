@@ -7,6 +7,15 @@ export default defineConfig({
   base: './',
   build: {
     outDir: 'dist',
-    emptyOutDir: true
+    emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-motion': ['gsap', 'lenis'],
+          'vendor-icons': ['lucide-react']
+        }
+      }
+    }
   }
 });

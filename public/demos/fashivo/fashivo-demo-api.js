@@ -167,6 +167,38 @@
       return ok({ cart: { id: 1, items: hydrateCart() } });
     }
 
+    // Orders & Checkout (client demo persisted in localStorage)
+    var ORDERS_KEY = 'fashivo_demo_orders_v1';
+    function loadOrders() {
+      try {
+        var r = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+        return Array.isArray(r) ? r : [];
+      } catch (_) { return []; }
+    }
+    if ((path === '/api/v1/orders' || path === '/api/v1/orders/myOrders') && m === 'GET') {
+      return ok({ orders: loadOrders() });
+    }
+    if ((path === '/api/v1/orders' || path === '/api/v1/checkout') && m === 'POST') {
+      var orders = loadOrders();
+      var cartItems = hydrateCart();
+      var totalAmount = cartItems.reduce(function (sum, it) {
+        return sum + (it.product.price * it.quantity);
+      }, 0);
+      var newOrder = {
+        id: Date.now(),
+        status: 'confirmed',
+        total_amount: totalAmount,
+        shipping_address: body.shipping_address || 'Can Tho, Vietnam',
+        payment_method: body.payment_method || 'COD',
+        created_at: new Date().toISOString(),
+        items: cartItems
+      };
+      orders.unshift(newOrder);
+      try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (_) {}
+      saveCart([]);
+      return ok({ order: newOrder, message: 'Order placed in demo mode' });
+    }
+
     // Auth (client demo)
     if (path === '/api/v1/auth/login' || path === '/api/v1/auth/signup') {
       var user = Object.assign({}, DEMO_USER, body.email ? { email: body.email } : {}, body.name ? { name: body.name } : {});

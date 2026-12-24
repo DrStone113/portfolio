@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f7a3f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3C/svg%3E" />
   <title>EcoCycle | Giám sát trực tuyến</title>
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -19,7 +20,8 @@
 </head>
 <body>
   <div id="map"><div class="map-fallback"></div></div>
-  <div class="header glass"><div class="brand"><a href="index.html" style="font-size:12px;font-weight:600;color:#1f7a3f;text-decoration:none;padding:3px 8px;border-radius:6px;background:#e9f5ee;margin-right:4px">← Portfolio</a><span class="brand-mark"></span><b>EcoCycle <small>Detailed Live Tracking</small></b></div><nav class="tabs"><button class="tab active" data-tab="live">Giám sát</button><button class="tab" data-tab="history">Lịch sử lộ trình</button><button class="tab" data-tab="reports">Báo cáo</button><button class="tab" data-tab="management">Quản lý</button></nav></div>
+  <div class="header glass"><div class="brand"><a id="backPortfolioLink" href="index.html" style="font-size:12px;font-weight:600;color:#1f7a3f;text-decoration:none;padding:3px 8px;border-radius:6px;background:#e9f5ee;margin-right:4px">← Portfolio</a><span class="brand-mark"></span><b>EcoCycle <small>Detailed Live Tracking</small></b></div><nav class="tabs"><button class="tab active" data-tab="live">Giám sát</button><button class="tab" data-tab="history">Lịch sử lộ trình</button><button class="tab" data-tab="reports">Báo cáo</button><button class="tab" data-tab="management">Quản lý</button></nav></div>
+  <script>(function(){if(window.self!==window.top){var l=document.getElementById('backPortfolioLink');if(l)l.style.display='none';}})();</script>
   <aside class="right-panel glass"><div class="profile"><div class="profile-left"><span class="avatar">♙</span><span><strong>Quản trị viên</strong><small>(admin)</small></span></div><button class="logout" id="signOut">Đăng xuất</button></div><section class="layers"><div class="section-head"><span>Lớp bản đồ</span><button class="collapse" id="layersToggle">⌄</button></div><div id="layerItems"><label class="layer"><input type="checkbox" id="actualPath" checked />Lộ trình thực tế (Actual Path)</label><label class="layer"><input type="checkbox" id="liveVehicles" checked />Xe trực tuyến (Live Vehicles)</label><label class="layer"><input type="checkbox" id="allRoutes" checked />Tất cả tuyến (All Routes)</label><div class="style-title"><span>Kiểu bản đồ</span><span>🗺️</span></div><div class="styles"><button class="style-btn active" data-style="streets">Đường phố</button><button class="style-btn" data-style="satellite">Vệ tinh</button><button class="style-btn" data-style="hybrid">Lai (Hybrid)</button><button class="style-btn" data-style="traffic">Giao thông</button></div></div></section><section><div class="section-head"><span id="panelHeading">🛰️ Giám sát trực tuyến</span><button class="collapse" id="panelToggle">⌄</button></div><div id="trackingPanel"><div class="fleet-stats"><div class="stat"><span>🚚</span><label>Tổng xe</label><b>4</b></div><div class="stat"><span>🔋</span><label>Hoạt động</label><b>3</b></div><div class="stat"><span>⚠️</span><label>Cảnh báo</label><b>1</b></div><div class="stat"><span>🚨</span><label>Lệch tuyến</label><b>1</b></div></div><div class="live-box"><header><span>Tiến độ lộ trình trực tiếp</span><span>•••</span></header><div class="search"><span>🔍</span><input id="search" placeholder="Tìm biển số xe..." /></div><div class="vehicle-list" id="vehicleList"></div></div><div class="alerts"><div class="alert-title"><span>Thông báo (2)</span><button id="clearAlerts">Xóa tất cả</button></div><div id="alertList"><div class="alert warning"><span>⚠️</span><div><b>Dừng bất thường</b>65A-002.18 đã dừng 12 phút</div></div><div class="alert critical"><span>🚨</span><div><b>Lệch tuyến</b>65A-008.91 ngoài hành lang tuyến</div></div></div></div></div></section></aside>
   <section class="tab-panel" id="historyPanel" hidden>
     <h3>⏱️ Lịch sử lộ trình</h3><p class="panel-copy">Tải GPS theo ngày và phát lại lộ trình trên bản đồ.</p>
@@ -63,13 +65,31 @@
       cr01: { color: '#d9534f', points: [[105.766,10.027],[105.762,10.03],[105.758,10.033]] }
     };
     const vehicles = [
-      {id:'v1',plate:'65A-002.18',route:'Tuyến NK-03',speed:24,load:62,color:'#1f7a3f',lat:10.0452,lng:105.7469,status:'route',roadRoute:'nk03',routeIndex:108},
-      {id:'v2',plate:'65A-008.91',route:'Tuyến BT-02',speed:31,load:78,color:'#e0a800',lat:10.057,lng:105.755,status:'route',roadRoute:'bt02',routeIndex:142},
+      {id:'v1',plate:'65A-002.18',route:'Tuyến NK-03',speed:24,load:62,color:'#1f7a3f',lat:10.0452,lng:105.7469,status:'route',roadRoute:'nk03',routeIndex:8},
+      {id:'v2',plate:'65A-008.91',route:'Tuyến BT-02',speed:31,load:78,color:'#e0a800',lat:10.057,lng:105.755,status:'route',roadRoute:'bt02',routeIndex:4},
       {id:'v3',plate:'65A-015.43',route:'Tự do',speed:0,load:31,color:'#3366cc',lat:10.035,lng:105.738,status:'idle'},
-      {id:'v4',plate:'65A-019.24',route:'Tuyến CR-01',speed:18,load:92,color:'#d9534f',lat:10.027,lng:105.766,status:'route',roadRoute:'cr01',routeIndex:18}
+      {id:'v4',plate:'65A-019.24',route:'Tuyến CR-01',speed:18,load:92,color:'#d9534f',lat:10.027,lng:105.766,status:'route',roadRoute:'cr01',routeIndex:2}
     ];
     let selected = vehicles[0], markers = {}, routes = [], map, tiles, labelsLayer;
-    const roadRoutes = {};
+    // Pre-seeded Ninh Kieu / Binh Thuy / Cai Rang road-snapped polylines (0 ms instant render)
+    const roadRoutes = {
+      nk03: [
+        [10.0420,105.7350],[10.0428,105.7364],[10.0437,105.7380],[10.0445,105.7396],
+        [10.0454,105.7411],[10.0462,105.7422],[10.0470,105.7430],[10.0464,105.7443],
+        [10.0458,105.7456],[10.0452,105.7469],[10.0462,105.7478],[10.0474,105.7484],
+        [10.0487,105.7491],[10.0499,105.7498],[10.0510,105.7504],[10.0520,105.7510]
+      ],
+      bt02: [
+        [10.0570,105.7550],[10.0563,105.7561],[10.0555,105.7573],[10.0546,105.7586],
+        [10.0538,105.7598],[10.0529,105.7610],[10.0520,105.7620],[10.0513,105.7634],
+        [10.0505,105.7650],[10.0497,105.7667],[10.0489,105.7684],[10.0480,105.7700]
+      ],
+      cr01: [
+        [10.0270,105.7660],[10.0276,105.7651],[10.0282,105.7642],[10.0289,105.7634],
+        [10.0295,105.7626],[10.0300,105.7620],[10.0306,105.7612],[10.0312,105.7604],
+        [10.0318,105.7596],[10.0324,105.7588],[10.0330,105.7580]
+      ]
+    };
     let activeTab = 'live';
     const street = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
     const satellite = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
@@ -140,7 +160,9 @@
     }
     async function loadRoadGeometry() {
       const note = document.querySelector('.sim-note');
-      note.textContent = 'Đang nạp lộ trình Snap-to-Road…';
+      vehicles.filter(v=>v.roadRoute).forEach(setRoadPosition);
+      drawRoutes(); renderMarkers(); renderList();
+      if (note) note.textContent = 'Lộ trình Ninh Kiều · telemetry mô phỏng';
       try {
         const entries = await Promise.all(Object.entries(routeSpecs).map(async ([key,spec]) => {
           const response = await fetch(routeUrl(spec.points));
@@ -155,9 +177,9 @@
         await snapIdleVehicle();
         drawRoutes(); renderMarkers(); renderList();
         if (activeTab === 'history') showHistoryTrack(true);
-        note.textContent = 'Lộ trình Snap-to-Road · telemetry mô phỏng';
+        if (note) note.textContent = 'Lộ trình Snap-to-Road · telemetry mô phỏng';
       } catch (error) {
-        note.textContent = 'Không tải được route Snap-to-Road · telemetry mô phỏng';
+        if (note) note.textContent = 'Lộ trình Ninh Kiều · telemetry mô phỏng';
       }
     }
     async function snapIdleVehicle() {

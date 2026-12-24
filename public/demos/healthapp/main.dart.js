@@ -141322,7 +141322,7 @@ A.alq.prototype={
 E(a){return new A.hI(new A.bkG(this),null)}}
 A.bkG.prototype={
 $2(a,b){var s,r,q,p=null,o=this.a,n=new A.lD(o.a.c,o.d)
-if(b.b<600)return n
+if(b.b>=0) return n
 s=o.e
 r=A.m(s?"Giao di\u1ec7n web":"Ch\u1ebf \u0111\u1ed9 m\xf4 ph\u1ecfng \u0111i\u1ec7n tho\u1ea1i",p,p,p,p,p,B.My,p,p,p)
 q=t.p

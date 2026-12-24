@@ -275,7 +275,6 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                   alt={project.imageAlt}
                   title={project.windowLabel}
                   tone={project.backdropTone}
-                  eager
                   isParallax={isPinnedMode}
                   imgClassName={isPinnedMode ? 'max-h-[250px] xl:max-h-[295px]' : 'max-h-[340px]'}
                 />
